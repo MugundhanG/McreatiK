@@ -154,14 +154,15 @@ export const ROUTES = {
   '/studios': {
     section: 'studios',
     crumb: null,
-    title: 'Wedding & Event Photographer in Chennai | McreatiK Studios',
+    title: 'McreatiK Studios: Tech-Led Wedding Photography in Chennai',
     description:
-      'Photography for every occasion in Chennai — weddings, birthdays, portraits, maternity, house warmings and traditional events, across Tamil Nadu and nearby states.',
+      'Tech-led wedding and event photography in Chennai. A premium experience for couples and guests, with live QR galleries and AI-powered photo sharing.',
     h1: 'Photographs worth keeping, made worth remembering.',
     intro:
-      'McreatiK Studios captures weddings, pre and post-wedding shoots, portraits, birthdays and traditional events in Chennai, Tamil Nadu and nearby states.',
+      'McreatiK Studios is a tech-led photography studio in Chennai. We photograph weddings, pre and post-wedding shoots, portraits, birthdays and traditional events across Tamil Nadu and nearby states, with live QR galleries and AI-powered photo sharing for couples and guests.',
     sitemap: true,
     priority: 0.9,
+    faq: true,
   },
   '/studios/gallery': {
     section: 'studios',

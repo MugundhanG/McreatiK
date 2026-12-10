@@ -20,6 +20,7 @@ const StudiosOfferings = lazy(() => import('../components/studios/Offerings'))
 const StudiosPricing = lazy(() => import('../components/studios/Pricing'))
 const InstantMemoriesTeaser = lazy(() => import('../components/studios/instant-memories/Teaser'))
 const StudiosAbout = lazy(() => import('../components/studios/About'))
+const StudiosFaq = lazy(() => import('../components/studios/Faq'))
 const StudiosContact = lazy(() => import('../components/studios/Contact'))
 
 function StudiosPage() {
@@ -39,6 +40,7 @@ function StudiosPage() {
       <InstantMemoriesTeaser />
       <StudiosPricing />
       <StudiosAbout />
+      <StudiosFaq />
       <StudiosContact />
     </StudiosPageShell>
   )

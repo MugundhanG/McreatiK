@@ -67,6 +67,7 @@ describe('structured data', () => {
     const types = (p) => structuredDataFor(p)['@graph'].map((n) => n['@type'])
     expect(types('/tech/faq')).toContain('FAQPage')
     expect(types('/tech')).not.toContain('FAQPage')
+    expect(types('/studios')).toContain('FAQPage')
     expect(types('/studios/gallery')).toContain('BreadcrumbList')
     expect(types('/studios')).not.toContain('BreadcrumbList')
   })

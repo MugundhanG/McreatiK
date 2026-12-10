@@ -6,8 +6,10 @@
    - McreatiK Tech: remote web design service
      serving clients worldwide, with the real
      TECH_PACKAGES prices as offers;
-   - McreatiK Studios: a Chennai photographer
-     serving Tamil Nadu and nearby states.
+   - McreatiK Studios: a tech-led Chennai
+     photographer serving Tamil Nadu and nearby
+     states, with live galleries and AI photo
+     sharing (Instant Memories).
    Only facts that are true and shown on the
    site — no ratings, reviews or street address.
    ============================================ */
@@ -15,6 +17,7 @@
 import { TECH_FAQ, TECH_PACKAGES, SOCIAL_LINKS, STUDIOS_INSTAGRAM_URL } from '../utils/constants'
 import { ROUTES, SITE_URL, SITE_NAME, PHONE_E164, EMAIL, SHARE_IMAGES } from './routes'
 import { blogPostSeo, blogPostingSchema } from './blog'
+import { STUDIOS_FAQ } from '../data/studiosFaq'
 
 const ORG_ID = `${SITE_URL}/#organization`
 const TECH_ID = `${SITE_URL}/tech#business`
@@ -85,6 +88,7 @@ function studiosBusiness() {
     url: `${SITE_URL}/studios`,
     image: SHARE_IMAGES.studios,
     description: ROUTES['/studios'].description,
+    slogan: 'Tech-led photography: a premium experience for couples and guests.',
     email: EMAIL,
     telephone: PHONE_E164,
     parentOrganization: { '@id': ORG_ID },
@@ -102,7 +106,7 @@ function studiosBusiness() {
       { '@type': 'State', name: 'Andhra Pradesh' },
     ],
     sameAs: [STUDIOS_INSTAGRAM_URL],
-    knowsAbout: ['Wedding photography', 'Event photography', 'Birthday photography', 'Portrait photography', 'Maternity photography', 'Pre-wedding shoots', 'Traditional event photography', 'Photo album design'],
+    knowsAbout: ['Wedding photography', 'Event photography', 'Birthday photography', 'Portrait photography', 'Maternity photography', 'Pre-wedding shoots', 'Traditional event photography', 'Photo album design', 'Live event photo galleries', 'AI-powered photo sharing', 'QR code photo sharing'],
   }
 }
 
@@ -137,7 +141,7 @@ function faqPage(path) {
   return {
     '@type': 'FAQPage',
     '@id': `${SITE_URL}${path}#faq`,
-    mainEntity: TECH_FAQ.map(({ question, answer }) => ({
+    mainEntity: (ROUTES[path].section === 'studios' ? STUDIOS_FAQ : TECH_FAQ).map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
       acceptedAnswer: { '@type': 'Answer', text: answer },
