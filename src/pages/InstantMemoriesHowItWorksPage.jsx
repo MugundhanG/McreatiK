@@ -11,19 +11,17 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { FiArrowDown, FiArrowRight, FiCamera, FiClock, FiHeart, FiMessageCircle, FiMinus, FiPlus, FiSmartphone } from 'react-icons/fi'
+import { FiArrowDown, FiArrowRight, FiCamera, FiClock, FiHeart, FiMinus, FiPlus, FiSmartphone } from 'react-icons/fi'
 import ImShell from '../components/instant-memories/ImShell'
 import StoryMock from '../components/instant-memories/story/StoryMocks'
 import { setFavicon } from '../utils/setFavicon'
-import { getWhatsAppHref } from '../utils/whatsapp'
-import { IM_DEMO_MESSAGE, IM_HOME } from '../data/instantMemories'
+import { IM_CTA_LABEL, IM_HOME, IM_SIGNUP_URL } from '../data/instantMemories'
 import { useScrollToHash } from '../hooks/useScrollToHash'
 import { useSEO } from '../hooks/useSEO'
 import { seoFor } from '../seo/routes'
 import { STORY_ACTS, STORY_FAQ, STORY_MOMENTS, STORY_ROLES } from '../data/instantMemoriesStory'
 
 const EASE = [0.22, 1, 0.36, 1]
-const demoHref = getWhatsAppHref(IM_DEMO_MESSAGE)
 const CHAPTER_IDS = STORY_ACTS.flatMap((act) => act.chapters.map((c) => c.id))
 const TOTAL = CHAPTER_IDS.length
 const chapterNumber = (id) => CHAPTER_IDS.indexOf(id) + 1
@@ -81,9 +79,9 @@ function Hero() {
           see what the photographer, the guests and the couple or family get from Instant Memories.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a href={demoHref} target="_blank" rel="noreferrer"
+          <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-[#E5372B] px-5 py-3 font-body text-sm font-semibold text-white shadow-sm shadow-[#E5372B]/30 transition-colors hover:bg-[#C92B20]">
-            <FiMessageCircle className="h-4 w-4" /> Try your first wedding free
+            {IM_CTA_LABEL} <FiArrowRight className="h-4 w-4" />
           </a>
           <a href="#story" className="inline-flex items-center gap-1.5 font-body text-sm font-semibold text-[#0E1116] hover:underline underline-offset-4">
             See the story <FiArrowDown className="h-4 w-4" />
@@ -229,9 +227,9 @@ function Closing() {
           photo.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <a href={demoHref} target="_blank" rel="noreferrer"
+          <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-[#E5372B] px-5 py-3 font-body text-sm font-semibold text-white transition-colors hover:bg-[#C92B20]">
-            <FiMessageCircle className="h-4 w-4" /> Try your first wedding free
+            {IM_CTA_LABEL} <FiArrowRight className="h-4 w-4" />
           </a>
           <Link to={IM_HOME}
             className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3 font-body text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10">

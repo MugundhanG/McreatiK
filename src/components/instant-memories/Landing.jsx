@@ -13,14 +13,12 @@ import {
 } from 'react-icons/fi'
 import ContactSheet from './ContactSheet'
 import { FindPhone, IM_IMG, Phone } from './Phones'
-import { getWhatsAppHref } from '../../utils/whatsapp'
 import {
-  IM_DEMO_MESSAGE, IM_FAQ, IM_FAQ_TABS, IM_FIND_POINTS, IM_FIND_PRICE, IM_FOR_COUPLES, IM_HOW, IM_FOR_GUESTS, IM_FOR_STUDIOS,
-  IM_PRICE_NOTES, IM_PRICES, IM_PRICING_URL, IM_PRIVACY, IM_PROBLEMS, IM_STEPS,
+  IM_CTA_LABEL, IM_FAQ, IM_FAQ_TABS, IM_FIND_POINTS, IM_FIND_PRICE, IM_FOR_COUPLES, IM_HOW, IM_FOR_GUESTS, IM_FOR_STUDIOS,
+  IM_PLANS, IM_PRICE_NOTES, IM_PRICING_URL, IM_PRIVACY, IM_PROBLEMS, IM_SIGNUP_URL, IM_STEPS,
 } from '../../data/instantMemories'
 
 const EASE = [0.22, 1, 0.36, 1]
-const imDemoHref = getWhatsAppHref(IM_DEMO_MESSAGE)
 
 function Rise({ children, delay = 0, className = '' }) {
   const reduce = useReducedMotion()
@@ -41,7 +39,7 @@ function Eyebrow({ children, light = false }) {
   return <p className={`font-mono-label text-[13px] uppercase ${light ? 'text-white/60' : 'text-[#5B6270]'}`}>{children}</p>
 }
 
-function PrimaryButton({ children, href = imDemoHref }) {
+function PrimaryButton({ children, href = IM_SIGNUP_URL }) {
   return (
     <a href={href} target="_blank" rel="noreferrer"
       className="inline-flex items-center gap-2 rounded-lg bg-[#E5372B] px-5 py-3 font-body text-sm font-semibold text-white shadow-sm shadow-[#E5372B]/30 transition-colors hover:bg-[#C92B20]">
@@ -64,14 +62,14 @@ export function ImHero() {
             and watch the event unfold. Afterwards, the couple pick their album in the same place.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <PrimaryButton>Try your first wedding free</PrimaryButton>
+            <PrimaryButton>{IM_CTA_LABEL}</PrimaryButton>
             <Link to={IM_HOW}
               className="inline-flex items-center gap-2 rounded-lg border border-[#0E1116]/15 px-5 py-3 font-body text-sm font-semibold text-[#0E1116] transition-colors hover:border-[#0E1116]">
               See how it works <FiArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <p className="mt-8 font-mono-label text-[13px] uppercase text-[#4A505C]">
-            No app for guests · Up to 4 cameras per laptop · Windows &amp; Mac
+            Unlimited events from ₹999 a month · No app for guests · Windows &amp; Mac
           </p>
         </div>
         <ContactSheet />
@@ -190,34 +188,8 @@ export function ImFindMyPhotos() {
   )
 }
 
-/* Real studio dashboard screens (demo events), switchable. */
-const STUDIO_SCREENS = [
-  { id: 'events', label: 'Events', src: 'studio-events.jpg', alt: 'The studio’s events list: monthly pack usage and every event with its status and photo count' },
-  { id: 'overview', label: 'Event overview', src: 'studio-dashboard.jpg', alt: 'An event’s overview: photos, cameras online with Pause and Rename, storage, and the guest QR code with print files' },
-  { id: 'guests', label: 'Guest activity', src: 'studio-analytics.jpg', alt: 'Guest activity: people, QR scans, gallery visits, photo views, downloads and likes, per hour, with the most loved photos' },
-]
-
-function StudioScreens() {
-  const [shown, setShown] = useState('overview')
-  const screen = STUDIO_SCREENS.find((x) => x.id === shown)
-  return (
-    <div>
-      <div role="group" aria-label="Studio dashboard screens" className="mb-3 flex flex-wrap gap-2">
-        {STUDIO_SCREENS.map((x) => (
-          <button key={x.id} type="button" aria-pressed={shown === x.id} onClick={() => setShown(x.id)}
-            className={`cursor-pointer rounded-full border px-3 py-1.5 font-body text-sm transition-colors ${shown === x.id ? 'border-[#0E1116] bg-[#0E1116] text-white' : 'border-black/10 text-[#4A505C] hover:border-[#0E1116] hover:text-[#0E1116]'}`}>
-            {x.label}
-          </button>
-        ))}
-      </div>
-      <img key={screen.id} src={`${IM_IMG}/${screen.src}`} alt={screen.alt} loading="lazy" width="1380" height="1080"
-        className="w-full rounded-xl border border-black/10 shadow-xl shadow-black/10" />
-    </div>
-  )
-}
-
 const AUDIENCES = [
-  { id: 'studios', label: 'For studios', title: 'Your work, live, under your name.', items: IM_FOR_STUDIOS, shot: 'dashboard' },
+  { id: 'studios', label: 'For studios', title: 'Your work, live, under your name.', items: IM_FOR_STUDIOS, shot: null },
   { id: 'couples', label: 'For couples', title: 'Their photos, their way.', items: IM_FOR_COUPLES, shot: `${IM_IMG}/couple-portal.jpg` },
   { id: 'guests', label: 'For guests', title: 'Scan, watch, keep.', items: IM_FOR_GUESTS, shot: `${IM_IMG}/guest-viewer.jpg` },
 ]
@@ -240,10 +212,10 @@ export function ImAudiences() {
             </button>
           ))}
         </div>
-        <div role="tabpanel" className={`mt-10 grid items-start gap-12 ${a.shot === 'dashboard' ? '' : 'lg:grid-cols-[1.1fr_0.9fr]'}`}>
+        <div role="tabpanel" className={`mt-10 grid items-start gap-12 ${a.shot ? 'lg:grid-cols-[1.1fr_0.9fr]' : ''}`}>
           <div>
             <h3 className="font-display text-2xl font-bold text-[#0E1116]">{a.title}</h3>
-            <ul className={`mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 ${a.shot === 'dashboard' ? 'lg:grid-cols-4' : ''}`}>
+            <ul className={`mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 ${a.shot ? '' : 'lg:grid-cols-4'}`}>
               {a.items.map(({ title, body }) => (
                 <li key={title} className="border-t border-black/10 pt-4">
                   <p className="font-body text-[17px] font-semibold text-[#0E1116]">{title}</p>
@@ -252,17 +224,15 @@ export function ImAudiences() {
               ))}
             </ul>
           </div>
-          <div className={a.shot === 'dashboard' ? 'mx-auto w-full max-w-5xl' : 'lg:sticky lg:top-24'}>
-            {a.shot === 'dashboard' ? (
-              <StudioScreens />
-            ) : (
+          {a.shot && (
+            <div className="lg:sticky lg:top-24">
               <div className="mx-auto w-full max-w-[260px]">
                 <Phone src={a.shot} alt={a.id === 'couples'
                   ? 'The couple’s private gallery with album picks and download buttons'
                   : 'A guest viewing a photo full screen, with Download, Request removal and Share'} />
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -275,17 +245,27 @@ export function ImPricing() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Rise className="max-w-2xl">
           <Eyebrow>Pricing</Eyebrow>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0E1116] sm:text-5xl">Pay per event, or by the month.</h2>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0E1116] sm:text-5xl">Unlimited events. Pay as you go.</h2>
         </Rise>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {IM_PRICES.map(({ name, price, unit, body }, i) => (
-            <li key={name} className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {IM_PLANS.map(({ name, price, unit, points, missing = [], popular }, i) => (
+            <li key={name}>
               <Rise delay={i * 0.05} className="h-full">
-                <div className={`h-full rounded-2xl border p-6 ${i === 0 ? 'border-[#0E1116] bg-[#0E1116] text-white' : 'border-black/10 bg-white text-[#0E1116]'}`}>
-                  <h3 className="font-body font-semibold">{name}</h3>
+                <div className="h-full rounded-2xl border border-black/10 bg-white p-6 text-[#0E1116]">
+                  <h3 className="flex items-center gap-2 font-body font-semibold">
+                    {name}
+                    {popular && <span className="rounded-full bg-[#F6F7F9] px-2 py-0.5 font-mono-label text-[11px] uppercase tracking-wide text-[#4A505C]">Popular</span>}
+                  </h3>
                   <p className="mt-4 font-display text-4xl font-bold tabular-nums tracking-tight">{price}</p>
-                  <p className={`mt-1 font-mono-label text-[13px] ${i === 0 ? 'text-white/70' : 'text-[#5B6270]'}`}>{unit}</p>
-                  <p className={`mt-5 font-body text-[15px] leading-relaxed ${i === 0 ? 'text-white/85' : 'text-[#4A505C]'}`}>{body}</p>
+                  <p className={`mt-1 font-mono-label text-[13px] text-[#5B6270]`}>{unit}</p>
+                  <ul className={`mt-5 space-y-2 font-body text-[15px] leading-relaxed text-[#4A505C]`}>
+                    {points.map((p) => (
+                      <li key={p} className="flex items-start gap-2"><FiCheck className="mt-1 h-3.5 w-3.5 shrink-0 text-[#19C37D]" aria-hidden="true" />{p}</li>
+                    ))}
+                    {missing.map((p) => (
+                      <li key={p} className="flex items-start gap-2"><FiX className="mt-1 h-3.5 w-3.5 shrink-0 text-[#E5484D]" aria-label="Not included" />{p}</li>
+                    ))}
+                  </ul>
                 </div>
               </Rise>
             </li>
@@ -299,7 +279,7 @@ export function ImPricing() {
           </ul>
           <a href={IM_PRICING_URL} target="_blank" rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-2 font-body text-sm font-semibold text-[#0E1116] underline-offset-4 hover:underline">
-            Full pricing and packs <FiArrowRight className="h-4 w-4" />
+            Full pricing <FiArrowRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -375,11 +355,11 @@ export function ImCta() {
       <Rise className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2 className="font-display text-4xl font-extrabold tracking-tight text-[#0E1116] sm:text-6xl">Your next event, live on every phone.</h2>
         <p className="mx-auto mt-5 max-w-xl font-body text-[#4A505C]">
-          Weddings, receptions, birthdays, baby showers or corporate events. We set up your studio account and walk you
-          through your first event.
+          Weddings, receptions, birthdays, baby showers or corporate events. Sign up yourself with an email code or Continue with Google.
+          Your first event is free: 5 GB, open 14 days, nothing to pay.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <PrimaryButton>Try your first wedding free</PrimaryButton>
+          <PrimaryButton>{IM_CTA_LABEL}</PrimaryButton>
           <Link to={IM_HOW}
             className="inline-flex items-center gap-2 rounded-lg border border-[#0E1116]/15 px-5 py-3 font-body text-sm font-semibold text-[#0E1116] transition-colors hover:border-[#0E1116]">
             See how it works <FiArrowRight className="h-4 w-4" />

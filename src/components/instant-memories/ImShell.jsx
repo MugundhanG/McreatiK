@@ -12,10 +12,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
 import ScrollToTop from '../ui/ScrollToTop'
-import { getWhatsAppHref } from '../../utils/whatsapp'
-import { IM_APP_URL, IM_DEMO_MESSAGE, IM_HOME, IM_HOW } from '../../data/instantMemories'
-
-const imDemoHref = getWhatsAppHref(IM_DEMO_MESSAGE)
+import { IM_APP_URL, IM_CTA_LABEL, IM_HOME, IM_HOW, IM_LOGIN_URL, IM_SIGNUP_URL } from '../../data/instantMemories'
 
 const NAV = [
   { label: 'Product', to: `${IM_HOME}#product` },
@@ -91,10 +88,10 @@ function Navbar() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
-          <a href={IM_APP_URL} target="_blank" rel="noreferrer" className="font-body text-sm text-[#4A505C] hover:text-[#0E1116]">Log in</a>
-          <a href={imDemoHref} target="_blank" rel="noreferrer"
+          <a href={IM_LOGIN_URL} target="_blank" rel="noreferrer" className="font-body text-sm text-[#4A505C] hover:text-[#0E1116]">Sign in</a>
+          <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer"
             className="rounded-lg bg-[#0E1116] px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-[#E5372B]">
-            Try it free
+            Start free
           </a>
         </div>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}
@@ -111,10 +108,10 @@ function Navbar() {
               {NAV.map(({ label, to }) => (
                 <Link key={label} to={to} onClick={close} className="block py-2.5 font-body text-[15px] text-[#0E1116]">{label}</Link>
               ))}
-              <a href={IM_APP_URL} target="_blank" rel="noreferrer" className="block py-2.5 font-body text-[15px] text-[#0E1116]">Log in</a>
-              <a href={imDemoHref} target="_blank" rel="noreferrer" onClick={close}
+              <a href={IM_LOGIN_URL} target="_blank" rel="noreferrer" className="block py-2.5 font-body text-[15px] text-[#0E1116]">Sign in</a>
+              <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer" onClick={close}
                 className="mt-3 block rounded-lg bg-[#E5372B] py-3 text-center font-body text-sm font-semibold text-white">
-                Try your first wedding free
+                {IM_CTA_LABEL}
               </a>
             </div>
           </motion.nav>
@@ -139,9 +136,10 @@ function Footer() {
           <ul className="mt-3 space-y-2 font-body text-sm">
             <li><Link to={IM_HOW} className="text-white/80 hover:text-white">How it works</Link></li>
             <li><Link to={`${IM_HOME}#pricing`} className="text-white/80 hover:text-white">Pricing</Link></li>
-            <li><a href={IM_APP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-white/80 hover:text-white">Studio log in <FiArrowUpRight className="h-3.5 w-3.5" /></a></li>
+            <li><a href={IM_LOGIN_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-white/80 hover:text-white">Studio sign in <FiArrowUpRight className="h-3.5 w-3.5" /></a></li>
             <li><a href={`${IM_APP_URL}/privacy`} target="_blank" rel="noreferrer" className="text-white/80 hover:text-white">Privacy</a></li>
             <li><a href={`${IM_APP_URL}/terms`} target="_blank" rel="noreferrer" className="text-white/80 hover:text-white">Terms</a></li>
+            <li><a href={`${IM_APP_URL}/refunds`} target="_blank" rel="noreferrer" className="text-white/80 hover:text-white">Refunds</a></li>
           </ul>
         </div>
         <div>

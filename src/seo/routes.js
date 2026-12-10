@@ -58,9 +58,9 @@ export const ROUTES = {
   '/instant-memories': {
     section: 'memories',
     crumb: 'Instant Memories',
-    title: 'Instant Memories — Live Event Photo Galleries for Studios',
+    title: 'Instant Memories: Live QR Photo Galleries for Photographers',
     description:
-      'Live, branded event galleries for photography studios: photos on every guest’s phone in seconds, your logo on every share, and AI face search for guests.',
+      'Unlimited events from ₹999/month. Guests scan a QR and see photos live, with your logo on every share. First event free.',
     h1: 'Every photo on every guest’s phone, seconds after the shutter',
     intro: 'Instant Memories by McreatiK connects a studio’s cameras to a live gallery with its name on it. Guests scan a QR code and watch the event; the couple pick their album in the same place.',
     sitemap: true,
