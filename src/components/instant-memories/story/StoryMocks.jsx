@@ -51,7 +51,7 @@ function Field({ label, value }) {
 function NewEventMock() {
   return (
     <div className="relative pb-10 pr-6">
-      <AppWindow url="live.mcreatik.com/events/new">
+      <AppWindow url="im.mcreatik.com/events/new">
         <div className="space-y-3 p-5">
           <p className="font-body text-sm font-semibold">New event</p>
           <Field label="Event name" value="Meera & Arun’s Wedding" />
@@ -60,10 +60,10 @@ function NewEventMock() {
             <Field label="Studio" value={STORY_STUDIO} />
           </div>
           <div>
-            <p className="font-body text-[10px] text-[#5B6270]">Event type</p>
-            <div className="mt-1 grid grid-cols-2 gap-1 rounded-lg bg-[#F6F7F9] p-1 font-body text-xs">
-              <span className="rounded-md bg-[#0E1116] py-1.5 text-center font-semibold text-white">Main</span>
-              <span className="py-1.5 text-center text-[#5B6270]">Quick</span>
+            <p className="font-body text-[10px] text-[#5B6270]">Galleries</p>
+            <div className="mt-1 grid grid-cols-2 gap-1 font-body text-xs">
+              <span className="flex items-center gap-1 rounded-md bg-[#F6F7F9] px-2 py-1.5"><FiCheck className="h-3 w-3 shrink-0 text-[#30A46C]" /> Live guest gallery</span>
+              <span className="flex items-center gap-1 rounded-md bg-[#F6F7F9] px-2 py-1.5"><FiCheck className="h-3 w-3 shrink-0 text-[#30A46C]" /> Couple’s gallery</span>
             </div>
           </div>
           <span className="inline-block rounded-md bg-[#0E1116] px-3 py-1.5 font-body text-xs font-semibold text-white">Create event</span>
@@ -198,7 +198,7 @@ function ViewerMock() {
 
 function ControlMock() {
   return (
-    <AppWindow url="live.mcreatik.com/events/meera-arun">
+    <AppWindow url="im.mcreatik.com/events/meera-arun">
       <div className="p-5">
         <p className="font-body text-sm font-semibold">Cameras</p>
         <ul className="mt-3 space-y-2">
@@ -260,7 +260,7 @@ function CoupleMock() {
 
 function ZipMock() {
   return (
-    <AppWindow url="live.mcreatik.com/couple">
+    <AppWindow url="im.mcreatik.com/couple">
       <div className="p-5">
         <p className="font-body text-sm font-semibold">Meera & Arun’s Wedding</p>
         <p className="font-body text-[11px] text-[#5B6270]">Full quality · from {STORY_STUDIO}</p>
@@ -289,7 +289,7 @@ function ZipMock() {
 
 function InsightsMock() {
   return (
-    <AppWindow url="live.mcreatik.com/events/meera-arun?tab=guests">
+    <AppWindow url="im.mcreatik.com/events/meera-arun?tab=guests">
       <img src={`${IMG}/studio-analytics.jpg`} alt="" loading="lazy" width="1380" height="1080" className="block w-full" />
     </AppWindow>
   )
@@ -298,14 +298,14 @@ function InsightsMock() {
 function KeepMock() {
   return (
     <div className="mx-auto w-full max-w-sm rounded-2xl border border-black/5 bg-white p-6 text-[#0E1116] shadow-2xl shadow-black/10">
-      <p className="font-body text-sm font-semibold">Meera & Arun’s Wedding</p>
-      <p className="mt-1 font-body text-xs text-[#5B6270]">Open until 23 Apr 2027</p>
+      <p className="font-body text-sm font-semibold">{STORY_STUDIO} · Pro plan</p>
+      <p className="mt-1 font-body text-xs text-[#5B6270]">Unlimited events · galleries open while the plan is active</p>
       <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/10">
-        <div className="h-full w-[96%] rounded-full bg-[#E5372B]" />
+        <div className="h-full w-[62%] rounded-full bg-[#E5372B]" />
       </div>
-      <p className="mt-2 font-body text-[11px] text-[#5B6270]">3-month period · 6 days left</p>
-      <span className="mt-5 block rounded-full bg-[#0E1116] py-2.5 text-center font-body text-xs font-semibold text-white">Keep 3 more months</span>
-      <p className="mt-3 text-center font-body text-[11px] text-[#5B6270]">Not kept? It closes, and is deleted 30 days later.</p>
+      <p className="mt-2 font-body text-[11px] text-[#5B6270]">310 GB of 500 GB used</p>
+      <span className="mt-5 block rounded-full bg-[#0E1116] py-2.5 text-center font-body text-xs font-semibold text-white">Delete the photos from old events</span>
+      <span className="mt-2 block rounded-full border border-black/10 py-2.5 text-center font-body text-xs font-semibold">Move up a plan</span>
     </div>
   )
 }

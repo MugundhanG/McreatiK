@@ -2,15 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ImAudiences, ImCta, ImFaq, ImHero, ImPricing, ImProblems } from './Landing'
-import { IM_FAQ, IM_PRICES, IM_PRICING_URL, IM_PROBLEMS } from '../../data/instantMemories'
+import { IM_FAQ, IM_PLANS, IM_PRICING_URL, IM_PROBLEMS, IM_SIGNUP_URL } from '../../data/instantMemories'
 
 const inRouter = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
 describe('Instant Memories landing', () => {
-  it('leads with the promise, a free-trial WhatsApp link and the story page', () => {
+  it('leads with the promise, studio sign-up and the story page', () => {
     inRouter(<ImHero />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/every photo on every guest’s phone/i)
-    expect(screen.getByRole('link', { name: /try your first wedding free/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/919952758545\?text=.*free/)
+    expect(screen.getByRole('link', { name: /create a studio account/i })).toHaveAttribute('href', IM_SIGNUP_URL)
     expect(screen.getByRole('link', { name: /see how it works/i })).toHaveAttribute('href', '/instant-memories/how-it-works')
   })
 
@@ -33,8 +33,8 @@ describe('Instant Memories landing', () => {
 
   it('shows every price and links to the full pricing page', () => {
     render(<ImPricing />)
-    for (const { name, price } of IM_PRICES) {
-      expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument()
+    for (const { name, price } of IM_PLANS) {
+      expect(screen.getByRole('heading', { level: 3, name: new RegExp(`^${name}`) })).toBeInTheDocument()
       expect(screen.getByText(price)).toBeInTheDocument()
     }
     expect(screen.getByRole('link', { name: /full pricing/i })).toHaveAttribute('href', IM_PRICING_URL)
@@ -51,9 +51,9 @@ describe('Instant Memories landing', () => {
     expect(screen.getByText(guestQs[1].answer)).toBeInTheDocument()
   })
 
-  it('closes with a free-trial link, the story page and email', () => {
+  it('closes with studio sign-up, the story page and email', () => {
     inRouter(<ImCta />)
-    expect(screen.getByRole('link', { name: /try your first wedding free/i }).getAttribute('href')).toMatch(/wa\.me/)
+    expect(screen.getByRole('link', { name: /create a studio account/i })).toHaveAttribute('href', IM_SIGNUP_URL)
     expect(screen.getByRole('link', { name: /see how it works/i })).toHaveAttribute('href', '/instant-memories/how-it-works')
     expect(screen.getByRole('link', { name: /connect@mcreatik\.com/i }).getAttribute('href')).toMatch(/^mailto:connect@mcreatik\.com/)
   })
