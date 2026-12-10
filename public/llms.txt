@@ -1,0 +1,34 @@
+# McreatiK
+
+> McreatiK is a Chennai, India company with three parts: McreatiK Studios (tech-led wedding and event photography), McreatiK Tech (websites for businesses worldwide) and Instant Memories (live QR photo galleries for photography studios).
+
+## McreatiK Studios
+
+McreatiK Studios is a tech-led photography studio in Chennai. It photographs weddings, pre and post-wedding shoots, portraits, birthdays and traditional events across Tamil Nadu, Puducherry, Karnataka, Kerala and Andhra Pradesh, and gives couples and guests a premium experience with live photo galleries and AI-powered photo sharing.
+
+- Guests scan a QR code at the event and see photos on their phone seconds after they are taken, with no app.
+- Find my photos: a guest takes one selfie and sees only the photos they are in (AI face matching, processed in India, deleted with the gallery).
+- Couples get a private gallery to download every photo and pick their album photos.
+
+- [McreatiK Studios](https://mcreatik.com/studios): services, pricing and booking
+- [Gallery](https://mcreatik.com/studios/gallery): recent weddings and events
+- [Experience](https://mcreatik.com/studios/experience): what working with the studio is like
+
+## Instant Memories
+
+Live QR photo galleries for photographers and studios: photos appear on guests' phones seconds after the shutter, with the studio's logo on every share. Unlimited events on every plan, first event free.
+
+- [Instant Memories](https://mcreatik.com/instant-memories): features and plans
+- [How it works](https://mcreatik.com/instant-memories/how-it-works): from setup to album selection
+
+## McreatiK Tech
+
+Website design and development, landing pages, branding and SEO for businesses worldwide, with clear packages.
+
+- [McreatiK Tech](https://mcreatik.com/tech): services and packages
+- [FAQ](https://mcreatik.com/tech/faq)
+
+## Contact
+
+- Email: connect@mcreatik.com
+- Website: https://mcreatik.com
