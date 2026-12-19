@@ -190,6 +190,17 @@
     border-color: rgba(23, 21, 31, 0.16);
   }
 
+  /* Keyboard focus for the storefront's own links and buttons: a clear
+     violet ring that only shows for keyboard users. */
+  .store-focus:focus-visible {
+    outline: 2px solid var(--store-accent-text);
+    outline-offset: 3px;
+  }
+  .store-focus-light:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
   /* Icon-in-a-tinted-container — the one recurring "object" this
      department's icon-forward direction actually has, used by
      StoreIconBadge.jsx everywhere an emoji used to stand in. */

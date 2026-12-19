@@ -121,7 +121,7 @@ describe('StoreCatalogPage', () => {
 
     expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
     expect(screen.getByText('Christmas Party Games Bundle')).toBeInTheDocument()
-    await waitFor(() => expect(screen.queryByText(/templates you customise/i)).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByText(/templates for photographers/i)).not.toBeInTheDocument())
   })
 
   it('gives every printable a rupee (Topmate) and a dollar (Etsy) buy link', () => {
@@ -143,7 +143,39 @@ describe('StoreCatalogPage', () => {
     renderPage()
 
     expect(screen.getByText('Wedding album PSD templates')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /tell me when they launch/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\//)
+    expect(screen.getByRole('link', { name: /get notified on whatsapp/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\//)
+  })
+
+  it('switches every price and buy button between rupees and dollars', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
+    renderPage()
+
+    fireEvent.click(screen.getByRole('radio', { name: /INR/ }))
+    expect(screen.getByRole('link', { name: 'Buy 2027 Planner for ₹349 on Topmate' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('radio', { name: /USD/ }))
+    expect(screen.getByRole('link', { name: 'Buy 2027 Planner for $6.99 on Etsy' })).toBeInTheDocument()
+  })
+
+  it('works out a bundle saving from the prices of what it includes', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
+    renderPage()
+
+    fireEvent.click(screen.getByRole('radio', { name: /INR/ }))
+    // 299 + 349 + 299 = 947, bundle 599
+    expect(screen.getByText('You save ₹348.')).toBeInTheDocument()
+  })
+
+  it('narrows the printables to one occasion', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
+    renderPage()
+
+    fireEvent.click(screen.getByRole('button', { name: /^Christmas/ }))
+    expect(screen.queryByText('New Year 2027 Bundle')).not.toBeInTheDocument()
+    expect(screen.getByText('Christmas Printables Mega Bundle')).toBeInTheDocument()
   })
 
   it('leaves out a backend product that has no published category', async () => {

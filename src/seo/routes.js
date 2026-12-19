@@ -248,8 +248,8 @@ export const ROUTES = {
     title: 'Printable Party Games & 2027 Planner | McreatiK Store',
     description:
       'Printable Christmas and New Year party games, a 2027 planner, a goal-setting kit and templates for photographers. Pay in rupees or dollars and download instantly.',
-    h1: 'Printables you can download and use today',
-    intro: 'Party games, planners and kids activities. Pay in rupees from India or in dollars on Etsy, then download straight away.',
+    h1: "Printables for parties, planning and the kids' table.",
+    intro: 'Ready-to-print PDFs, designed in Chennai. Pay in rupees or US dollars, download in seconds and print tonight.',
     sitemap: true,
     priority: 0.6,
   },

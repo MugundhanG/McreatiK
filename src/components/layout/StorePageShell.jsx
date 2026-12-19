@@ -22,7 +22,7 @@ function SectionLoader() {
 
 export default function StorePageShell({ children }) {
   return (
-    <div className="theme-store min-h-screen overflow-x-hidden w-full">
+    <div className="theme-store min-h-screen overflow-x-clip w-full">
       <StoreNavbar />
       <main>
         <Suspense fallback={<SectionLoader />}>

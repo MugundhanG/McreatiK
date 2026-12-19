@@ -3,96 +3,133 @@
    The printables McreatiK sells on Topmate (INR,
    for buyers in India) and Etsy (USD, for buyers
    everywhere else). The storefront lists them here
-   and sends each buyer to the checkout that suits
-   their currency, so mcreatik.com never has to
-   take the payment itself.
+   and sends each buyer to the checkout for the
+   currency they picked, so mcreatik.com never takes
+   the payment itself.
 
    To add a product: add an entry to the right
    collection, put a square image in /public/store,
-   and paste both listing links. Prices must match
-   the live listings (read Dec 19, 2026).
+   and paste both listing links. Prices and page
+   counts must match the live listings and files
+   (read Dec 19, 2026). A bundle lists what it
+   `includes` (ids from the same collection); its
+   saving is worked out from those prices, never
+   typed in.
    ============================================ */
+
+export const CURRENCIES = {
+  INR: { code: 'INR', label: '₹ INR', checkout: 'Topmate', otherLabel: 'Pay in rupees on Topmate instead' },
+  USD: { code: 'USD', label: '$ USD', checkout: 'Etsy', otherLabel: 'Pay in US dollars on Etsy instead' },
+}
 
 export const STORE_COLLECTIONS = [
   {
     key: 'new-year',
-    eyebrow: 'New Year 2027',
-    title: 'Start 2027 organised',
-    subtitle: 'Party games for the 31st, a full 2027 planner and a goal-setting kit. Print at home or fill in on screen.',
+    label: 'New Year 2027',
+    subtitle: 'Games for the 31st, a full 2027 planner and a kit for setting your goals.',
     products: [
       {
         id: 'ny-bundle',
         name: 'New Year 2027 Bundle',
-        description: 'All three New Year products in one download: party games, the 2027 planner and the reset kit.',
-        highlight: 'Best value',
+        description: 'Everything for New Year in one download: the party games, the 2027 planner and the reset kit.',
         image: '/store/ny-bundle.webp',
-        inr: { price: 599, href: 'https://topmate.io/mcreatik_digital_store/2468142' },
-        usd: { price: 13.99, href: 'https://www.etsy.com/listing/4643972829/new-year-2027-bundle-nye-party-games' },
+        specs: ['78 pages', 'A4 and US Letter'],
+        includes: ['ny-party-games', 'ny-planner', 'ny-reset-kit'],
+        prices: {
+          INR: { amount: 599, href: 'https://topmate.io/mcreatik_digital_store/2468142' },
+          USD: { amount: 13.99, href: 'https://www.etsy.com/listing/4643972829/new-year-2027-bundle-nye-party-games' },
+        },
       },
       {
         id: 'ny-party-games',
         name: "New Year's Eve Party Games 2027",
-        description: '15 printable games for the 31st: trivia, bingo, charades and countdown cards for kids and adults.',
+        shortName: '15 party games for the 31st',
+        description: 'Trivia, bingo, charades and countdown cards for kids, teens and adults.',
         image: '/store/ny-party-games.webp',
-        inr: { price: 299, href: 'https://topmate.io/mcreatik_digital_store/2468102' },
-        usd: { price: 5.99, href: 'https://www.etsy.com/listing/4643965508/new-years-eve-party-games-2027-printable' },
+        specs: ['15 games', '35 pages', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 299, href: 'https://topmate.io/mcreatik_digital_store/2468102' },
+          USD: { amount: 5.99, href: 'https://www.etsy.com/listing/4643965508/new-years-eve-party-games-2027-printable' },
+        },
       },
       {
         id: 'ny-planner',
-        name: '2027 Planner (Printable + Digital)',
-        description: 'Monthly, weekly and daily pages, Sunday or Monday start, A4 and US Letter, plus a tablet version.',
+        name: '2027 Planner',
+        shortName: 'The 2027 planner',
+        description: 'Monthly, weekly and daily pages with Sunday or Monday start, plus a version for tablets.',
         image: '/store/ny-planner.webp',
-        inr: { price: 349, href: 'https://topmate.io/mcreatik_digital_store/2468117' },
-        usd: { price: 6.99, href: 'https://www.etsy.com/listing/4643966072/2027-planner-printable-monthly-weekly' },
+        specs: ['26 pages', 'Printable and digital', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 349, href: 'https://topmate.io/mcreatik_digital_store/2468117' },
+          USD: { amount: 6.99, href: 'https://www.etsy.com/listing/4643966072/2027-planner-printable-monthly-weekly' },
+        },
       },
       {
         id: 'ny-reset-kit',
         name: 'New Year Reset Kit 2027',
-        description: 'Year in review, vision board bingo and a goal plan, ready to print or fill in on screen.',
+        shortName: 'The goal-setting kit',
+        description: 'A year in review, vision board bingo and a goal plan to print or fill in on screen.',
         image: '/store/ny-reset-kit.webp',
-        inr: { price: 299, href: 'https://topmate.io/mcreatik_digital_store/2468128' },
-        usd: { price: 5.99, href: 'https://www.etsy.com/listing/4643972455/2027-goal-setting-printable-vision-board' },
+        specs: ['17 pages', 'Fillable PDF', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 299, href: 'https://topmate.io/mcreatik_digital_store/2468128' },
+          USD: { amount: 5.99, href: 'https://www.etsy.com/listing/4643972455/2027-goal-setting-printable-vision-board' },
+        },
       },
     ],
   },
   {
     key: 'christmas',
-    eyebrow: 'Christmas',
-    title: 'Christmas printables',
-    subtitle: 'Download tonight, print at home and use them this Christmas.',
+    label: 'Christmas',
+    subtitle: 'Download tonight and print at home: party games, kids activities and gift tags.',
     products: [
       {
         id: 'xmas-mega-bundle',
         name: 'Christmas Printables Mega Bundle',
         description: 'The party games, the kids activity pack and the gift tags together in one download.',
-        highlight: 'Best value',
         image: '/store/xmas-mega-bundle.webp',
-        inr: { price: 499, compareAt: 697, href: 'https://topmate.io/mcreatik_digital_store/2467941' },
-        usd: { price: 14.99, href: 'https://www.etsy.com/listing/4643952747/christmas-printables-mega-bundle-party' },
+        specs: ['86 pages', 'A4 and US Letter'],
+        includes: ['xmas-party-games', 'xmas-kids-pack', 'xmas-gift-tags'],
+        prices: {
+          INR: { amount: 499, href: 'https://topmate.io/mcreatik_digital_store/2467941' },
+          USD: { amount: 14.99, href: 'https://www.etsy.com/listing/4643952747/christmas-printables-mega-bundle-party' },
+        },
       },
       {
         id: 'xmas-party-games',
         name: 'Christmas Party Games Bundle',
-        description: 'Trivia with answer key, bingo, charades, Would You Rather and more for family and office parties.',
+        shortName: '8 Christmas party games',
+        description: 'Trivia with answer key, bingo, charades and Would You Rather for family and office parties.',
         image: '/store/xmas-party-games.webp',
-        inr: { price: 299, href: 'https://topmate.io/mcreatik_digital_store/2467913' },
-        usd: { price: 9.99, href: 'https://www.etsy.com/listing/4643944912/christmas-party-games-bundle-printable' },
+        specs: ['8 games', '55 pages', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 299, href: 'https://topmate.io/mcreatik_digital_store/2467913' },
+          USD: { amount: 9.99, href: 'https://www.etsy.com/listing/4643944912/christmas-party-games-bundle-printable' },
+        },
       },
       {
         id: 'xmas-kids-pack',
         name: 'Kids Christmas Activity Pack',
-        description: 'Letter to Santa, an editable Nice List certificate, word searches, mazes and colouring pages.',
+        shortName: 'The kids activity pack',
+        description: 'Letter to Santa, an editable Nice List certificate, word searches, mazes and colouring.',
         image: '/store/xmas-kids-pack.webp',
-        inr: { price: 249, href: 'https://topmate.io/mcreatik_digital_store/2467932' },
-        usd: { price: 7.99, href: 'https://www.etsy.com/listing/4643945810/kids-christmas-activity-pack-letter-to' },
+        specs: ['25 pages', 'Ages 4 to 10', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 249, href: 'https://topmate.io/mcreatik_digital_store/2467932' },
+          USD: { amount: 7.99, href: 'https://www.etsy.com/listing/4643945810/kids-christmas-activity-pack-letter-to' },
+        },
       },
       {
         id: 'xmas-gift-tags',
         name: 'Christmas Gift Tags and Labels',
-        description: '12 editable To/From tag designs plus round labels for sticker paper.',
+        shortName: 'Gift tags and labels',
+        description: '12 To/From tag designs you can type on, plus round labels for sticker paper.',
         image: '/store/xmas-gift-tags.webp',
-        inr: { price: 149, href: 'https://topmate.io/mcreatik_digital_store/2467933' },
-        usd: { price: 5.99, href: 'https://www.etsy.com/listing/4643946434/editable-christmas-gift-tags-and-labels' },
+        specs: ['12 designs', 'Editable', 'A4 and US Letter'],
+        prices: {
+          INR: { amount: 149, href: 'https://topmate.io/mcreatik_digital_store/2467933' },
+          USD: { amount: 5.99, href: 'https://www.etsy.com/listing/4643946434/editable-christmas-gift-tags-and-labels' },
+        },
       },
     ],
   },
@@ -100,3 +137,37 @@ export const STORE_COLLECTIONS = [
 
 export const ALBUM_PSD_ENQUIRY_MESSAGE =
   "Hi McreatiK, I'm interested in your wedding album PSD templates. Please let me know when they're available."
+
+export const STORE_FAQ = [
+  {
+    q: 'How do I get my files?',
+    a: 'Right after you pay, the checkout gives you the download. Save the files to your phone or computer and print them whenever you like.',
+  },
+  {
+    q: 'Should I pay in rupees or dollars?',
+    a: 'Pick ₹ if you are in India: you pay on Topmate. Pick $ anywhere else: you pay on Etsy. The files are the same either way.',
+  },
+  {
+    q: 'Which paper size do I print on?',
+    a: 'Every pack has A4 files (the size used in India) and US Letter files. Print at 100% or "actual size" so nothing gets cut off.',
+  },
+  {
+    q: 'Can I print at a print shop?',
+    a: 'Yes. Take the PDF to any print shop on your phone or a pen drive. The printables are for your own personal use.',
+  },
+]
+
+export function formatPrice(currency, amount) {
+  if (currency === 'INR') return `₹${amount.toLocaleString('en-IN')}`
+  return `$${amount.toFixed(2)}`
+}
+
+/* What a bundle saves against buying the items it includes one by one,
+   in the given currency. Null for a product that isn't a bundle. */
+export function bundleSaving(collection, product, currency) {
+  if (!product.includes) return null
+  const parts = product.includes.map((id) => collection.products.find((p) => p.id === id))
+  const separately = parts.reduce((sum, p) => sum + p.prices[currency].amount, 0)
+  const saving = Math.round((separately - product.prices[currency].amount) * 100) / 100
+  return { parts, separately, saving }
+}
