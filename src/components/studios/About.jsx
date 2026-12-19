@@ -9,6 +9,7 @@
 import React, { memo } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Parallax, ParallaxImage, RevealText } from '../motion'
+import { BusinessCardButton } from './BusinessCardMenu'
 import coupleEmbraceMono from '../../assets/studios-hero/couple-embrace-mono.webp'
 import shorelineWalk from '../../assets/studios-hero/shoreline-walk.webp'
 
@@ -84,6 +85,10 @@ const StudiosAbout = memo(function StudiosAbout() {
             We&apos;re not here to just provide a service. We&apos;re here because we love being behind the
             camera — turning someone&apos;s moment into a memory they&apos;ll keep forever.
           </motion.blockquote>
+
+          <div className="mt-8">
+            <BusinessCardButton />
+          </div>
         </div>
 
         {/* ===== Collage — two frames drifting at different speeds ===== */}

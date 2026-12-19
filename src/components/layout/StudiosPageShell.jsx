@@ -12,7 +12,6 @@ import StudiosNavbar from '../studios/Navbar'
 import StudiosFooter from '../studios/Footer'
 import ScrollToTop from '../ui/ScrollToTop'
 import LensCursor from '../motion/LensCursor'
-import { BusinessCardFab } from '../studios/BusinessCardMenu'
 
 function SectionLoader() {
   return (
@@ -37,7 +36,6 @@ export default function StudiosPageShell({ children }) {
           (labelled over photos marked data-cursor) */}
       <div className="film-grain-live" aria-hidden="true" />
       <LensCursor />
-      <BusinessCardFab />
     </div>
   )
 }

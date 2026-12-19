@@ -121,7 +121,7 @@ const Footer = memo(function Footer() {
           <p className="text-stone-500 text-sm">
             &copy; {year} McreatiK. All rights reserved.
           </p>
-          <DepartmentSwitcher excludeKeys={['store']} className="text-stone-500 bg-white" />
+          <DepartmentSwitcher className="text-stone-500 bg-white" />
           <div className="flex gap-6 text-sm text-stone-500">
             <Link to="/privacy" className="hover:text-stone-800 transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-stone-800 transition-colors">Terms of Service</Link>

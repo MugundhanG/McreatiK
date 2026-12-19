@@ -14,7 +14,6 @@ import { FiMenu, FiX, FiArrowRight, FiChevronDown } from 'react-icons/fi'
 import { STUDIOS_NAV_GROUPS } from '../../utils/constants'
 import NavDropdown from '../layout/NavDropdown'
 import DepartmentSwitcher from '../ui/DepartmentSwitcher'
-import { BusinessCardNavButton } from './BusinessCardMenu'
 import studiosLogoLight from '../../assets/studios-logo-light-bg.webp'
 import studiosLogoDark from '../../assets/studios-logo-dark-bg.webp'
 
@@ -63,7 +62,7 @@ const StudiosNavbar = memo(function StudiosNavbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.2 }}
       >
-        <DepartmentSwitcher excludeKeys={['store']} className="text-[#4A4438] bg-[#FAF7F0]/80 backdrop-blur-md shadow-lg shadow-black/10" />
+        <DepartmentSwitcher className="text-[#4A4438] bg-[#FAF7F0]/80 backdrop-blur-md shadow-lg shadow-black/10" />
       </motion.div>
 
       <motion.header
@@ -115,7 +114,6 @@ const StudiosNavbar = memo(function StudiosNavbar() {
             )
           )}
           <div className="flex items-center gap-2 xl:gap-3">
-            <BusinessCardNavButton transparent={isTransparent} />
             <Link
               to="/studios#book"
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-[#C9971F] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#b3860f]"
@@ -207,7 +205,7 @@ const StudiosNavbar = memo(function StudiosNavbar() {
               )
             })}
             <div className="pt-3 pb-1 flex items-center justify-between gap-4">
-              <DepartmentSwitcher excludeKeys={['store']} className="text-[#4A4438] border-black/10" />
+              <DepartmentSwitcher className="text-[#4A4438] border-black/10" />
             </div>
             <Link
               to="/studios#book"

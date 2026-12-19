@@ -3,17 +3,16 @@
    Lets visitors grab the studio's business card:
    the card as a PDF or image, or a vCard that
    saves the contact straight into their phone.
-   Two entry points share one menu:
-   - BusinessCardNavButton: in the desktop navbar
-   - BusinessCardFab: a floating bottom-left button
-     on phones/tablets (the right edge already holds
-     WhatsApp, scroll-to-top and Instagram).
+   BusinessCardButton sits in the Studios About
+   section, under the founding story. (It used to
+   be a navbar button plus a floating button on
+   phones; both were replaced by this one.)
    Files live in public/studios/.
    ============================================ */
 
 import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiCreditCard, FiDownload, FiImage, FiUserPlus, FiX } from 'react-icons/fi'
+import { FiCreditCard, FiDownload, FiImage, FiUserPlus } from 'react-icons/fi'
 
 const MENU_TITLE = 'Download our digital business card'
 
@@ -96,37 +95,30 @@ const panelMotion = {
   transition: { duration: 0.18, ease: 'easeOut' },
 }
 
-/* Desktop navbar button (lg+). `transparent` matches the navbar's
-   over-the-hero state so the button reads on the photo. */
-export function BusinessCardNavButton({ transparent }) {
+/* In the About section, under the founding story: a button that opens
+   the card options just below it. */
+export function BusinessCardButton() {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   useDismiss(open, setOpen, ref)
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative inline-block">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label="Download our digital business card"
-        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-3 xl:px-3.5 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
-          transparent
-            ? 'border-white/40 text-white hover:border-white hover:bg-white/10'
-            : 'border-[#C9971F]/40 text-[#9C7414] hover:border-[#C9971F] hover:bg-[#C9971F]/10'
-        }`}
+        className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[#C9971F]/50 px-4 py-2.5 text-sm font-semibold text-[#9C7414] transition-colors hover:border-[#C9971F] hover:bg-[#C9971F]/10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9971F]"
       >
-        <FiDownload className="h-4 w-4" aria-hidden="true" />
-        {/* Full label where the navbar has room; shorter on compact laptops. */}
-        <span className="xl:hidden">Business Card</span>
-        <span className="hidden xl:inline">Digital Business Card</span>
+        <FiCreditCard className="h-4 w-4" aria-hidden="true" />
+        Digital Business Card
       </button>
       <AnimatePresence>
         {open && (
           <motion.div
             {...panelMotion}
-            className="absolute right-0 top-full z-50 mt-3 w-72 rounded-2xl border border-black/10 bg-[#FAF7F0] p-2 shadow-xl shadow-black/15"
+            className="absolute left-0 top-full z-30 mt-3 w-[min(18rem,calc(100vw-2.5rem))] rounded-2xl border border-black/10 bg-[#FAF7F0] p-2 shadow-xl shadow-black/15"
           >
             <p className="px-3 pt-1.5 pb-1 font-mono-label text-[10px] uppercase tracking-wide text-[#9C7414]">
               {MENU_TITLE}
@@ -135,46 +127,6 @@ export function BusinessCardNavButton({ transparent }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  )
-}
-
-/* Phones & tablets (< lg): floating button, bottom-left. */
-export function BusinessCardFab() {
-  const [open, setOpen] = useState(false)
-  const ref = useRef(null)
-  useDismiss(open, setOpen, ref)
-
-  return (
-    <div ref={ref} className="fixed bottom-5 left-4 sm:left-6 z-40 lg:hidden">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            style={{ transformOrigin: 'bottom left' }}
-            className="absolute bottom-full left-0 mb-3 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-black/10 bg-[#FAF7F0] p-2 shadow-xl shadow-black/20"
-          >
-            <p className="px-3 pt-1.5 pb-1 font-mono-label text-[10px] uppercase tracking-wide text-[#9C7414]">
-              {MENU_TITLE}
-            </p>
-            <CardOptions onPick={() => setOpen(false)} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="true"
-        aria-expanded={open}
-        aria-label={open ? 'Close business card options' : 'Download our digital business card'}
-        className="flex h-14 items-center gap-2 rounded-full bg-[#C9971F] pl-4 pr-5 text-white shadow-lg shadow-black/30 transition-transform hover:scale-105 cursor-pointer"
-      >
-        {open ? <FiX className="h-5 w-5" aria-hidden="true" /> : <FiCreditCard className="h-5 w-5" aria-hidden="true" />}
-        <span className="text-sm font-semibold whitespace-nowrap">{open ? 'Close' : 'Digital Business Card'}</span>
-      </button>
     </div>
   )
 }

@@ -81,7 +81,7 @@ const StudiosFooter = memo(function StudiosFooter() {
             <Link to="/privacy" className="hover:text-[#C9971F] transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-[#C9971F] transition-colors">Terms of Service</Link>
           </div>
-          <DepartmentSwitcher excludeKeys={['store']} className="text-[#4A4438]" />
+          <DepartmentSwitcher className="text-[#4A4438]" />
         </div>
       </div>
     </footer>
