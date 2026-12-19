@@ -75,43 +75,28 @@ afterEach(() => {
 })
 
 describe('StoreCatalogPage', () => {
-  it('renders every product with the CTA copy matching its own category', async () => {
-    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
-    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([PRODUCT_AGREEMENT, PRODUCT_TEMPLATE])
+  it('keeps the photographers section hidden even when the backend has products', async () => {
+    const categoriesSpy = vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
+    const productsSpy = vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([PRODUCT_AGREEMENT, PRODUCT_TEMPLATE])
     renderPage()
 
-    expect(await screen.findByText('Wedding Photography Agreement')).toBeInTheDocument()
-    expect(screen.getByText('Social Media Template Pack')).toBeInTheDocument()
-
-    const ctas = screen.getAllByTestId('product-card-cta')
-    expect(ctas.some((el) => el.textContent.includes('Customize & Buy'))).toBe(true)
-    expect(ctas.some((el) => el.textContent.includes('Add to Cart'))).toBe(true)
-  })
-
-  it('filters the product grid by the selected category', async () => {
-    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
-    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([PRODUCT_AGREEMENT, PRODUCT_TEMPLATE])
-    renderPage()
-
-    await screen.findByText('Wedding Photography Agreement')
-
-    fireEvent.click(screen.getByRole('button', { name: 'Templates' }))
-
+    expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText('Christmas Party Games Bundle')).toBeInTheDocument())
+    expect(screen.queryByRole('heading', { name: 'For photographers and small businesses' })).not.toBeInTheDocument()
     expect(screen.queryByText('Wedding Photography Agreement')).not.toBeInTheDocument()
-    expect(screen.getByText('Social Media Template Pack')).toBeInTheDocument()
+    expect(screen.queryByText('Social Media Template Pack')).not.toBeInTheDocument()
+    expect(categoriesSpy).not.toHaveBeenCalled()
+    expect(productsSpy).not.toHaveBeenCalled()
   })
 
-  it('shows every product again after switching back to "All"', async () => {
-    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
-    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([PRODUCT_AGREEMENT, PRODUCT_TEMPLATE])
+  it('shows quotations and agreements as coming soon, with no link to the hidden section', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([PRODUCT_AGREEMENT])
     renderPage()
 
-    await screen.findByText('Wedding Photography Agreement')
-    fireEvent.click(screen.getByRole('button', { name: 'Templates' }))
-    fireEvent.click(screen.getByRole('button', { name: 'All' }))
-
-    await waitFor(() => expect(screen.getByText('Wedding Photography Agreement')).toBeInTheDocument())
-    expect(screen.getByText('Social Media Template Pack')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'See agreements' })).not.toBeInTheDocument()
+    const tile = screen.getByRole('heading', { name: 'Quotations and agreements' }).closest('li')
+    expect(tile).toHaveTextContent('Coming soon')
   })
 
   it('always shows the printables, and hides the templates section when the backend catalog is empty', async () => {
@@ -176,28 +161,5 @@ describe('StoreCatalogPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Christmas/ }))
     expect(screen.queryByText('New Year 2027 Bundle')).not.toBeInTheDocument()
     expect(screen.getByText('Christmas Printables Mega Bundle')).toBeInTheDocument()
-  })
-
-  it('leaves out a backend product that has no published category', async () => {
-    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
-    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([
-      PRODUCT_AGREEMENT,
-      { ...PRODUCT_TEMPLATE, id: 'p3', name: 'Stray Test Product', categoryId: null },
-    ])
-    renderPage()
-
-    expect(await screen.findByText('Wedding Photography Agreement')).toBeInTheDocument()
-    expect(screen.queryByText('Stray Test Product')).not.toBeInTheDocument()
-  })
-
-  it('hides the templates section quietly when the catalog fails to load', async () => {
-    vi.spyOn(api, 'fetchDigitalStoreCategories').mockRejectedValue(new Error('boom'))
-    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
-    renderPage()
-
-    expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
-    await waitFor(() => expect(api.fetchDigitalStoreCategories).toHaveBeenCalled())
-    expect(screen.queryByText(/something went wrong/i)).not.toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'For photographers and small businesses' })).not.toBeInTheDocument()
   })
 })

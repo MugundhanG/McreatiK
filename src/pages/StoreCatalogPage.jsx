@@ -10,7 +10,8 @@
       around, and which can be bought today.
    4. For photographers: the customizable products
       sold through McreatiK's own checkout (backend
-      catalog), shown only when it loads with some.
+      catalog). Hidden for now (SHOW_TEMPLATES_SECTION);
+      the products stay in the backend.
    5. Questions people ask before buying.
    ============================================ */
 
@@ -141,6 +142,11 @@ function FilterPill({ label, isActive, onSelect }) {
   )
 }
 
+// The "For photographers and small businesses" section (agreements and guides
+// sold through McreatiK's own checkout) is hidden on the live site for now.
+// The products stay in the backend; set this to true to show the section again.
+const SHOW_TEMPLATES_SECTION = false
+
 export default function StoreCatalogPage() {
   const [categories, setCategories] = useState(null)
   const [products, setProducts] = useState(null)
@@ -153,6 +159,7 @@ export default function StoreCatalogPage() {
   useSEO(seoFor('/store'))
 
   useEffect(() => {
+    if (!SHOW_TEMPLATES_SECTION) return undefined
     let cancelled = false
     Promise.all([fetchDigitalStoreCategories(), fetchDigitalStoreProducts()])
       .then(([categoriesResult, productsResult]) => {
@@ -189,13 +196,13 @@ export default function StoreCatalogPage() {
   // Only shown once it has products to sell. While the catalog loads, if it
   // fails to load, or if it's empty, the section simply isn't there: the
   // printables above are the main shop, so there's no error to show.
-  const showTemplatesSection = !error && shelvedProducts.length > 0
+  const showTemplatesSection = SHOW_TEMPLATES_SECTION && !error && shelvedProducts.length > 0
 
   return (
     <StorePageShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <StoreHero onShop={shopOccasion} />
-        <StoreRange onShop={shopOccasion} hasAgreements={shelvedProducts.length > 0} />
+        <StoreRange onShop={shopOccasion} hasAgreements={showTemplatesSection} />
       </div>
 
       <div ref={shopRef} id="shop" className="scroll-mt-16">
