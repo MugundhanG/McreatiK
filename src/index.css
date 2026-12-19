@@ -114,20 +114,23 @@
      have hardcoded across ~12 files. */
   .theme-store {
     background: #f8f7fb;
-    --accent: #6A5DD0;
-    color: #17151f;
+    --accent: #0A1128;
+    color: #0A1128;
     --font-display: 'Archivo', sans-serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'Space Mono', monospace;
-    --store-accent: #8B7FE8;
-    --store-accent-hover: #7A6DE0;
-    --store-accent-soft: rgba(139, 127, 232, 0.1);
+    /* McreatiK brand: the logo's navy for fills (white text sits on it
+       comfortably) and its gold for highlights. */
+    --store-accent: #0A1128;
+    --store-accent-hover: #1B2550;
+    --store-accent-soft: rgba(216, 174, 85, 0.16);
+    --store-gold: #D8AE55;
     /* Darker than --store-accent specifically for small body-text (links,
-       labels) — #8B7FE8 direct on this background is roughly 3:1, fine for
-       fills/icons/borders but borderline for small text. Use this one for
-       anything read as text, --store-accent for anything read as a fill. */
-    --store-accent-text: #6A5DD0;
-    --store-ink: #17151f;
+       labels): the logo's gold darkened until small text on this background
+       passes contrast. Use this one for anything read as text in gold,
+       --store-accent for anything read as a fill. */
+    --store-accent-text: #8A6418;
+    --store-ink: #0A1128;
     --store-surface: #ffffff;
   }
   /* McreatiK master brand — the homepage's own identity, distinct from
@@ -212,7 +215,7 @@
   }
   .store-icon-badge:hover {
     transform: scale(1.08);
-    background: rgba(139, 127, 232, 0.2);
+    background: rgba(216, 174, 85, 0.26);
   }
   @media (prefers-reduced-motion: reduce) {
     .card-store-hover:hover,

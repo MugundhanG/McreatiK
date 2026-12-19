@@ -1,24 +1,21 @@
 /* ============================================
    Navbar Component — Store
-   Minimal bar for the Store department: wordmark +
-   department switcher, in the same frame language as
-   Tech/Studios' bars. The "Soon" tag is gone now that
-   /store is the real catalog (Task 12) rather than a
-   placeholder. Shows sign-in state (Task 10): a Log In
-   link when signed out, or the customer's name + Log
-   Out when signed in. Shows a cart badge (Task 13) when
-   signed in, reading its count straight from useCart() -
-   the same source of truth StoreCartPage.jsx renders
-   from, so the two can never disagree about what's in
-   the cart. No badge when signed out: the cart endpoint
-   is auth-gated, so there's nothing for it to reflect
-   yet (checkout is Task 14).
+   McreatiK logo + "Digital Store" (links to the
+   store's own front page), a "McreatiK home" button
+   back to the main site, and the department
+   switcher. There's no Log In link: printables are
+   bought on Topmate or Etsy, so most visitors never
+   need an account here. A customer who is already
+   signed in (from buying a template on McreatiK's
+   own checkout) still sees their cart and Log Out.
    ============================================ */
 
 import React, { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { FiHome } from 'react-icons/fi'
 import DepartmentSwitcher from '../ui/DepartmentSwitcher'
+import mcreatikLogo from '../../assets/mcreatik-logo-light-bg-nav.webp'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 
@@ -28,17 +25,16 @@ const StoreNavbar = memo(function StoreNavbar() {
 
   return (
     <motion.header
-      className="fixed top-0 left-0 right-0 z-40 border-b border-[#17151f]/10 bg-[#f8f7fb]/90 backdrop-blur-xl"
+      className="fixed top-0 left-0 right-0 z-40 border-b border-[#0A1128]/10 bg-[#f8f7fb]/90 backdrop-blur-xl"
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <Link to="/" className="shrink-0 inline-flex items-center gap-2">
-          <span className="font-display font-bold text-lg text-[var(--store-accent-text)]">
-            McreatiK
-          </span>
-          <span className="hidden sm:inline font-display font-semibold text-lg text-[#17151f]">Digital Store</span>
+        <Link to="/store" className="store-focus shrink-0 inline-flex items-center gap-3 rounded" aria-label="McreatiK Digital Store">
+          <img src={mcreatikLogo} alt="" width="163" height="120" className="h-10 w-auto" />
+          <span className="hidden h-6 w-px bg-[#0A1128]/15 sm:block" aria-hidden="true" />
+          <span className="hidden sm:inline font-display font-semibold text-lg text-[#0A1128]">Digital Store</span>
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-4">
@@ -72,12 +68,16 @@ const StoreNavbar = memo(function StoreNavbar() {
                   Log Out
                 </button>
               </div>
-            ) : (
-              <Link to="/store/login" className="text-sm font-semibold hover:underline text-[var(--store-accent-text)]">
-                Log In
-              </Link>
-            )
+            ) : null
           )}
+          <Link
+            to="/"
+            className="store-focus inline-flex items-center gap-1.5 rounded-full border border-[#0A1128]/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0A1128] transition-colors hover:border-[#0A1128]/40"
+          >
+            <FiHome className="h-4 w-4" aria-hidden="true" />
+            <span className="sm:hidden">Home</span>
+            <span className="hidden sm:inline">McreatiK home</span>
+          </Link>
           {/* Full pills (with labels) at sm+ fit comfortably; below that, the
               auth cluster alone already claims most of a 375px row, so the
               compact icon-only variant (already built for exactly this) keeps

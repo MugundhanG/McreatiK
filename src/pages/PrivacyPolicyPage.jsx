@@ -11,14 +11,14 @@ import LegalPage from '../components/legal/LegalPage'
 import { useSEO } from '../hooks/useSEO'
 import { seoFor } from '../seo/routes'
 
-const LAST_UPDATED = '30 September 2026'
+const LAST_UPDATED = '19 December 2026'
 
 const SECTIONS = [
   {
     id: 'introduction',
     heading: 'Introduction',
     body: [
-      'McreatiK ("we", "us", "our") operates as three departments under one roof: McreatiK Tech (websites, SEO, branding and digital services), McreatiK Studios (photography — weddings, portraits, events and albums) and the McreatiK Digital Store (downloadable digital documents and templates). We are based in Chennai, Tamil Nadu, India.',
+      'McreatiK ("we", "us", "our") operates as three departments under one roof: McreatiK Tech (websites, SEO, branding and digital services), McreatiK Studios (photography — weddings, portraits, events and albums) and the McreatiK Digital Store (printables, planners and templates to download). We are based in Chennai, Tamil Nadu, India.',
       'This policy explains what personal data we collect across mcreatik.com, why we collect it, who we share it with, and the rights you have over it under India’s Digital Personal Data Protection Act, 2023 ("DPDP Act"). It applies to visitors, enquirers, clients and Digital Store customers alike.',
     ],
   },
@@ -31,9 +31,10 @@ const SECTIONS = [
     ],
     list: [
       'Contact forms (Home, Tech and Studios): your name, email, phone number, message, and how you heard about us. These are sent to us by email through EmailJS.',
-      'Digital Store account: name, email and a password, which is stored hashed — we never store or see your plain-text password.',
-      'Digital Store orders: the items you buy, the details you type into a document’s customization form, any images you upload into a document, and the order’s payment status.',
-      'Payments: processed by Razorpay. McreatiK never sees or stores your card, UPI or bank account details — Razorpay handles those directly.',
+      'Printables bought on Topmate or Etsy: you check out on their site, under their own privacy policy. They may share with us your name, email address and order details so we can deliver and support your order.',
+      'Digital Store account (only for templates bought on mcreatik.com): name, email and a password, which is stored hashed — we never store or see your plain-text password.',
+      'Template orders on mcreatik.com: the items you buy, the details you type into a document’s customization form, any images you upload into a document, and the order’s payment status.',
+      'Payments: processed by Topmate, Etsy or Razorpay, depending on where you buy. McreatiK never sees or stores your card, UPI or bank account details — the payment provider handles those directly.',
       'Analytics: Google Analytics 4 runs site-wide, collecting cookies and anonymised usage data such as pages visited, device type and approximate location.',
     ],
   },
@@ -59,8 +60,8 @@ const SECTIONS = [
     id: 'payments',
     heading: 'Payments',
     body: [
-      'Digital Store payments are processed by Razorpay. When you pay, your card, UPI or bank details go directly to Razorpay — McreatiK never sees or stores them. We only receive confirmation of whether a payment succeeded, along with an order and transaction reference.',
-      'Once payment is confirmed, your files are delivered through secure, time-limited download links.',
+      'Printables are paid for on Topmate (in rupees) or Etsy (in US dollars). Templates bought on mcreatik.com are paid for through Razorpay. In every case your card, UPI or bank details go directly to that provider — McreatiK never sees or stores them. We only receive confirmation of whether a payment succeeded, along with an order reference.',
+      'Once payment is confirmed, your files are delivered by the platform you bought on. Files bought on mcreatik.com are delivered through secure, time-limited download links.',
     ],
   },
   {
@@ -75,7 +76,7 @@ const SECTIONS = [
     id: 'browser-storage',
     heading: 'Browser Storage',
     body: [
-      'The Digital Store uses your browser’s session storage to keep track of your cart and checkout state as you shop. This data stays in your browser and clears when your session ends — it isn’t used for tracking or advertising.',
+      'The Digital Store saves your choice of currency (rupees or US dollars) in your browser’s local storage, so prices show the way you picked next time. When you buy a template on mcreatik.com, it also uses session storage to keep track of your cart and checkout as you shop, which clears when your session ends. None of this is used for tracking or advertising, and it stays in your browser.',
     ],
   },
   {
@@ -83,7 +84,7 @@ const SECTIONS = [
     heading: 'Third-Party Links',
     navLabel: 'Third-party links',
     body: [
-      'Clicking our WhatsApp or Instagram buttons takes you to those services, where their own privacy policies apply. We don’t control, and aren’t responsible for, how those platforms handle your data.',
+      'Clicking our WhatsApp or Instagram buttons, or a Digital Store buy button that opens Topmate or Etsy, takes you to those services, where their own privacy policies apply. We don’t control, and aren’t responsible for, how those platforms handle your data.',
     ],
   },
   {
@@ -96,7 +97,9 @@ const SECTIONS = [
     list: [
       'EmailJS — delivers contact-form submissions to us by email.',
       'Google Analytics — site usage analytics.',
-      'Razorpay — payment processing for the Digital Store.',
+      'Topmate — checkout and delivery for printables bought in rupees.',
+      'Etsy — checkout and delivery for printables bought in US dollars.',
+      'Razorpay — payment processing for templates bought on mcreatik.com.',
       'Supabase — our database. Data may be stored on servers outside India, including in Japan.',
       'Cloudflare R2 — file storage for Digital Store downloads.',
       'Oracle Cloud — application hosting for McreatiK Studios’ backend.',
@@ -111,6 +114,7 @@ const SECTIONS = [
       'We keep enquiries (contact-form and booking submissions) for up to 24 months.',
       'Orders and invoices are kept for as long as tax law requires — currently up to 8 years.',
       'Digital Store accounts are kept until you ask us to delete them.',
+      'Orders placed on Topmate or Etsy are also kept by those platforms under their own policies.',
       'Analytics data is retained according to Google’s own retention settings.',
     ],
   },

@@ -52,20 +52,20 @@ export default function StoreRange({ onShop, hasAgreements }) {
 
   return (
     <section aria-labelledby="store-range-title" className="pb-16">
-      <h2 id="store-range-title" className="font-display text-xl font-bold tracking-tight text-[#1A1C33]">
+      <h2 id="store-range-title" className="font-display text-xl font-bold tracking-tight text-[#0A1128]">
         What you&apos;ll find here
       </h2>
-      <ul className="mt-6 grid gap-x-6 gap-y-8 border-t border-[#1A1C33]/15 pt-6 sm:grid-cols-2 lg:grid-cols-5">
+      <ul className="mt-6 grid gap-x-6 gap-y-8 border-t border-[#0A1128]/15 pt-6 sm:grid-cols-2 lg:grid-cols-5">
         {kinds.map(({ key, icon: Icon, name, text, action }) => {
           const soon = action.label === 'Coming soon'
           return (
             <li key={key} className="flex flex-col">
               <Icon className="h-5 w-5 text-[var(--store-accent-text)]" aria-hidden="true" />
-              <h3 className="mt-3 font-display text-base font-semibold text-[#1A1C33]">{name}</h3>
+              <h3 className="mt-3 font-display text-base font-semibold text-[#0A1128]">{name}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#55576B]">{text}</p>
               <div className="mt-auto pt-3 text-sm">
                 {soon ? (
-                  <span className="inline-block rounded-full bg-[#1A1C33]/[0.06] px-2.5 py-1 text-xs font-medium text-[#3E4057]">
+                  <span className="inline-block rounded-full bg-[#0A1128]/[0.06] px-2.5 py-1 text-xs font-medium text-[#3E4057]">
                     Coming soon
                   </span>
                 ) : action.onClick ? (

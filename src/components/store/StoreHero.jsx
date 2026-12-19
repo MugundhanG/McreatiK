@@ -28,7 +28,7 @@ const FACTS = [
 /* Printer's trim marks: short lines just outside each corner of the sheet,
    lined up with its edges, the way a print proof is marked for cutting. */
 function CropMarks() {
-  const line = 'absolute bg-[#1A1C33]/45'
+  const line = 'absolute bg-[#0A1128]/45'
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-0">
       <span className={`${line} -left-7 top-0 h-px w-4`} />
@@ -65,7 +65,7 @@ function SheetStack() {
               alt=""
               width="640"
               height="640"
-              className="block aspect-square w-full rounded-[3px] bg-white object-cover shadow-[0_1px_0_rgba(26,28,51,0.08),0_22px_40px_-18px_rgba(26,28,51,0.45)]"
+              className="block aspect-square w-full rounded-[3px] bg-white object-cover shadow-[0_1px_0_rgba(10,17,40,0.08),0_22px_40px_-18px_rgba(10,17,40,0.45)]"
             />
             {sheet.front ? <CropMarks /> : null}
           </motion.div>
@@ -80,25 +80,24 @@ export default function StoreHero({ onShop }) {
     <section className="grid items-center gap-12 pt-28 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:pt-36 lg:pb-20">
       <div>
         <p className="text-sm font-semibold text-[var(--store-accent-text)]">McreatiK Digital Store</p>
-        <h1 className="mt-4 max-w-[15ch] font-display text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.025em] text-[#1A1C33] sm:text-[3.4rem]">
-          Planners, printables and templates for the year you want.
+        <h1 className="mt-4 max-w-[15ch] font-display text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.025em] text-[#0A1128] sm:text-[3.4rem]">
+          Planners, printables and templates to make your lives easier.
         </h1>
         <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-[#55576B]">
-          Plan your year, host every festival, keep kids learning and finish client work faster. Designed in India,
-          ready to download in rupees or US dollars.
+          Plan your year, host every festival, keep kids learning and grow and finish client work faster. Designed in India, ready to download instantly.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => onShop('new-year')}
-            className="store-focus inline-flex items-center rounded-full bg-[#1A1C33] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B2E52]"
+            className="store-focus inline-flex items-center rounded-full bg-[#0A1128] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1B2550]"
           >
             Shop New Year 2027
           </button>
           <button
             type="button"
             onClick={() => onShop('christmas')}
-            className="store-focus inline-flex items-center rounded-full border border-[#1A1C33]/20 bg-white px-6 py-3 text-sm font-semibold text-[#1A1C33] transition-colors hover:border-[#1A1C33]/50"
+            className="store-focus inline-flex items-center rounded-full border border-[#0A1128]/20 bg-white px-6 py-3 text-sm font-semibold text-[#0A1128] transition-colors hover:border-[#0A1128]/50"
           >
             Shop Christmas
           </button>

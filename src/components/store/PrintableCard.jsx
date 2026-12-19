@@ -39,7 +39,7 @@ function BuyActions({ product, currency }) {
         rel="noopener noreferrer"
         data-testid={TEST_ID[currency]}
         aria-label={`Buy ${product.name} for ${formatPrice(currency, price.amount)} on ${CURRENCIES[currency].checkout}`}
-        className="store-focus inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1A1C33] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2B2E52]"
+        className="store-focus inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0A1128] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1B2550]"
       >
         Buy now
         <FiExternalLink className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -49,7 +49,7 @@ function BuyActions({ product, currency }) {
         target="_blank"
         rel="noopener noreferrer"
         data-testid={TEST_ID[other]}
-        className="store-focus self-center rounded text-xs text-[#55576B] underline decoration-[#55576B]/40 underline-offset-4 hover:text-[#1A1C33]"
+        className="store-focus self-center rounded text-xs text-[#55576B] underline decoration-[#55576B]/40 underline-offset-4 hover:text-[#0A1128]"
       >
         {CURRENCIES[other].otherLabel} ({formatPrice(other, otherPrice.amount)})
       </a>
@@ -60,7 +60,7 @@ function BuyActions({ product, currency }) {
 function PriceLine({ product, currency, children }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <span className="font-display text-2xl font-bold tracking-tight text-[#1A1C33]">
+      <span className="font-display text-2xl font-bold tracking-tight text-[#0A1128]">
         {formatPrice(currency, product.prices[currency].amount)}
       </span>
       {children ?? <span className="text-xs text-[#55576B]">Checkout on {CURRENCIES[currency].checkout}</span>}
@@ -71,11 +71,11 @@ function PriceLine({ product, currency, children }) {
 export default function PrintableCard({ product, currency }) {
   return (
     <article className="flex flex-col">
-      <div className="overflow-hidden rounded-[10px] border border-[#1A1C33]/10 bg-white">
+      <div className="overflow-hidden rounded-[10px] border border-[#0A1128]/10 bg-white">
         <img src={product.image} alt={`${product.name} preview`} loading="lazy" width="640" height="640" className="aspect-square w-full object-cover" />
       </div>
       <div className="mt-4 flex flex-1 flex-col">
-        <h3 className="font-display text-[17px] font-semibold leading-snug text-[#1A1C33]">{product.name}</h3>
+        <h3 className="font-display text-[17px] font-semibold leading-snug text-[#0A1128]">{product.name}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-[#55576B]">{product.description}</p>
         <SpecList specs={product.specs} />
         <div className="mt-auto space-y-3 pt-5">
@@ -91,22 +91,22 @@ export function BundleCard({ collection, product, currency }) {
   const { parts, separately, saving } = bundleSaving(collection, product, currency)
 
   return (
-    <article className="grid overflow-hidden rounded-2xl border border-[#1A1C33]/10 bg-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <article className="grid overflow-hidden rounded-2xl border border-[#0A1128]/10 bg-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="bg-[#F1F0F6]">
         <img src={product.image} alt={`${product.name} preview`} loading="lazy" width="640" height="640" className="aspect-square h-full w-full object-cover" />
       </div>
       <div className="flex flex-col p-6 sm:p-8">
         <p className="text-sm font-semibold text-[var(--store-accent-text)]">Bundle of {parts.length}, best value</p>
-        <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-[#1A1C33] sm:text-[1.75rem]">
+        <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-[#0A1128] sm:text-[1.75rem]">
           {product.name}
         </h3>
         <p className="mt-2 max-w-[52ch] leading-relaxed text-[#55576B]">{product.description}</p>
 
-        <h4 className="mt-6 text-sm font-semibold text-[#1A1C33]">What&apos;s inside</h4>
-        <ul className="mt-2 divide-y divide-[#1A1C33]/10 border-y border-[#1A1C33]/10 text-sm">
+        <h4 className="mt-6 text-sm font-semibold text-[#0A1128]">What&apos;s inside</h4>
+        <ul className="mt-2 divide-y divide-[#0A1128]/10 border-y border-[#0A1128]/10 text-sm">
           {parts.map((part) => (
             <li key={part.id} className="flex items-center justify-between gap-4 py-2.5">
-              <span className="text-[#1A1C33]">{part.shortName}</span>
+              <span className="text-[#0A1128]">{part.shortName}</span>
               <span className="whitespace-nowrap text-[#55576B]">{formatPrice(currency, part.prices[currency].amount)}</span>
             </li>
           ))}

@@ -34,7 +34,9 @@ describe('StoreNavbar — cart badge', () => {
     globalThis.fetch = vi.fn().mockResolvedValue(SIGNED_OUT)
     renderNavbar()
 
-    await waitFor(() => expect(screen.getByText('Log In')).toBeInTheDocument())
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled())
+    expect(screen.queryByText('Log In')).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /home/i })).toHaveAttribute('href', '/')
     expect(screen.queryByLabelText(/cart, \d+ item/i)).not.toBeInTheDocument()
   })
 

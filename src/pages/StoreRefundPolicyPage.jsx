@@ -1,10 +1,10 @@
 /* ============================================
    StoreRefundPolicyPage
    Refund & cancellation policy for the Digital Store's
-   instant-download document products. Linked from the
-   footer and from the cart's checkout button, and written
-   to double as the visible policy Razorpay's live-mode
-   KYC review looks for.
+   instant-download products, whether bought on Topmate,
+   Etsy or mcreatik.com's own Razorpay checkout. Linked
+   from the footer and the cart's checkout button, and
+   still the visible policy Razorpay's KYC review needs.
    ============================================ */
 
 import React from 'react'
@@ -19,41 +19,51 @@ const SECTIONS = [
   {
     heading: 'What you’re buying',
     body: [
-      'Every product in the Digital Store is a digital document, generated from the information you enter and delivered as a downloadable file. Nothing is shipped — there is no physical good, and there is no waiting period between payment and delivery.',
-      'Before you pay, the product page shows a live preview of your document as you fill in the form, so you can check names, dates and other details are correct before checkout.',
+      'Everything in the McreatiK Digital Store is a digital file, such as a printable PDF or a template. Nothing is shipped, and your files are ready to download as soon as your payment goes through.',
+      'You can buy in two ways:',
     ],
+    list: [
+      'Printables (planners, party kits, kids activities): you pay in rupees on Topmate or in US dollars on Etsy, and download from that checkout.',
+      'Templates for photographers and businesses: you fill in your details, preview the document and pay in rupees here on mcreatik.com, through Razorpay.',
+    ],
+    after: 'Each product shows its preview images, page count and paper sizes before you buy, so please check them before you pay.',
   },
   {
     heading: 'Cancellations',
     body: [
-      'You can leave checkout at any point before payment completes with no charge and nothing to cancel.',
-      'Once a payment is successfully completed, the order cannot be cancelled. Because delivery is instant and digital, there is no gap between "ordered" and "delivered" in which a cancellation would apply.',
+      'You can leave any checkout before your payment completes, with no charge and nothing to cancel.',
+      'Once a payment is completed, the order can’t be cancelled, because the files are delivered to you straight away.',
     ],
   },
   {
     heading: 'Refunds',
     body: [
-      'Because these are instantly-delivered digital goods, we’re not able to offer refunds for a change of mind, or for incorrect details you entered and confirmed in the live preview before paying — please review the preview carefully before completing checkout.',
-      'You are entitled to a full refund if any of the following happen:',
+      'Because the files are delivered instantly, we can’t offer refunds for a change of mind, for buying the wrong paper size, or for details you typed and confirmed in a template’s preview before paying.',
+      'You are entitled to a full refund, or a replacement file if you prefer, if any of these happen:',
     ],
     list: [
-      'Your payment was deducted but the order failed to complete or no download was issued.',
+      'You were charged but didn’t receive a download.',
       'You were charged more than once for the same order.',
-      'The delivered file is corrupted, unopenable, or is not the product you ordered.',
+      'A file is damaged, won’t open, or isn’t the product described on its listing.',
     ],
-    after: 'In any of these cases, contact us within 7 days of purchase with your order ID and we’ll issue a refund — no back-and-forth required.',
+    after: 'Contact us within 7 days of your purchase and we’ll put it right.',
   },
   {
-    heading: 'How to request a refund',
+    heading: 'How to ask for a refund',
     body: [
-      'Email connect@mcreatik.com with your order ID and what went wrong. We aim to respond within 2 business days.',
-      'Approved refunds are issued to your original payment method via Razorpay and typically appear within 5–7 business days, depending on your bank.',
+      'Email connect@mcreatik.com with what went wrong and where you bought it. We aim to reply within 2 business days.',
     ],
+    list: [
+      'Bought on Topmate: include the email address you used at checkout and your Topmate receipt.',
+      'Bought on Etsy: include your Etsy order number, or message the McreatiK shop on Etsy. Etsy’s own purchase protection also applies to Etsy orders.',
+      'Bought on mcreatik.com: include your order ID.',
+    ],
+    after: 'Approved refunds go back through the platform you paid on, to your original payment method. They usually show up within 5 to 7 business days, depending on your bank.',
   },
   {
     heading: 'Changes to this policy',
     body: [
-      'We may update this policy from time to time. The version in effect at the time of your purchase is the one that applies to that order.',
+      'We may update this policy from time to time. The version in place on the day you bought is the one that applies to your order.',
     ],
   },
 ]
@@ -69,7 +79,7 @@ export default function StoreRefundPolicyPage() {
             align="left"
             eyebrow="Policy"
             title="Refund & Cancellation Policy"
-            subtitle="Last updated 19 September 2026. Applies to all Digital Store orders."
+            subtitle="Last updated 19 December 2026. Applies to every Digital Store purchase, on Topmate, Etsy or mcreatik.com."
           />
 
           <div className="mt-12 space-y-10">

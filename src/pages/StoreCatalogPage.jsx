@@ -10,7 +10,7 @@
       around, and which can be bought today.
    4. For photographers: the customizable products
       sold through McreatiK's own checkout (backend
-      catalog), shown only when there are some.
+      catalog), shown only when it loads with some.
    5. Questions people ask before buying.
    ============================================ */
 
@@ -48,7 +48,7 @@ function OccasionFilter({ value, onChange }) {
             aria-pressed={active}
             onClick={() => onChange(option.key)}
             className={`store-focus whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-              active ? 'bg-[#1A1C33] text-white' : 'text-[#3E4057] hover:bg-[#1A1C33]/[0.06]'
+              active ? 'bg-[#0A1128] text-white' : 'text-[#3E4057] hover:bg-[#0A1128]/[0.06]'
             }`}
           >
             {option.label}
@@ -66,7 +66,7 @@ function CurrencySwitch({ value, onChange }) {
       <span id="currency-label" className="hidden text-sm text-[#55576B] sm:inline">
         Prices in
       </span>
-      <div role="radiogroup" aria-labelledby="currency-label" className="flex rounded-full bg-[#1A1C33]/[0.06] p-1">
+      <div role="radiogroup" aria-labelledby="currency-label" className="flex rounded-full bg-[#0A1128]/[0.06] p-1">
         {Object.values(CURRENCIES).map((c) => {
           const active = value === c.code
           return (
@@ -78,7 +78,7 @@ function CurrencySwitch({ value, onChange }) {
               aria-label={`${c.label}, checkout on ${c.checkout}`}
               onClick={() => onChange(c.code)}
               className={`store-focus rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
-                active ? 'bg-white text-[#1A1C33] shadow-[0_1px_2px_rgba(26,28,51,0.15)]' : 'text-[#55576B] hover:text-[#1A1C33]'
+                active ? 'bg-white text-[#0A1128] shadow-[0_1px_2px_rgba(10,17,40,0.15)]' : 'text-[#55576B] hover:text-[#0A1128]'
               }`}
             >
               {c.label}
@@ -96,9 +96,9 @@ function Collection({ collection, currency }) {
 
   return (
     <section id={collection.key} aria-labelledby={`${collection.key}-title`} className="scroll-mt-36">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-[#1A1C33]/10 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-[#0A1128]/10 pb-4">
         <div>
-          <h2 id={`${collection.key}-title`} className="font-display text-2xl font-bold tracking-tight text-[#1A1C33] sm:text-3xl">
+          <h2 id={`${collection.key}-title`} className="font-display text-2xl font-bold tracking-tight text-[#0A1128] sm:text-3xl">
             {collection.label}
           </h2>
           <p className="mt-1.5 text-[#55576B]">{collection.subtitle}</p>
@@ -132,29 +132,12 @@ function FilterPill({ label, isActive, onSelect }) {
       {isActive ? (
         <motion.span
           layoutId="catalog-filter-pill"
-          className="absolute inset-0 bg-[#1A1C33] rounded-full"
+          className="absolute inset-0 bg-[#0A1128] rounded-full"
           transition={{ type: 'spring', bounce: 0.15, duration: 0.4 }}
         />
       ) : null}
       <span className="relative z-10">{label}</span>
     </button>
-  )
-}
-
-function CatalogSkeleton() {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="card-store overflow-hidden">
-          <div className="w-full h-48 shimmer" />
-          <div className="p-5 space-y-3">
-            <div className="h-4 shimmer rounded w-2/3" />
-            <div className="h-3 shimmer rounded w-1/2" />
-            <div className="h-6 shimmer rounded w-1/3 mt-4" />
-          </div>
-        </div>
-      ))}
-    </div>
   )
 }
 
@@ -203,10 +186,10 @@ export default function StoreCatalogPage() {
   const visibleProducts = shelvedProducts.filter(
     (product) => selectedCategoryId === ALL_CATEGORIES_FILTER || product.categoryId === selectedCategoryId
   )
-  const isLoading = !products && !categories && !error
-  // Only shown once there's something in it (or something to say about it), so
-  // an empty backend catalog never leaves an empty shelf on the page.
-  const showTemplatesSection = isLoading || Boolean(error) || shelvedProducts.length > 0
+  // Only shown once it has products to sell. While the catalog loads, if it
+  // fails to load, or if it's empty, the section simply isn't there: the
+  // printables above are the main shop, so there's no error to show.
+  const showTemplatesSection = !error && shelvedProducts.length > 0
 
   return (
     <StorePageShell>
@@ -216,7 +199,7 @@ export default function StoreCatalogPage() {
       </div>
 
       <div ref={shopRef} id="shop" className="scroll-mt-16">
-        <div className="sticky top-16 z-30 border-y border-[#1A1C33]/10 bg-[#f8f7fb]/90 backdrop-blur-xl">
+        <div className="sticky top-16 z-30 border-y border-[#0A1128]/10 bg-[#f8f7fb]/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
             <OccasionFilter value={occasion} onChange={setOccasion} />
             <CurrencySwitch value={currency} onChange={setCurrency} />
@@ -235,8 +218,8 @@ export default function StoreCatalogPage() {
 
         {showTemplatesSection ? (
           <section id="photographers" aria-labelledby="photographers-title" className="scroll-mt-32">
-            <div className="border-b border-[#1A1C33]/10 pb-4">
-              <h2 id="photographers-title" className="font-display text-2xl font-bold tracking-tight text-[#1A1C33] sm:text-3xl">
+            <div className="border-b border-[#0A1128]/10 pb-4">
+              <h2 id="photographers-title" className="font-display text-2xl font-bold tracking-tight text-[#0A1128] sm:text-3xl">
                 For photographers and small businesses
               </h2>
               <p className="mt-1.5 max-w-[62ch] text-[#55576B]">
@@ -244,14 +227,6 @@ export default function StoreCatalogPage() {
                 templates are coming soon.
               </p>
             </div>
-
-            {error ? (
-              <p className="mt-8 text-red-700">
-                Something went wrong loading the catalog. Refresh the page, or email connect@mcreatik.com if it keeps happening.
-              </p>
-            ) : null}
-
-            {isLoading ? <div className="mt-10"><CatalogSkeleton /></div> : null}
 
             {categories?.length > 1 ? (
               <div role="group" aria-label="Filter by category" className="mt-8 flex flex-wrap gap-2">

@@ -37,10 +37,9 @@ export const DEPARTMENTS = [
     fullName: 'McreatiK Digital Store',
     path: '/store',
     icon: FiPackage,
-    accent: '#8B7FE8',
-    // No dedicated Store logo mark yet (the department is still a
-    // placeholder) — DepartmentTransitionOverlay falls back to the
-    // icon above whenever `logo` is null.
+    accent: '#D8AE55',
+    // No dedicated Store logo mark yet — DepartmentTransitionOverlay
+    // falls back to the icon above whenever `logo` is null.
     logo: null,
   },
 ]

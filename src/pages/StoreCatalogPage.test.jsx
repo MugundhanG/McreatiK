@@ -190,11 +190,14 @@ describe('StoreCatalogPage', () => {
     expect(screen.queryByText('Stray Test Product')).not.toBeInTheDocument()
   })
 
-  it('shows an error message when the catalog fails to load', async () => {
+  it('hides the templates section quietly when the catalog fails to load', async () => {
     vi.spyOn(api, 'fetchDigitalStoreCategories').mockRejectedValue(new Error('boom'))
     vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
     renderPage()
 
-    expect(await screen.findByText(/something went wrong loading the catalog/i)).toBeInTheDocument()
+    expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
+    await waitFor(() => expect(api.fetchDigitalStoreCategories).toHaveBeenCalled())
+    expect(screen.queryByText(/something went wrong/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'For photographers and small businesses' })).not.toBeInTheDocument()
   })
 })

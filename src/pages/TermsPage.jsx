@@ -12,7 +12,7 @@ import LegalPage from '../components/legal/LegalPage'
 import { useSEO } from '../hooks/useSEO'
 import { seoFor } from '../seo/routes'
 
-const LAST_UPDATED = '30 September 2026'
+const LAST_UPDATED = '19 December 2026'
 
 const SECTIONS = [
   {
@@ -20,7 +20,7 @@ const SECTIONS = [
     heading: 'Agreement to These Terms',
     navLabel: 'Agreement to these terms',
     body: [
-      'These Terms of Service govern your use of mcreatik.com and any service you book or buy from McreatiK — across McreatiK Tech (websites, SEO, branding and digital services), McreatiK Studios (photography) and the McreatiK Digital Store (downloadable digital documents and templates). We are based in Chennai, Tamil Nadu, India.',
+      'These Terms of Service govern your use of mcreatik.com and any service you book or buy from McreatiK — across McreatiK Tech (websites, SEO, branding and digital services), McreatiK Studios (photography) and the McreatiK Digital Store (printables, planners and templates to download). We are based in Chennai, Tamil Nadu, India.',
       'By using this site or engaging any of our services, you agree to these terms. If you don’t agree, please don’t use the site or our services.',
     ],
   },
@@ -29,7 +29,7 @@ const SECTIONS = [
     heading: 'Using This Website',
     navLabel: 'Using this website',
     body: [
-      'You agree to provide accurate information when contacting us, booking a service, or creating a Digital Store account — quotes, deliverables and orders are only as reliable as the details you give us.',
+      'You agree to provide accurate information when contacting us, booking a service, or buying from the Digital Store — quotes, deliverables and orders are only as reliable as the details you give us.',
     ],
   },
   {
@@ -62,7 +62,10 @@ const SECTIONS = [
     heading: 'McreatiK Digital Store',
     navLabel: 'Digital Store',
     body: [
-      'Products you buy from the Digital Store are licensed for your personal or business use only — you may not resell or redistribute them.',
+      'Printables (planners, trackers, party kits and kids activities) are licensed for your personal use. You may print them as often as you like for yourself, your family and your own events.',
+      'Templates for photographers and businesses (such as agreements, quotations and album PSD templates) may be used in your own business, for your own clients.',
+      'You may not resell, share, upload or redistribute any Digital Store file, whether edited or not.',
+      'Printables are sold through Topmate (in rupees) and Etsy (in US dollars). When you buy there, that platform’s own terms also apply to your purchase. Templates bought on mcreatik.com are paid for through Razorpay.',
     ],
     after: (
       <>
@@ -101,7 +104,7 @@ const SECTIONS = [
     heading: 'Third-Party Links',
     navLabel: 'Third-party links',
     body: [
-      'Our site links to third-party services such as WhatsApp, Instagram and Razorpay. We’re not responsible for the content, policies or practices of those third parties.',
+      'Our site links to third-party services such as WhatsApp, Instagram, Topmate, Etsy and Razorpay. We’re not responsible for the content, policies or practices of those third parties.',
     ],
   },
   {

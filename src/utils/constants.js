@@ -1004,7 +1004,7 @@ export const HOME_EXPLORE_AREAS = [
     bullets: ['Printables', 'Planners', 'Templates'],
     cta: 'Shop printables',
     href: '/store',
-    accent: '#8B7FE8',
+    accent: '#D8AE55',
   },
 ]
 

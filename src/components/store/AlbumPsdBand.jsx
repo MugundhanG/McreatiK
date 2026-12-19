@@ -37,7 +37,7 @@ function SpreadDrawing() {
 export default function AlbumPsdBand() {
   return (
     <section id="album-templates" aria-labelledby="album-templates-title" className="scroll-mt-32">
-      <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-[#1A1C33] px-6 py-10 text-white sm:px-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:py-14">
+      <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-[#0A1128] px-6 py-10 text-white sm:px-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:py-14">
         <div>
           <span className="inline-block rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white/80">
             Coming soon
@@ -54,7 +54,7 @@ export default function AlbumPsdBand() {
             href={getWhatsAppHref(ALBUM_PSD_ENQUIRY_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="store-focus-light mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A1C33] transition-colors hover:bg-[#E9E7F5]"
+            className="store-focus-light mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A1128] transition-colors hover:bg-[#E9E7F5]"
           >
             <FiMessageCircle className="h-4 w-4" aria-hidden="true" />
             Get notified on WhatsApp
