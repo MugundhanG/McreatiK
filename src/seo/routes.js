@@ -245,11 +245,11 @@ export const ROUTES = {
   /* ---------- Store ---------- */
   '/store': {
     section: 'store',
-    title: 'Printable Party Games & 2027 Planner | McreatiK Store',
+    title: 'Planners, Party Printables & Templates | McreatiK Store',
     description:
-      'Printable Christmas and New Year party games, a 2027 planner, a goal-setting kit and templates for photographers. Pay in rupees or dollars and download instantly.',
-    h1: "Printables for parties, planning and the kids' table.",
-    intro: 'Ready-to-print PDFs, designed in Chennai. Pay in rupees or US dollars, download in seconds and print tonight.',
+      'Printable planners and trackers, festival party kits, kids activities and templates, designed in India. Pay in rupees or US dollars and download instantly.',
+    h1: 'Planners, printables and templates for the year you want.',
+    intro: 'Plan your year, host every festival, keep kids learning and finish client work faster. Designed in India, ready to download in rupees or US dollars.',
     sitemap: true,
     priority: 0.6,
   },

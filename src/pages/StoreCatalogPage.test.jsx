@@ -121,7 +121,7 @@ describe('StoreCatalogPage', () => {
 
     expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
     expect(screen.getByText('Christmas Party Games Bundle')).toBeInTheDocument()
-    await waitFor(() => expect(screen.queryByText(/templates for photographers/i)).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'For photographers and small businesses' })).not.toBeInTheDocument())
   })
 
   it('gives every printable a rupee (Topmate) and a dollar (Etsy) buy link', () => {

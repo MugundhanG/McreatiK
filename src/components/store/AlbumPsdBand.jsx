@@ -46,8 +46,9 @@ export default function AlbumPsdBand() {
             Wedding album PSD templates
           </h2>
           <p className="mt-4 max-w-[50ch] leading-relaxed text-white/75">
-            Editable Photoshop album spreads for photographers and editors, from the team that designs McreatiK
-            Studios&apos; wedding albums. Drop in your photos and send the album to print.
+            Ready-made album layouts for Photoshop that make album design easier for photographers and editors. Drop in
+            your photos, adjust and send the album to print. Made by the team that designs McreatiK Studios&apos;
+            wedding albums.
           </p>
           <a
             href={getWhatsAppHref(ALBUM_PSD_ENQUIRY_MESSAGE)}

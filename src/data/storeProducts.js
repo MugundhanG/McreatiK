@@ -26,7 +26,7 @@ export const STORE_COLLECTIONS = [
   {
     key: 'new-year',
     label: 'New Year 2027',
-    subtitle: 'Games for the 31st, a full 2027 planner and a kit for setting your goals.',
+    subtitle: 'Plan the year you want with a 2027 planner and a resolution kit, then celebrate with games for the 31st.',
     products: [
       {
         id: 'ny-bundle',
@@ -81,7 +81,7 @@ export const STORE_COLLECTIONS = [
   {
     key: 'christmas',
     label: 'Christmas',
-    subtitle: 'Download tonight and print at home: party games, kids activities and gift tags.',
+    subtitle: 'Everything for a festive party at home or at work: games, gift tags and activities for kids.',
     products: [
       {
         id: 'xmas-mega-bundle',

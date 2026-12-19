@@ -80,11 +80,12 @@ export default function StoreHero({ onShop }) {
     <section className="grid items-center gap-12 pt-28 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:pt-36 lg:pb-20">
       <div>
         <p className="text-sm font-semibold text-[var(--store-accent-text)]">McreatiK Digital Store</p>
-        <h1 className="mt-4 max-w-[13ch] font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.025em] text-[#1A1C33] sm:text-6xl">
-          Printables for parties, planning and the kids&apos; table.
+        <h1 className="mt-4 max-w-[15ch] font-display text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.025em] text-[#1A1C33] sm:text-[3.4rem]">
+          Planners, printables and templates for the year you want.
         </h1>
-        <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-[#55576B]">
-          Ready-to-print PDFs, designed in Chennai. Pay in rupees or US dollars, download in seconds and print tonight.
+        <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-[#55576B]">
+          Plan your year, host every festival, keep kids learning and finish client work faster. Designed in India,
+          ready to download in rupees or US dollars.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <button

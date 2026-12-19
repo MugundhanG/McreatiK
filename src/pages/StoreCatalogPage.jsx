@@ -6,6 +6,8 @@
       pick ₹ (Topmate) or $ (Etsy), then each
       collection's bundle and its single printables.
    3. Album PSD templates: coming soon, as an enquiry.
+   1b. The five kinds of product the store is built
+      around, and which can be bought today.
    4. For photographers: the customizable products
       sold through McreatiK's own checkout (backend
       catalog), shown only when there are some.
@@ -17,6 +19,7 @@ import { motion } from 'framer-motion'
 import StorePageShell from '../components/layout/StorePageShell'
 import ProductCard from '../components/digital-store/ProductCard'
 import StoreHero from '../components/store/StoreHero'
+import StoreRange from '../components/store/StoreRange'
 import PrintableCard, { BundleCard } from '../components/store/PrintableCard'
 import AlbumPsdBand from '../components/store/AlbumPsdBand'
 import StoreFaq from '../components/store/StoreFaq'
@@ -209,6 +212,7 @@ export default function StoreCatalogPage() {
     <StorePageShell>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <StoreHero onShop={shopOccasion} />
+        <StoreRange onShop={shopOccasion} hasAgreements={shelvedProducts.length > 0} />
       </div>
 
       <div ref={shopRef} id="shop" className="scroll-mt-16">
@@ -233,10 +237,11 @@ export default function StoreCatalogPage() {
           <section id="photographers" aria-labelledby="photographers-title" className="scroll-mt-32">
             <div className="border-b border-[#1A1C33]/10 pb-4">
               <h2 id="photographers-title" className="font-display text-2xl font-bold tracking-tight text-[#1A1C33] sm:text-3xl">
-                Templates for photographers
+                For photographers and small businesses
               </h2>
-              <p className="mt-1.5 max-w-[60ch] text-[#55576B]">
-                Fill in your details, see a preview, and pay securely here on McreatiK. Paid in rupees.
+              <p className="mt-1.5 max-w-[62ch] text-[#55576B]">
+                Agreement templates and guides you fill in, preview and pay for here on McreatiK, in rupees. Quotation
+                templates are coming soon.
               </p>
             </div>
 
