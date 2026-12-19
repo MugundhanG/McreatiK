@@ -242,15 +242,16 @@ export const ROUTES = {
     priority: 0.2,
   },
 
-  /* ---------- Store — kept out of search until it launches ---------- */
+  /* ---------- Store ---------- */
   '/store': {
     section: 'store',
-    noindex: true,
-    title: 'Digital Store | McreatiK',
+    title: 'Printable Party Games & 2027 Planner | McreatiK Store',
     description:
-      'Ready-to-buy and ready-to-customize digital products — fill in your details, preview instantly, and download.',
-    h1: 'Ready-made and customizable digital products',
-    intro: 'Fill in your details, preview instantly, and download — ready in minutes.',
+      'Printable Christmas and New Year party games, a 2027 planner, a goal-setting kit and templates for photographers. Pay in rupees or dollars and download instantly.',
+    h1: 'Printables you can download and use today',
+    intro: 'Party games, planners and kids activities. Pay in rupees from India or in dollars on Etsy, then download straight away.',
+    sitemap: true,
+    priority: 0.6,
   },
   '/store/refund-policy': {
     section: 'store',

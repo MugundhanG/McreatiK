@@ -1,6 +1,6 @@
 # McreatiK
 
-> McreatiK is a Chennai, India company with three parts: McreatiK Studios (tech-led wedding and event photography), McreatiK Tech (websites for businesses worldwide) and Instant Memories (live QR photo galleries for photography studios).
+> McreatiK is a Chennai, India company with four parts: McreatiK Studios (tech-led wedding and event photography), McreatiK Tech (websites for businesses worldwide), Instant Memories (live QR photo galleries for photography studios) and the McreatiK Digital Store (printables and templates to download).
 
 ## McreatiK Studios
 
@@ -27,6 +27,12 @@ Website design and development, landing pages, branding and SEO for businesses w
 
 - [McreatiK Tech](https://mcreatik.com/tech): services and packages
 - [FAQ](https://mcreatik.com/tech/faq)
+
+## McreatiK Digital Store
+
+Printable products to download and use straight away: Christmas and New Year 2027 party games, a 2027 planner (printable and digital), a New Year goal-setting kit, kids Christmas activities and gift tags. Buyers in India pay in rupees on Topmate; buyers elsewhere pay in US dollars on Etsy. Wedding album PSD templates for photographers are coming soon.
+
+- [Digital Store](https://mcreatik.com/store): all printables with prices and buy links
 
 ## Contact
 

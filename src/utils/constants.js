@@ -952,7 +952,7 @@ export const HOME_NAV_LINKS = [
   { label: 'Tech', href: '/tech', type: 'route' },
   { label: 'Studios', href: '/studios', type: 'route' },
   { label: 'Instant Memories', href: '/instant-memories', type: 'route' },
-  { label: 'Digital Store', href: '/store', type: 'disabled' },
+  { label: 'Digital Store', href: '/store', type: 'route' },
   { label: 'About', href: '#about', type: 'anchor' },
   { label: 'Contact', href: '#contact', type: 'anchor' },
 ]
@@ -997,19 +997,14 @@ export const HOME_EXPLORE_AREAS = [
   {
     key: 'store',
     icon: FiPackage,
-    kicker: 'Start With Something Ready',
+    kicker: 'Download And Use Today',
     name: 'McreatiK Digital Store',
-    tagline: 'Digital products and creative resources to help you get moving faster.',
-    longDescription: 'Digital products, templates and creative resources to help you create, launch and grow.',
-    bullets: ['Templates', 'Digital downloads', 'Creative resources'],
-    cta: 'Coming Soon',
+    tagline: 'Printable party games, planners and templates, ready to download.',
+    longDescription: 'Printables and templates you can buy, download and use straight away, in rupees or dollars.',
+    bullets: ['Printables', 'Planners', 'Templates'],
+    cta: 'Shop printables',
     href: '/store',
     accent: '#8B7FE8',
-    // Still fully built and reachable directly at /store - just not yet
-    // promoted from the homepage while the catalog is thin. ExploreMcreatik
-    // already renders `cta` as plain (unlinked) text whenever this is set,
-    // instead of the Link every other card gets.
-    comingSoon: true,
   },
 ]
 

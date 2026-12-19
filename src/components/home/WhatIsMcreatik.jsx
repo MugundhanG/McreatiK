@@ -93,7 +93,10 @@ const WhatIsMcreatik = memo(function WhatIsMcreatik() {
                 moments a screen can&apos;t. Different crafts, the same standard — one place to talk to about either.
               </p>
               <p className="mt-6 font-mono-label text-[11px] uppercase tracking-wider text-[#8890AE]">
-                Next: McreatiK Digital Store — coming soon
+                Also:{' '}
+                <Link to="/store" className="text-[#D8AE55] underline underline-offset-4 hover:text-[#F0CB7E]">
+                  McreatiK Digital Store — printables to download today
+                </Link>
               </p>
             </div>
           </TileReveal>

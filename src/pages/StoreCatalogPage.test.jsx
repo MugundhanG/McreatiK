@@ -114,12 +114,48 @@ describe('StoreCatalogPage', () => {
     expect(screen.getByText('Social Media Template Pack')).toBeInTheDocument()
   })
 
-  it('shows an empty-state message when the catalog has no products', async () => {
+  it('always shows the printables, and hides the templates section when the backend catalog is empty', async () => {
     vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
     vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
     renderPage()
 
-    expect(await screen.findByText(/no products available/i)).toBeInTheDocument()
+    expect(screen.getByText('New Year 2027 Bundle')).toBeInTheDocument()
+    expect(screen.getByText('Christmas Party Games Bundle')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByText(/templates you customise/i)).not.toBeInTheDocument())
+  })
+
+  it('gives every printable a rupee (Topmate) and a dollar (Etsy) buy link', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
+    renderPage()
+
+    const inrLinks = screen.getAllByTestId('buy-inr')
+    const usdLinks = screen.getAllByTestId('buy-usd')
+    expect(inrLinks).toHaveLength(8)
+    expect(usdLinks).toHaveLength(8)
+    inrLinks.forEach((a) => expect(a.getAttribute('href')).toMatch(/^https:\/\/topmate\.io\/mcreatik_digital_store\/\d+$/))
+    usdLinks.forEach((a) => expect(a.getAttribute('href')).toMatch(/^https:\/\/www\.etsy\.com\/listing\/\d+\//))
+  })
+
+  it('offers the album PSD templates as an enquiry, not a product', () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([])
+    renderPage()
+
+    expect(screen.getByText('Wedding album PSD templates')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /tell me when they launch/i }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\//)
+  })
+
+  it('leaves out a backend product that has no published category', async () => {
+    vi.spyOn(api, 'fetchDigitalStoreCategories').mockResolvedValue([CATEGORY_AGREEMENTS, CATEGORY_TEMPLATES])
+    vi.spyOn(api, 'fetchDigitalStoreProducts').mockResolvedValue([
+      PRODUCT_AGREEMENT,
+      { ...PRODUCT_TEMPLATE, id: 'p3', name: 'Stray Test Product', categoryId: null },
+    ])
+    renderPage()
+
+    expect(await screen.findByText('Wedding Photography Agreement')).toBeInTheDocument()
+    expect(screen.queryByText('Stray Test Product')).not.toBeInTheDocument()
   })
 
   it('shows an error message when the catalog fails to load', async () => {
