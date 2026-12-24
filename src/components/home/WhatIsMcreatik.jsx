@@ -7,6 +7,11 @@
      faster and tilting forward on hover;
    - a Studios tile — a real photograph with a
      slow push-in, deeper on hover;
+   - an Albums tile — an album turning its pages;
+   - an Instant Memories tile — a phone where
+     new photos keep arriving;
+   - a Digital Store tile — printables that fan
+     out, wider on hover;
    - Mission and Vision tiles.
    Tiles wipe in one after another and lean
    toward the cursor (Tilt). Carries id="about"
@@ -20,6 +25,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { FiArrowRight, FiTarget, FiCompass } from 'react-icons/fi'
 import { DEMO_CONCEPTS } from '../../data/demoConcepts'
 import { RevealText, Tilt } from '../motion'
+import { LivePhone } from '../instant-memories/Phones'
+import AlbumTurn from './AlbumTurn'
 import mkMark from '../../assets/mcreatik-mk-mark.webp'
 import weddingRings from '../../assets/studios-hero/wedding-rings.webp'
 
@@ -27,7 +34,16 @@ const EASE = [0.22, 1, 0.36, 1]
 const TECH_DEMO = DEMO_CONCEPTS.find((d) => d.slug === 'interior-aalaya')
 
 const TECH_CHIPS = ['Websites', 'Redesigns', 'Landing pages', 'Logo & branding', 'SEO']
-const STUDIOS_CHIPS = ['Weddings', 'Pre & post wedding', 'Portraits', 'Events', 'Albums']
+const STUDIOS_CHIPS = ['Weddings', 'Pre & post wedding', 'Portraits', 'Events']
+const ALBUM_CHIPS = ['Wedding albums', 'Birthday albums', 'Creative sheets', 'Print-ready files']
+const STORE_CHIPS = ['Planners', 'Party games', 'Gift tags']
+
+/* Back to front; the hover classes spread the fan wider. */
+const PRINTABLES = [
+  { src: '/store/ny-planner.webp', rotate: -10, x: '-52%', hover: 'group-hover:-translate-x-4 group-hover:-rotate-3' },
+  { src: '/store/xmas-party-games.webp', rotate: 9, x: '52%', hover: 'group-hover:translate-x-4 group-hover:rotate-3' },
+  { src: '/store/ny-party-games.webp', rotate: -1.5, x: '0%', hover: 'group-hover:-translate-y-3' },
+]
 
 /* Wrapper that wipes a tile up out of a mask, staggered by `order` */
 function TileReveal({ order = 0, className = '', children }) {
@@ -61,6 +77,63 @@ function Chips({ items, accent }) {
   )
 }
 
+/* The Albums, Instant Memories and Store tiles: words in front, `children` is the moving picture. */
+function ServiceTile({ order, className, to, ground, accent, kicker, title, text, chips, cta, copyClassName = '', children }) {
+  return (
+    <TileReveal order={order} className={className}>
+      <Tilt max={4} className="h-full rounded-[20px]" wrapperClassName="h-full">
+        <Link
+          to={to}
+          className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[20px] border border-white/10 p-7 sm:p-8"
+          style={{ background: ground }}
+        >
+          <div className={`relative z-10 ${copyClassName}`}>
+            <p className="font-mono-label text-xs uppercase tracking-[0.18em]" style={{ color: accent }}>{kicker}</p>
+            <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">{title}</h3>
+            {text && <p className="mt-2 text-sm text-white/75">{text}</p>}
+            {chips && <Chips items={chips} accent={accent} />}
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: accent }}>
+              {cta} <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+          </div>
+          {children}
+        </Link>
+      </Tilt>
+    </TileReveal>
+  )
+}
+
+function PrintableFan() {
+  const reduce = useReducedMotion()
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="relative mx-auto mt-8 aspect-square w-32 sm:absolute sm:right-[17%] sm:top-1/2 sm:mt-0 sm:w-40 sm:-translate-y-1/2"
+      initial={reduce ? false : 'stacked'}
+      whileInView="fanned"
+      viewport={{ once: true, amount: 0.6 }}
+    >
+      {PRINTABLES.map(({ src, rotate, x, hover }, i) => (
+        <motion.div
+          key={src}
+          className="absolute inset-0"
+          variants={{ stacked: { rotate: 0, x: '0%' }, fanned: { rotate, x } }}
+          transition={{ duration: 0.9, delay: 0.3 + i * 0.1, ease: EASE }}
+        >
+          <img
+            src={src}
+            alt=""
+            width="640"
+            height="640"
+            loading="lazy"
+            className={`h-full w-full rounded-[3px] bg-white object-cover shadow-2xl shadow-black/50 transition-transform duration-500 ease-out motion-reduce:!transform-none ${hover}`}
+          />
+        </motion.div>
+      ))}
+    </motion.div>
+  )
+}
+
 const WhatIsMcreatik = memo(function WhatIsMcreatik() {
   return (
     <section id="about" className="relative py-24 lg:py-32 scroll-mt-20">
@@ -81,22 +154,23 @@ const WhatIsMcreatik = memo(function WhatIsMcreatik() {
               </span>
               <RevealText
                 as="h2"
-                text="One brand. Two crafts."
-                accent={['Two', 'crafts.']}
+                text="One brand. Five businesses."
+                accent={['Five', 'businesses.']}
                 accentClassName="text-[#D8AE55]"
                 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-[#F4F2EA] sm:text-5xl"
               />
               <p className="mt-5 text-[15px] leading-relaxed text-[#A9B0CB]">
-                Your website one week, your wedding photos the next.{' '}
-                <span className="text-white">McreatiK Tech</span> builds the digital presence that makes a
-                business look credible online. <span className="text-white">McreatiK Studios</span> captures the
-                moments a screen can&apos;t. Different crafts, the same standard — one place to talk to about either.
+                Your website one week, your wedding photos the next.
               </p>
-              <p className="mt-6 font-mono-label text-[11px] uppercase tracking-wider text-[#8890AE]">
-                Also:{' '}
-                <Link to="/store" className="text-[#D8AE55] underline underline-offset-4 hover:text-[#F0CB7E]">
-                  McreatiK Digital Store — printables to download today
-                </Link>
+              <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-[#A9B0CB]">
+                <li><span className="text-white">McreatiK Tech</span> builds websites for businesses.</li>
+                <li><span className="text-white">McreatiK Studios</span> photographs weddings and events.</li>
+                <li><span className="text-white">McreatiK Albums</span> designs albums for photography studios.</li>
+                <li><span className="text-white">Instant Memories</span> puts event photos on every guest&apos;s phone.</li>
+                <li><span className="text-white">Digital Store</span> has printables to download today.</li>
+              </ul>
+              <p className="mt-5 text-[15px] leading-relaxed text-[#A9B0CB]">
+                One place to talk to about all of it, held to the same standard.
               </p>
             </div>
           </TileReveal>
@@ -182,6 +256,52 @@ const WhatIsMcreatik = memo(function WhatIsMcreatik() {
             </Tilt>
           </TileReveal>
 
+          <ServiceTile
+            order={0}
+            className="lg:col-span-4"
+            to="/albums"
+            ground="linear-gradient(140deg, #6B1149 0%, #2E041E 70%)"
+            accent="#E9B7CF"
+            kicker="McreatiK Albums · For studios"
+            title="You capture. We design."
+            chips={ALBUM_CHIPS}
+            cta="Explore Albums"
+            copyClassName="sm:max-w-[44%]"
+          >
+            <AlbumTurn className="mt-8 sm:absolute sm:right-8 sm:top-1/2 sm:mt-0 sm:w-[48%] sm:-translate-y-1/2" />
+          </ServiceTile>
+
+          <ServiceTile
+            order={1}
+            className="lg:col-span-2 lg:row-span-2"
+            to="/instant-memories"
+            ground="linear-gradient(160deg, #2A2F37 0%, #16191E 60%)"
+            accent="#FF8A7E"
+            kicker="Instant Memories"
+            title="Photos on every guest’s phone, live"
+            text="Guests scan a QR code. No app needed."
+            cta="Explore Instant Memories"
+          >
+            <div aria-hidden="true" className="relative mx-auto mt-8 h-72 w-52 transition-transform duration-700 ease-out group-hover:-translate-y-3 motion-reduce:!translate-y-0 lg:h-0 lg:flex-1">
+              <LivePhone />
+            </div>
+          </ServiceTile>
+
+          <ServiceTile
+            order={2}
+            className="lg:col-span-4"
+            to="/store"
+            ground="linear-gradient(140deg, #3A3270 0%, #17142E 70%)"
+            accent="#C3BBF7"
+            kicker="McreatiK Digital Store"
+            title="Printables to use today"
+            chips={STORE_CHIPS}
+            cta="Shop printables"
+            copyClassName="sm:max-w-[44%]"
+          >
+            <PrintableFan />
+          </ServiceTile>
+
           {/* ===== Mission / Vision ===== */}
           {[
             {
@@ -194,7 +314,7 @@ const WhatIsMcreatik = memo(function WhatIsMcreatik() {
               icon: FiCompass,
               label: 'Our Vision',
               title: 'The same bar, no matter what we build next.',
-              body: "We want McreatiK to be a name people trust. Today, that's Tech and Studios. Tomorrow, whatever comes next will have to meet the same standard.",
+              body: "We want McreatiK to be a name people trust. Today, that's five businesses. Whatever comes next will have to meet the same standard.",
             },
           ].map(({ icon: Icon, label, title, body }, i) => (
             <TileReveal key={label} order={3 + i} className="lg:col-span-3">

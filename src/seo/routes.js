@@ -47,10 +47,10 @@ export const ROUTES = {
     section: 'home',
     title: 'McreatiK | Websites Worldwide & Event Photography in Chennai',
     description:
-      'McreatiK builds websites for businesses worldwide (Tech), photographs weddings and events in Chennai (Studios), and makes Instant Memories, live galleries for studios.',
+      'Websites for businesses worldwide, wedding and event photography in Chennai, album design and live photo galleries for studios, and printables. One brand.',
     h1: 'McreatiK',
     intro:
-      'One brand, three companies: McreatiK Tech designs websites and branding for businesses anywhere, McreatiK Studios photographs weddings, portraits and events in Chennai, Tamil Nadu and nearby states, and Instant Memories gives photography studios live event galleries.',
+      'One brand, five businesses: McreatiK Tech designs websites and branding for businesses anywhere, McreatiK Studios photographs weddings, portraits and events in Chennai, Tamil Nadu and nearby states, McreatiK Albums designs albums for photography studios, Instant Memories gives studios live event galleries, and the McreatiK Digital Store sells printables to download.',
     sitemap: true,
     priority: 1.0,
   },
@@ -175,17 +175,6 @@ export const ROUTES = {
     intro: 'Moments from recent events — open any post to see the full set.',
     sitemap: true,
     priority: 0.8,
-  },
-  '/studios/albums': {
-    section: 'studios',
-    crumb: 'Albums',
-    title: 'Wedding Album Designs | McreatiK Studios Chennai',
-    description:
-      'Flip through real wedding and event albums designed and printed by McreatiK Studios in Chennai — layouts built around your best moments.',
-    h1: 'Albums',
-    intro: "A look inside the albums we've designed for clients — click one to flip through it.",
-    sitemap: true,
-    priority: 0.7,
   },
   '/studios/experience': {
     section: 'studios',

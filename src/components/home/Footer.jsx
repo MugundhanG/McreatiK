@@ -12,6 +12,7 @@ import React, { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { FiInstagram, FiLinkedin, FiTwitter, FiFacebook, FiYoutube } from 'react-icons/fi'
 import { HOME_NAV_LINKS, SOCIAL_LINKS } from '../../utils/constants'
+import { DEPARTMENTS } from '../../utils/departments'
 import mcreatiKLogo from '../../assets/mcreatik-logo-dark-bg.webp'
 
 const ICON_MAP = {
@@ -21,12 +22,6 @@ const ICON_MAP = {
   facebook: FiFacebook,
   youtube: FiYoutube,
 }
-
-const ECOSYSTEM_LINKS = [
-  { label: 'McreatiK Tech', href: '/tech' },
-  { label: 'McreatiK Studios', href: '/studios' },
-  { label: 'McreatiK Digital Store', href: '/store' },
-]
 
 const Footer = memo(function Footer() {
   const year = new Date().getFullYear()
@@ -65,7 +60,7 @@ const Footer = memo(function Footer() {
         </div>
 
         <p className="text-gray-400 text-sm leading-relaxed mt-5 max-w-sm">
-          A digital and creative brand — Tech, Studios, and more, under one roof.
+          Websites, photography, albums, live galleries and printables, under one roof.
         </p>
 
         {/* ---------- Link columns ---------- */}
@@ -92,15 +87,11 @@ const Footer = memo(function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-4 font-display text-sm">The Ecosystem</h3>
             <ul className="space-y-3">
-              {ECOSYSTEM_LINKS.map(({ label, href }) => (
-                <li key={label}>
-                  {href ? (
-                    <Link to={href} className="text-gray-400 hover:text-[#D8AE55] text-sm transition-colors">
-                      {label}
-                    </Link>
-                  ) : (
-                    <span className="text-gray-400 text-sm cursor-not-allowed">{label}</span>
-                  )}
+              {DEPARTMENTS.map(({ label, href }) => (
+                <li key={href}>
+                  <Link to={href} className="text-gray-400 hover:text-[#D8AE55] text-sm transition-colors">
+                    {label}
+                  </Link>
                 </li>
               ))}
             </ul>

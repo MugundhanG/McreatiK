@@ -1,5 +1,5 @@
 /* ============================================
-   NavDropdown — Tech / Studios / Albums navbar group menu
+   NavDropdown — navbar group menu for every McreatiK site
    A top-level nav item that opens a rich panel
    (icon, name, one-line description per link).
    Opens on hover (with a short close delay so a
@@ -61,9 +61,37 @@ const VARIANTS = {
     name: 'text-(--ink)',
     desc: 'text-(--muted)',
   },
+  store: {
+    trigger: () => ({
+      base: 'min-h-11 text-sm font-semibold',
+      on: 'text-[var(--store-accent-text)]',
+      off: 'text-[#0A1128] hover:text-[var(--store-accent-text)]',
+      line: 'bg-[var(--store-accent-text)]',
+    }),
+    card: 'border-[#0A1128]/10 bg-white',
+    nub: 'border-[#0A1128]/10 bg-white',
+    row: 'hover:bg-[#0A1128]/[0.05] focus-visible:bg-[#0A1128]/[0.05]',
+    tile: 'bg-[#0A1128]/[0.07] text-[#0A1128] group-hover/item:bg-[#0A1128] group-focus-visible/item:bg-[#0A1128]',
+    name: 'text-[#0A1128]',
+    desc: 'text-[#17151f]/70',
+  },
+  memories: {
+    trigger: () => ({
+      base: 'font-body text-sm',
+      on: 'text-[#0E1116]',
+      off: 'text-[#4A505C] hover:text-[#0E1116]',
+      line: 'bg-[#E5372B]',
+    }),
+    card: 'border-black/[0.07] bg-white',
+    nub: 'border-black/[0.07] bg-white',
+    row: 'hover:bg-[#0E1116]/[0.05] focus-visible:bg-[#0E1116]/[0.05]',
+    tile: 'bg-[#E5372B]/10 text-[#C42A1F] group-hover/item:bg-[#E5372B] group-focus-visible/item:bg-[#E5372B]',
+    name: 'font-body text-[#0E1116]',
+    desc: 'font-body text-[#5B6270]',
+  },
 }
 
-export default function NavDropdown({ group, isOpen, isActive, onOpen, onClose, variant = 'tech', transparent = false }) {
+export default function NavDropdown({ group, isOpen, isActive, onOpen, onClose, variant = 'tech', transparent = false, alignRight = false }) {
   const v = VARIANTS[variant]
   const t = v.trigger(transparent)
   const triggerRef = useRef(null)
@@ -151,12 +179,12 @@ export default function NavDropdown({ group, isOpen, isActive, onOpen, onClose, 
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             // pt-3 is an invisible hover bridge between the trigger and the card.
-            className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
+            className={`absolute top-full z-50 pt-3 ${alignRight ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}
           >
-            <div className={`relative w-80 rounded-2xl border p-2 shadow-xl shadow-stone-900/10 ${v.card}`}>
+            <div className={`relative w-80 max-w-[calc(100vw-2rem)] rounded-2xl border p-2 shadow-xl shadow-stone-900/10 ${v.card}`}>
               <span
                 aria-hidden="true"
-                className={`absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t ${v.nub}`}
+                className={`absolute -top-1.5 h-3 w-3 rotate-45 ${alignRight ? 'right-10' : 'left-1/2 -translate-x-1/2'} border-l border-t ${v.nub}`}
               />
               <ul className="relative">
                 {group.items.map(({ label, href, description, icon: Icon }) => (

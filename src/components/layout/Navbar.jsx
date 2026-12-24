@@ -12,11 +12,12 @@ import { FiMenu, FiX, FiChevronDown } from 'react-icons/fi'
 import { TECH_NAV_GROUPS } from '../../utils/constants'
 import { getWhatsAppHref } from '../../utils/whatsapp'
 import Button from '../ui/Button'
-import DepartmentSwitcher from '../ui/DepartmentSwitcher'
+import { otherServices } from '../../utils/departments'
 import mcreatiKLogo from '../../assets/tech-logo-light-bg.webp'
 import NavDropdown from './NavDropdown'
 
 const WHATSAPP_HREF = getWhatsAppHref("Hi McreatiK, I'm interested in getting a website for my business.")
+const SERVICES = otherServices('/tech')
 
 // A group is "active" when the current page is one of its (non-anchor) items.
 function isGroupActive(group, pathname) {
@@ -100,9 +101,14 @@ const Navbar = memo(function Navbar() {
             </nav>
           </div>
 
-          {/* Desktop: switcher + CTA */}
+          {/* Desktop: other services + CTA */}
           <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
-            <DepartmentSwitcher className="text-stone-600 bg-stone-50/80" />
+            <NavDropdown
+              group={SERVICES}
+              isOpen={openGroup === SERVICES.label}
+              onOpen={() => setOpenGroup(SERVICES.label)}
+              onClose={closeGroup}
+            />
             <Button href={WHATSAPP_HREF} className="text-xs px-4 py-2">
               Get Started
             </Button>
@@ -132,14 +138,14 @@ const Navbar = memo(function Navbar() {
               onClick={closeMobile}
             />
             <motion.div
-              className="absolute top-full left-0 right-0 bg-white border-b border-stone-200 shadow-lg shadow-stone-900/5 lg:hidden"
+              className="absolute top-full left-0 right-0 bg-white border-b border-stone-200 shadow-lg shadow-stone-900/5 max-h-[calc(100dvh-4rem)] overflow-y-auto lg:hidden"
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
             >
               <div className="px-4 sm:px-6 py-5 space-y-1">
-                {TECH_NAV_GROUPS.map((group) => {
+                {[...TECH_NAV_GROUPS, SERVICES].map((group) => {
                   if (!group.items) {
                     return (
                       <Link
@@ -196,10 +202,7 @@ const Navbar = memo(function Navbar() {
                     </div>
                   )
                 })}
-                <div className="pt-3 flex items-center justify-between gap-4">
-                  <DepartmentSwitcher className="text-stone-600 bg-stone-50/80" />
-                </div>
-                <div className="pt-1">
+                <div className="pt-3">
                   <Button href={WHATSAPP_HREF} onClick={closeMobile} className="w-full text-center">
                     Get Started
                   </Button>

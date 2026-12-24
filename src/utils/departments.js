@@ -1,45 +1,22 @@
 /* ============================================
    departments
-   Single source of truth for the three McreatiK
-   departments (Tech, Studios, Store) that
-   DepartmentSwitcher and DepartmentTransitionOverlay
-   both render from, instead of each hardcoding its
-   own Tech/Studios blocks. Adding a future 4th
-   department is just one more entry here.
+   The McreatiK businesses, listed once. Every
+   site's "Our other services" menu and footer
+   links come from here.
    ============================================ */
 
-import { FiCode, FiCamera, FiPackage } from 'react-icons/fi'
-import techLogo from '../assets/tech-logo-dark-bg.webp'
-import studiosLogo from '../assets/studios-logo-dark-bg.webp'
+import { FiAperture, FiBook, FiCamera, FiCode, FiPackage } from 'react-icons/fi'
 
 export const DEPARTMENTS = [
-  {
-    key: 'tech',
-    label: 'Tech',
-    fullName: 'McreatiK Tech & Creative',
-    path: '/tech',
-    icon: FiCode,
-    accent: '#1E4FD9',
-    logo: techLogo,
-  },
-  {
-    key: 'studios',
-    label: 'Studios',
-    fullName: 'McreatiK Studios',
-    path: '/studios',
-    icon: FiCamera,
-    accent: '#C9971F',
-    logo: studiosLogo,
-  },
-  {
-    key: 'store',
-    label: 'Store',
-    fullName: 'McreatiK Digital Store',
-    path: '/store',
-    icon: FiPackage,
-    accent: '#D8AE55',
-    // No dedicated Store logo mark yet — DepartmentTransitionOverlay
-    // falls back to the icon above whenever `logo` is null.
-    logo: null,
-  },
+  { label: 'McreatiK Tech', href: '/tech', icon: FiCode, description: 'Websites for growing businesses' },
+  { label: 'McreatiK Studios', href: '/studios', icon: FiCamera, description: 'Wedding and event photography in Chennai' },
+  { label: 'McreatiK Albums', href: '/albums', icon: FiBook, description: 'Album design for photography studios' },
+  { label: 'Instant Memories', href: '/instant-memories', icon: FiAperture, description: 'Live QR photo galleries for events' },
+  { label: 'McreatiK Digital Store', href: '/store', icon: FiPackage, description: 'Ready-made digital products' },
 ]
+
+/** The menu group a site shows for every business except its own. */
+export const otherServices = (ownHref) => ({
+  label: 'Our other services',
+  items: DEPARTMENTS.filter(({ href }) => href !== ownHref),
+})

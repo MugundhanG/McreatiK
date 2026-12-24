@@ -1,4 +1,4 @@
-/* The album enquiry: same email service as the Tech and Studios forms. Their email
+/* The album enquiry: same email service as the Tech and Studios forms. Also shown on the main page. Their email
    template has fixed fields, so the album details travel in the message. */
 import React, { useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -44,7 +44,7 @@ async function send(data) {
 /** Today on the visitor's own calendar, as a date input wants it. */
 const today = () => new Date().toLocaleDateString('en-CA')
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ className = 'bg-(--card) p-6 sm:p-8' }) {
   const formRef = useRef(null)
   const { values, errors, isSubmitting, submitStatus, handleChange, handleBlur, handleSubmit } = useForm(INITIAL_VALUES, send, 'albums_enquiry')
 
@@ -76,13 +76,13 @@ export default function EnquiryForm() {
         >
           {options && [<option key="" value="">Choose one</option>, ...options.map((option) => <option key={option}>{option}</option>)]}
         </Tag>
-        {error && <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-[#B3261E]">{error}</p>}
+        {error && <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-(--card-error,#B3261E)">{error}</p>}
       </div>
     )
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate aria-label="Album enquiry" className="grid gap-5 bg-(--card) p-6 text-(--card-ink) sm:grid-cols-2 sm:p-8">
+    <form ref={formRef} onSubmit={submit} noValidate aria-label="Album enquiry" className={`grid gap-5 text-(--card-ink) sm:grid-cols-2 ${className}`}>
       {field('name', 'Your name', { required: true, autoComplete: 'name', maxLength: 100 })}
       {field('studio', 'Studio name', { autoComplete: 'organization', maxLength: 120 })}
       {field('phone', 'WhatsApp number', { required: true, type: 'tel', autoComplete: 'tel' })}
@@ -96,7 +96,7 @@ export default function EnquiryForm() {
       {field('message', 'Anything else we should know', { as: 'textarea', rows: 4, maxLength: 2000, className: 'sm:col-span-2' })}
 
       <div className="flex flex-col items-start gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-        <button type="submit" disabled={isSubmitting} className="min-h-12 w-full cursor-pointer rounded-md bg-(--card-ink) px-7 font-medium text-(--card) transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60 sm:w-auto">
+        <button type="submit" disabled={isSubmitting} className="min-h-12 w-full cursor-pointer rounded-md bg-(--card-button,var(--card-ink)) px-7 font-medium text-(--card) transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-60 sm:w-auto">
           {isSubmitting ? 'Sending…' : 'Send enquiry'}
         </button>
         <p className="text-sm text-(--card-muted)">By sending, you agree to our <Link to="/privacy" className="underline">Privacy Policy</Link>.</p>

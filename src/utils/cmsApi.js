@@ -8,17 +8,12 @@ async function getJson(path) {
   return res.json()
 }
 
-// All three content types expose the same public shape: published-only,
+// Gallery and blog expose the same public shape: published-only,
 // Spring Data's Page envelope. Callers only need `.content`.
 
 export async function fetchGalleryItems({ category } = {}) {
   const query = category ? `?category=${encodeURIComponent(category)}&size=50` : '?size=50'
   const page = await getJson(`/api/v1/gallery${query}`)
-  return page.content
-}
-
-export async function fetchAlbums() {
-  const page = await getJson('/api/v1/albums?size=50')
   return page.content
 }
 

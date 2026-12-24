@@ -10,7 +10,9 @@
 import React, { Suspense, useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
+import { FiArrowUpRight, FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
+import NavDropdown from '../layout/NavDropdown'
+import { otherServices } from '../../utils/departments'
 import ScrollToTop from '../ui/ScrollToTop'
 import { IM_APP_URL, IM_CTA_LABEL, IM_HOME, IM_HOW, IM_LOGIN_URL, IM_SIGNUP_URL } from '../../data/instantMemories'
 
@@ -20,6 +22,8 @@ const NAV = [
   { label: 'Pricing', to: `${IM_HOME}#pricing` },
   { label: 'FAQ', to: `${IM_HOME}#faq` },
 ]
+
+const SERVICES = otherServices(IM_HOME)
 
 /* The six aperture blades of a camera shutter (24×24 grid). Also used
    for the browser tab icon (public/favicon-im.svg). */
@@ -60,6 +64,7 @@ function Navbar() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -79,7 +84,7 @@ function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled || open ? 'border-b border-black/[0.07] bg-[#F6F7F9]/90 backdrop-blur-md' : 'bg-transparent'}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link to={IM_HOME} onClick={close} aria-label="Instant Memories by McreatiK, home"><Wordmark /></Link>
-        <nav aria-label="Instant Memories" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Instant Memories" className="hidden items-center gap-7 lg:flex">
           {NAV.map(({ label, to }) => (
             <Link key={label} to={to}
               className={`font-body text-sm transition-colors hover:text-[#0E1116] ${pathname === to ? 'text-[#0E1116] font-medium' : 'text-[#4A505C]'}`}>
@@ -87,7 +92,14 @@ function Navbar() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-5 lg:flex">
+          <NavDropdown
+            variant="memories"
+            group={SERVICES}
+            isOpen={servicesOpen}
+            onOpen={() => setServicesOpen(true)}
+            onClose={() => setServicesOpen(false)}
+          />
           <a href={IM_LOGIN_URL} target="_blank" rel="noreferrer" className="font-body text-sm text-[#4A505C] hover:text-[#0E1116]">Sign in</a>
           <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer"
             className="rounded-lg bg-[#0E1116] px-4 py-2 font-body text-sm font-medium text-white transition-colors hover:bg-[#E5372B]">
@@ -95,7 +107,7 @@ function Navbar() {
           </a>
         </div>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center text-[#0E1116] md:hidden">
+          className="flex h-9 w-9 cursor-pointer items-center justify-center text-[#0E1116] lg:hidden">
           {open ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
         </button>
       </div>
@@ -103,11 +115,26 @@ function Navbar() {
         {open && (
           <motion.nav aria-label="Instant Memories" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-black/[0.07] bg-[#F6F7F9] px-5 md:hidden">
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/[0.07] bg-[#F6F7F9] px-5 lg:hidden">
             <div className="space-y-1 py-4">
               {NAV.map(({ label, to }) => (
                 <Link key={label} to={to} onClick={close} className="block py-2.5 font-body text-[15px] text-[#0E1116]">{label}</Link>
               ))}
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-2.5 font-body text-[15px] text-[#0E1116] [&::-webkit-details-marker]:hidden">
+                  {SERVICES.label}
+                  <FiChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <ul className="pb-2 pl-1">
+                  {SERVICES.items.map(({ label, href, icon: Icon }) => (
+                    <li key={href}>
+                      <Link to={href} className="flex min-h-11 items-center gap-3 font-body text-sm text-[#4A505C]">
+                        <Icon className="h-4 w-4 text-[#C42A1F]" aria-hidden="true" /> {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
               <a href={IM_LOGIN_URL} target="_blank" rel="noreferrer" className="block py-2.5 font-body text-[15px] text-[#0E1116]">Sign in</a>
               <a href={IM_SIGNUP_URL} target="_blank" rel="noreferrer" onClick={close}
                 className="mt-3 block rounded-lg bg-[#E5372B] py-3 text-center font-body text-sm font-semibold text-white">
@@ -146,8 +173,9 @@ function Footer() {
           <p className="font-mono-label text-[10px] uppercase text-white/40">Company</p>
           <ul className="mt-3 space-y-2 font-body text-sm">
             <li><Link to="/" className="text-white/80 hover:text-white">McreatiK</Link></li>
-            <li><Link to="/studios" className="text-white/80 hover:text-white">McreatiK Studios</Link></li>
-            <li><Link to="/tech" className="text-white/80 hover:text-white">McreatiK Tech</Link></li>
+            {SERVICES.items.map(({ label, href }) => (
+              <li key={href}><Link to={href} className="text-white/80 hover:text-white">{label}</Link></li>
+            ))}
             <li><a href="mailto:connect@mcreatik.com" className="text-white/80 hover:text-white">connect@mcreatik.com</a></li>
           </ul>
         </div>

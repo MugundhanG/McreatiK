@@ -85,6 +85,9 @@ const ProofMarquee = memo(function ProofMarquee() {
           <Link to="/studios/gallery" className="inline-flex items-center gap-1.5 text-[#D8AE55] hover:underline underline-offset-4">
             Studios gallery <FiArrowRight className="h-4 w-4" />
           </Link>
+          <Link to="/albums" className="inline-flex items-center gap-1.5 text-[#E9B7CF] hover:underline underline-offset-4">
+            Album designs <FiArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
 

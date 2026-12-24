@@ -2,26 +2,31 @@
    Navbar Component — Store
    McreatiK logo + "Digital Store" (links to the
    store's own front page), a "McreatiK home" button
-   back to the main site, and the department
-   switcher. There's no Log In link: printables are
+   back to the main site, and the menu of our
+   other services. There's no Log In link: printables are
    bought on Topmate or Etsy, so most visitors never
    need an account here. A customer who is already
    signed in (from buying a template on McreatiK's
    own checkout) still sees their cart and Log Out.
    ============================================ */
 
-import React, { memo } from 'react'
+import React, { memo, useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiHome } from 'react-icons/fi'
-import DepartmentSwitcher from '../ui/DepartmentSwitcher'
+import NavDropdown from '../layout/NavDropdown'
+import { otherServices } from '../../utils/departments'
 import mcreatikLogo from '../../assets/mcreatik-logo-light-bg-nav.webp'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 
+const SERVICES = otherServices('/store')
+
 const StoreNavbar = memo(function StoreNavbar() {
   const { customer, loading, logout } = useAuth()
   const { itemCount } = useCart()
+  const [servicesOpen, setServicesOpen] = useState(false)
+  const closeServices = useCallback(() => setServicesOpen(false), [])
 
   return (
     <motion.header
@@ -72,24 +77,20 @@ const StoreNavbar = memo(function StoreNavbar() {
           )}
           <Link
             to="/"
-            className="store-focus inline-flex items-center gap-1.5 rounded-full border border-[#0A1128]/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0A1128] transition-colors hover:border-[#0A1128]/40"
+            aria-label="McreatiK home"
+            className="store-focus inline-flex min-h-11 items-center gap-1.5 rounded-full sm:min-h-0 border border-[#0A1128]/15 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#0A1128] transition-colors hover:border-[#0A1128]/40"
           >
             <FiHome className="h-4 w-4" aria-hidden="true" />
-            <span className="sm:hidden">Home</span>
             <span className="hidden sm:inline">McreatiK home</span>
           </Link>
-          {/* Full pills (with labels) at sm+ fit comfortably; below that, the
-              auth cluster alone already claims most of a 375px row, so the
-              compact icon-only variant (already built for exactly this) keeps
-              the switcher usable instead of pushing off the right edge.
-              DepartmentSwitcher hardcodes "inline-flex" as a base class, and
-              Tailwind v4 orders generated CSS by first-appearance in scanned
-              source rather than a fixed category order - so a bare
-              "hidden sm:inline-flex" isn't guaranteed to win against it. The
-              `!` important-modifier forces the override regardless of
-              generation order. */}
-          <DepartmentSwitcher className="!hidden sm:!inline-flex text-[#17151f]/70 bg-white/70" />
-          <DepartmentSwitcher compact className="sm:!hidden text-[#17151f]/70 bg-white/70" />
+          <NavDropdown
+            variant="store"
+            alignRight
+            group={SERVICES}
+            isOpen={servicesOpen}
+            onOpen={() => setServicesOpen(true)}
+            onClose={closeServices}
+          />
         </div>
       </div>
     </motion.header>

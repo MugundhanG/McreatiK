@@ -1,20 +1,20 @@
 /* ============================================
    Contact Section — McreatiK (home)
    A two-step "intake ticket" form, distinct from
-   both department forms: step 01 is a department
-   picker (two large tiles, not a dropdown), which
-   determines which service list step 02's select
-   is populated with. Nothing past step 01 renders
-   until a department is chosen.
+   the department forms: step 01 is a department
+   picker (large tiles, not a dropdown), which
+   decides the fields in step 02. Albums has its
+   own fields, so it shows the /albums enquiry.
    ============================================ */
 
 import React, { memo, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiGlobe, FiCamera, FiCheck, FiMail, FiPhone } from 'react-icons/fi'
+import { FiBook, FiGlobe, FiCamera, FiCheck, FiMail, FiPhone } from 'react-icons/fi'
 import emailjs from '@emailjs/browser'
 import { TECH_SERVICE_OPTIONS, STUDIOS_SERVICE_OPTIONS, LEAD_SOURCE_OPTIONS } from '../../utils/constants'
 import { useForm } from '../../hooks/useForm'
+import EnquiryForm from '../albums/EnquiryForm'
 import SectionHeading from './SectionHeading'
 import Button from '../ui/Button'
 import EventDatePicker from '../ui/EventDatePicker'
@@ -38,6 +38,13 @@ const DEPARTMENTS = [
     tagline: 'Photography & editing',
     accent: '#C9971F',
     options: STUDIOS_SERVICE_OPTIONS,
+  },
+  {
+    key: 'albums',
+    icon: FiBook,
+    label: 'McreatiK Albums',
+    tagline: 'Album design for studios',
+    accent: '#C2558A',
   },
 ]
 
@@ -147,9 +154,7 @@ const HomeContact = memo(function HomeContact() {
           subtitle="Pick a department, then the rest takes under a minute."
         />
 
-        <motion.form
-          onSubmit={handleSubmit}
-          noValidate
+        <motion.div
           className="relative rounded-lg border border-white/10 bg-white/[0.03] backdrop-blur-sm p-6 sm:p-10"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -167,13 +172,14 @@ const HomeContact = memo(function HomeContact() {
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {DEPARTMENTS.map(({ key, icon: Icon, label, tagline, accent }) => {
                 const isActive = values.department === key
                 return (
                   <button
                     key={key}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => selectDepartment(key)}
                     className="relative rounded-lg border p-5 text-left transition-all duration-200 cursor-pointer"
                     style={{
@@ -224,7 +230,8 @@ const HomeContact = memo(function HomeContact() {
                     </h3>
                   </div>
 
-                  <div className="space-y-5">
+                  {values.department === 'albums' ? <EnquiryForm className="album-enquiry-dark" /> : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
                     {/* Name */}
                     <div>
                       <label htmlFor="h-name" className="block text-sm text-gray-300 mb-1.5 font-medium">
@@ -381,12 +388,13 @@ const HomeContact = memo(function HomeContact() {
                         </motion.p>
                       )}
                     </div>
-                  </div>
+                  </form>
+                  )}
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.form>
+        </motion.div>
 
         {/* Alternate contact points */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-gray-400">

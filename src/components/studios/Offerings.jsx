@@ -39,7 +39,7 @@ const StudiosOfferings = memo(function StudiosOfferings() {
               <FiImage className="w-4 h-4" /> View Gallery
             </Link>
             <Link
-              to="/studios/albums"
+              to="/albums"
               className="inline-flex items-center gap-2 rounded-full border-2 border-[#C9971F] px-6 py-3 text-sm font-semibold text-[#C9971F] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C9971F] hover:text-white hover:shadow-lg hover:shadow-[#C9971F]/25"
             >
               <FiBook className="w-4 h-4" /> Albums

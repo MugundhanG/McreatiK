@@ -13,9 +13,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX, FiArrowRight, FiChevronDown } from 'react-icons/fi'
 import { STUDIOS_NAV_GROUPS } from '../../utils/constants'
 import NavDropdown from '../layout/NavDropdown'
-import DepartmentSwitcher from '../ui/DepartmentSwitcher'
+import { otherServices } from '../../utils/departments'
 import studiosLogoLight from '../../assets/studios-logo-light-bg.webp'
 import studiosLogoDark from '../../assets/studios-logo-dark-bg.webp'
+
+const GROUPS = [...STUDIOS_NAV_GROUPS, otherServices('/studios')]
 
 // A group is "active" when the current page is one of its (non-anchor) items.
 function isGroupActive(group, pathname) {
@@ -52,19 +54,6 @@ const StudiosNavbar = memo(function StudiosNavbar() {
   const closeGroup = useCallback(() => setOpenGroup(null), [])
 
   return (
-    <>
-      {/* ---------- Department Switcher — a separate floating badge on
-          desktop; on mobile it moves into the menu bar instead (below),
-          so it doesn't float disconnected over the page content. ---------- */}
-      <motion.div
-        className="fixed top-24 right-4 sm:right-6 z-40 hidden lg:block"
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut', delay: 0.2 }}
-      >
-        <DepartmentSwitcher className="text-[#4A4438] bg-[#FAF7F0]/80 backdrop-blur-md shadow-lg shadow-black/10" />
-      </motion.div>
-
       <motion.header
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           isTransparent ? 'bg-transparent' : 'bg-[#FAF7F0]/92 backdrop-blur-md border-b border-black/5'
@@ -84,7 +73,7 @@ const StudiosNavbar = memo(function StudiosNavbar() {
 
         {/* Desktop links */}
         <div className="hidden lg:flex items-center gap-4 xl:gap-7">
-          {STUDIOS_NAV_GROUPS.map((group) =>
+          {GROUPS.map((group) =>
             group.items ? (
               <NavDropdown
                 key={group.label}
@@ -139,13 +128,13 @@ const StudiosNavbar = memo(function StudiosNavbar() {
       <AnimatePresence>
         {isMobileOpen && (
           <motion.div
-            className="lg:hidden bg-[#FAF7F0] border-t border-black/5 px-5 py-5 space-y-1"
+            className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#FAF7F0] border-t border-black/5 px-5 py-5 space-y-1"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
           >
-            {STUDIOS_NAV_GROUPS.map((group) => {
+            {GROUPS.map((group) => {
               if (!group.items) {
                 return (
                   <Link
@@ -204,9 +193,6 @@ const StudiosNavbar = memo(function StudiosNavbar() {
                 </div>
               )
             })}
-            <div className="pt-3 pb-1 flex items-center justify-between gap-4">
-              <DepartmentSwitcher className="text-[#4A4438] border-black/10" />
-            </div>
             <Link
               to="/studios#book"
               onClick={closeMobile}
@@ -218,7 +204,6 @@ const StudiosNavbar = memo(function StudiosNavbar() {
         )}
       </AnimatePresence>
       </motion.header>
-    </>
   )
 })
 

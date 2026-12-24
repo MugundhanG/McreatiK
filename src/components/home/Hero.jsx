@@ -3,7 +3,7 @@
    Left: the wordmark itself as the thesis, plus a
    three-word promise and the ecosystem preview.
    Right (lg+): an orbit graphic — the real MK mark
-   ringed by the three department areas — this
+   beside a card for each business — this
    page's signature visual, echoing the real logo's
    navy+gold without copying it outright.
    ============================================ */
@@ -98,7 +98,7 @@ const Hero = memo(function Hero() {
               animate="visible"
             >
               {HOME_EXPLORE_AREAS.map(({ key, kicker, name, tagline, accent, comingSoon, cta, href }) => (
-                <div key={key} className="py-5 border-b border-white/10 flex items-center justify-between gap-4">
+                <div key={key} className="py-3 border-b border-white/10 flex items-center justify-between gap-4">
                   <div>
                     <span
                       className="text-xs font-mono-label uppercase tracking-wide"
@@ -106,10 +106,10 @@ const Hero = memo(function Hero() {
                     >
                       {kicker}
                     </span>
-                    <h2 className="font-display font-bold text-lg text-white mt-1">
+                    <h2 className="font-display font-bold text-lg leading-snug text-white mt-0.5">
                       {name}
                     </h2>
-                    <p className="text-sm text-[#8890AE] mt-1 leading-relaxed">{tagline}</p>
+                    <p className="text-sm text-[#8890AE] leading-relaxed">{tagline}</p>
                   </div>
                   {comingSoon ? (
                     <span className="shrink-0 text-xs font-mono-label uppercase text-[#D8AE55]">

@@ -1,7 +1,7 @@
 /* ============================================
    App Component — Route Table
-   McreatiK is three departments under one domain:
-     /         Landing — pick a department
+   McreatiK is several businesses under one domain:
+     /         Landing — pick a business
      /tech     McreatiK Tech & Creative Solutions
      /studios  McreatiK Studios (photography)
      /albums   McreatiK Albums — album design for photography studios
@@ -25,7 +25,6 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ErrorBoundary from './components/ErrorBoundary'
 import WhatsAppButton from './components/ui/WhatsAppButton'
-import DepartmentTransitionOverlay from './components/ui/DepartmentTransitionOverlay'
 import { useScrollRestoration } from './hooks/useScrollRestoration'
 import { syncPathname } from './utils/navigationHistory'
 
@@ -39,7 +38,6 @@ const TechBlogPage = lazy(() => import('./pages/TechBlogPage'))
 const TechBlogPostPage = lazy(() => import('./pages/TechBlogPostPage'))
 const StudiosPage = lazy(() => import('./pages/StudiosPage'))
 const StudiosGalleryPage = lazy(() => import('./pages/StudiosGalleryPage'))
-const StudiosAlbumsPage = lazy(() => import('./pages/StudiosAlbumsPage'))
 const StudiosExperiencePage = lazy(() => import('./pages/StudiosExperiencePage'))
 const StudiosInstantMemoriesPage = lazy(() => import('./pages/StudiosInstantMemoriesPage'))
 const InstantMemoriesPage = lazy(() => import('./pages/InstantMemoriesPage'))
@@ -105,7 +103,7 @@ function App() {
           <Route path="/tech/blog/:slug" element={<TechBlogPostPage />} />
           <Route path="/studios" element={<StudiosPage />} />
           <Route path="/studios/gallery" element={<StudiosGalleryPage />} />
-          <Route path="/studios/albums" element={<StudiosAlbumsPage />} />
+          <Route path="/studios/albums" element={<Navigate to="/albums" replace />} />
           <Route path="/studios/experience" element={<StudiosExperiencePage />} />
           <Route path="/studios/instant-memories" element={<StudiosInstantMemoriesPage />} />
           <Route path="/studios/instant-memories/how-it-works" element={<Navigate to="/instant-memories/how-it-works" replace />} />
@@ -131,7 +129,6 @@ function App() {
       </Suspense>
       </ErrorBoundary>
       <WhatsAppButton />
-      <DepartmentTransitionOverlay />
     </>
   )
 }

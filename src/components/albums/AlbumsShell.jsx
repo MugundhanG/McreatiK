@@ -1,17 +1,17 @@
 /* ============================================
    AlbumsShell — header and footer for /albums.
    Its own menu, plus the way to every other part
-   of McreatiK (switcher on top, list below).
+   of McreatiK (menu on top, list below).
    ============================================ */
 
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll } from 'framer-motion'
-import { FiAperture, FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
+import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
 import NavDropdown from '../layout/NavDropdown'
 import WhatsAppCta from './WhatsAppCta'
 import { ALBUMS_PATH } from '../../data/albums'
-import { DEPARTMENTS } from '../../utils/departments'
+import { otherServices } from '../../utils/departments'
 import { EMAIL, PHONE, PHONE_E164 } from '../../seo/routes'
 import mkMark from '../../assets/mcreatik-mk-mark.webp'
 import logoDark from '../../assets/mcreatik-logo-dark-bg.webp'
@@ -23,20 +23,7 @@ const LINKS = [
   { label: 'FAQ', href: '#faq' },
 ]
 
-const FAMILY = [
-  { label: 'McreatiK Studios', href: '/studios', text: 'Wedding and event photography in Chennai' },
-  { label: 'McreatiK Tech', href: '/tech', text: 'Websites for growing businesses' },
-  { label: 'Instant Memories', href: '/instant-memories', text: 'Live QR photo galleries for events' },
-  { label: 'McreatiK Digital Store', href: '/store', text: 'Ready-made digital products' },
-]
-
-const SERVICES = {
-  label: 'Our other services',
-  items: [
-    ...DEPARTMENTS.map(({ fullName, path, icon }) => ({ label: fullName, href: path, icon })),
-    { label: 'Instant Memories', href: '/instant-memories', icon: FiAperture },
-  ].map((item) => ({ ...item, description: FAMILY.find((f) => f.href === item.href)?.text })),
-}
+const SERVICES = otherServices(ALBUMS_PATH)
 
 /** The menu link of the section now crossing the middle of the screen. */
 function useCurrentSection() {
@@ -158,10 +145,10 @@ function Footer() {
           <div>
             <h2 className="font-display text-lg text-(--ink)">{SERVICES.label}</h2>
             <ul className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {FAMILY.map(({ label, href, text }) => (
+              {SERVICES.items.map(({ label, href, description }) => (
                 <li key={href}>
                   <Link to={href} className="inline-flex min-h-11 items-center font-medium text-(--accent) hover:underline">{label}</Link>
-                  <p className="text-sm leading-relaxed">{text}</p>
+                  <p className="text-sm leading-relaxed">{description}</p>
                 </li>
               ))}
             </ul>

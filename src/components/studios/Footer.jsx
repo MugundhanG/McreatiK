@@ -6,7 +6,8 @@ import React, { memo } from 'react'
 import { Link } from 'react-router-dom'
 import { FiInstagram, FiLinkedin, FiTwitter, FiFacebook, FiYoutube } from 'react-icons/fi'
 import { STUDIOS_NAV_LINKS, SOCIAL_LINKS, STUDIOS_INSTAGRAM_URL } from '../../utils/constants'
-import DepartmentSwitcher from '../ui/DepartmentSwitcher'
+import OtherServicesLinks from '../layout/OtherServicesLinks'
+import { otherServices } from '../../utils/departments'
 import studiosLogo from '../../assets/studios-logo-light-bg.webp'
 
 const ICON_MAP = {
@@ -75,13 +76,14 @@ const StudiosFooter = memo(function StudiosFooter() {
           </div>
         </div>
 
+        <OtherServicesLinks group={otherServices('/studios')} className="mb-6 font-body text-[#1C1710]" linkClassName="text-[#6B6153] hover:text-[#C9971F]" />
+
         <div className="border-t border-black/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-5 sm:pr-20">
           <p className="font-mono-label text-[11px] uppercase text-[#A89A88]">&copy; {year} McreatiK Studios</p>
           <div className="flex gap-6 text-sm font-body text-[#6B6153]">
             <Link to="/privacy" className="hover:text-[#C9971F] transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-[#C9971F] transition-colors">Terms of Service</Link>
           </div>
-          <DepartmentSwitcher className="text-[#4A4438]" />
         </div>
       </div>
     </footer>

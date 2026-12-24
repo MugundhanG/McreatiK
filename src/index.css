@@ -535,7 +535,24 @@
   }
   .album-field::placeholder { color: var(--card-muted); opacity: 0.8; }
   .album-field:focus-visible { outline: 2px solid var(--card-ink); outline-offset: 1px; }
-  .album-field[aria-invalid] { border-color: #B3261E; }
+  .album-field[aria-invalid] { border-color: var(--card-error, #B3261E); }
+  /* The same enquiry on the main page's dark card. */
+  .album-enquiry-dark {
+    --card: #0A1128;
+    --card-ink: #F4F2EA;
+    --card-muted: #A9B0CB;
+    --card-error: #F87171;
+    --card-button: #D8AE55;
+  }
+  .album-enquiry-dark .album-field {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    font-size: 0.875rem;
+    color-scheme: dark;
+  }
+  .album-enquiry-dark .album-field[aria-invalid] { border-color: var(--card-error); }
+  .album-enquiry-dark .album-field:focus-visible { outline-color: var(--card-button); outline-offset: -2px; }
+  .album-enquiry-dark .album-field option { background-color: var(--card); }
   /* Soft shade where each page dips into the spine. */
   .album-page-left { background: linear-gradient(to left, rgba(30, 2, 18, 0.62), rgba(30, 2, 18, 0.22) 1.5%, rgba(30, 2, 18, 0.1) 6%, transparent 14%); }
   .album-page-right { background: linear-gradient(to right, rgba(30, 2, 18, 0.62), rgba(255, 255, 255, 0.3) 0.6%, rgba(255, 255, 255, 0.12) 4%, transparent 12%); }

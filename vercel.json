@@ -3,7 +3,8 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/studios/instant-memories/how-it-works", "destination": "/instant-memories/how-it-works", "permanent": true }
+    { "source": "/studios/instant-memories/how-it-works", "destination": "/instant-memories/how-it-works", "permanent": true },
+    { "source": "/studios/albums", "destination": "/albums", "permanent": true }
   ],
   "rewrites": [
     { "source": "/admin", "destination": "https://mcreatik-admin.vercel.app/" },
@@ -20,7 +21,6 @@
     { "source": "/tech/blog", "destination": "/tech/blog/index.html" },
     { "source": "/studios", "destination": "/studios/index.html" },
     { "source": "/studios/gallery", "destination": "/studios/gallery/index.html" },
-    { "source": "/studios/albums", "destination": "/studios/albums/index.html" },
     { "source": "/studios/experience", "destination": "/studios/experience/index.html" },
     { "source": "/studios/instant-memories", "destination": "/studios/instant-memories/index.html" },
     { "source": "/instant-memories", "destination": "/instant-memories/index.html" },

@@ -2,7 +2,7 @@
    Structured data (JSON-LD) per route
    Built at prerender time and written into each
    page's static HTML. Describes McreatiK as one
-   parent organisation with two departments:
+   parent organisation with its departments:
    - McreatiK Tech: remote web design service
      serving clients worldwide, with the real
      TECH_PACKAGES prices as offers;
@@ -11,8 +11,7 @@
      states, with live galleries and AI photo
      sharing (Instant Memories);
    - McreatiK Albums: album design for
-     photography studios across India, on its
-     own page only.
+     photography studios across India.
    Only facts that are true and shown on the
    site — no ratings, reviews or street address.
    ============================================ */
@@ -26,6 +25,7 @@ import { ALBUM_PRICES, ALBUMS_FAQ } from '../data/albums'
 const ORG_ID = `${SITE_URL}/#organization`
 const TECH_ID = `${SITE_URL}/tech#business`
 const STUDIOS_ID = `${SITE_URL}/studios#business`
+const ALBUMS_ID = `${SITE_URL}/albums#business`
 
 /* Only real, working profiles (placeholder '#' links are skipped) */
 const realProfiles = SOCIAL_LINKS.map((s) => s.href).filter((h) => h && h !== '#')
@@ -42,7 +42,7 @@ function organization() {
     email: EMAIL,
     telephone: PHONE_E164,
     sameAs: [...realProfiles, STUDIOS_INSTAGRAM_URL],
-    department: [{ '@id': TECH_ID }, { '@id': STUDIOS_ID }],
+    department: [{ '@id': TECH_ID }, { '@id': STUDIOS_ID }, { '@id': ALBUMS_ID }],
   }
 }
 
@@ -117,7 +117,7 @@ function studiosBusiness() {
 function albumsBusiness() {
   return {
     '@type': 'LocalBusiness',
-    '@id': `${SITE_URL}/albums#business`,
+    '@id': ALBUMS_ID,
     name: 'McreatiK Albums',
     url: `${SITE_URL}/albums`,
     image: SHARE_IMAGES.albums,
@@ -196,7 +196,7 @@ export function structuredDataFor(path) {
   const graph = [organization(), website()]
   if (route.section === 'home' || route.section === 'tech') graph.push(techBusiness())
   if (route.section === 'home' || route.section === 'studios') graph.push(studiosBusiness())
-  if (route.section === 'albums') graph.push(albumsBusiness())
+  if (route.section === 'home' || route.section === 'albums') graph.push(albumsBusiness())
   const crumbs = breadcrumbs(path)
   if (crumbs) graph.push(crumbs)
   if (route.faq) graph.push(faqPage(path))

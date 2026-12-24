@@ -69,7 +69,7 @@ const FinalCTA = memo(function FinalCTA() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Whether it's a website, a brand, or a shoot — tell us what you need and we'll take it from there.
+              Whether it's a website, a shoot, or an album — tell us what you need and we'll take it from there.
             </motion.p>
             <motion.a
               href={WHATSAPP_HREF}
