@@ -11,7 +11,7 @@ function Half({ side, className = '', style, ...img }) {
   )
 }
 
-const AlbumPage = forwardRef(function AlbumPage({ src, alt, sides, half, rest = 0, mirror, first = true, paper = 'bg-(--deep)' }, ref) {
+const AlbumPage = forwardRef(function AlbumPage({ src, alt, sides, half, rest = 0, mirror, first = false, paper = 'bg-(--deep)' }, ref) {
   const end = sides.length * half
   return (
     <div ref={ref} className={`overflow-hidden ${paper}`}>
@@ -21,13 +21,15 @@ const AlbumPage = forwardRef(function AlbumPage({ src, alt, sides, half, rest = 
           side={side}
           src={src}
           alt={alt && `${alt}, ${side} page`}
-          loading={first ? 'eager' : 'lazy'}
           fetchPriority={first && mirror ? 'high' : undefined}
           style={{ top: i * half, height: half }}
         />
       ))}
-      {/* 1px up, so no seam shows where the mirror starts. */}
-      {rest > 0 && <Half side={sides.at(-1)} src={mirror} alt="" className="-scale-y-100" style={{ top: end - 1, height: Math.max(rest + 1, half) }} />}
+      {/* 1px up, so no seam shows where the mirror starts. An uploaded sheet has no ready-blurred
+          twin: it is blurred here, over a sharp copy that fills in the blur's faded edges. */}
+      {src && rest > 0 && (mirror === src ? ['', 'blur-md'] : ['']).map((blur) => (
+        <Half key={blur} side={sides.at(-1)} src={mirror} alt="" className={`-scale-y-100 ${blur}`} style={{ top: end - 1, height: Math.max(rest + 1, half) }} />
+      ))}
       {rest > 0 && <div aria-hidden="true" className="album-page-fade absolute inset-x-0 bottom-0" style={{ top: end - half * 0.1 }} />}
       {sides.length === 1 && <div aria-hidden="true" className={`absolute inset-0 album-page-${sides[0]}`} />}
     </div>

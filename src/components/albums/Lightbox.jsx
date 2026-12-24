@@ -1,18 +1,10 @@
 /* The large view: one event's album, turned with the hero's page-flip.
    Native <dialog>: keeps focus inside, closes on Escape, returns focus. */
-import React, { createContext, forwardRef, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import HTMLFlipBook from 'react-pageflip'
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
-import AlbumPage from './AlbumPage'
-
-// A full album is several MB: a page gets its picture when it is two sheets away.
-// Through context, because new children would restart the book. Not loading="lazy":
-// the library first lays out every page as visible, so the browser may load them all.
-const OpenIndex = createContext(0)
-const SheetPage = forwardRef(function SheetPage({ sheet, src, ...page }, ref) {
-  return <AlbumPage ref={ref} {...page} src={sheet <= useContext(OpenIndex) + 2 ? src : undefined} />
-})
+import SheetPage, { OpenSheetProvider } from './SheetPage'
 
 /** Page size that fits the window: both pages side by side, or stacked on phones. */
 function measure() {
@@ -76,7 +68,7 @@ export default function Lightbox({ album: { title, sheets: spreads }, onClose })
       className="m-auto max-h-none max-w-none overflow-visible bg-transparent text-white backdrop:bg-[#22040F]/95"
     >
       <div className="mx-auto" style={{ width: stack ? width : width * 2, height }}>
-        <OpenIndex.Provider value={index}>
+        <OpenSheetProvider value={index}>
         <HTMLFlipBook
           key={`${width}x${height}`}
           ref={bookRef}
@@ -90,7 +82,7 @@ export default function Lightbox({ album: { title, sheets: spreads }, onClose })
         >
           {pages}
         </HTMLFlipBook>
-        </OpenIndex.Provider>
+        </OpenSheetProvider>
       </div>
       <div className="mt-5 flex items-center justify-center gap-3 px-4 sm:gap-4">
         <button type="button" onClick={() => step(-1)} disabled={index === 0} aria-label="Previous sheet" className={button}><FiChevronLeft className="h-5 w-5" /></button>

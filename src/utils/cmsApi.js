@@ -27,6 +27,11 @@ export function fetchAlbumSamples() {
   return getJson('/api/v1/album-samples')
 }
 
+/** The hero and "Why studios choose us" sheets of /albums: { hero, reasons }. */
+export function fetchAlbumPage() {
+  return getJson('/api/v1/album-page')
+}
+
 export async function fetchBlogPosts({ site } = {}) {
   const query = site ? `?site=${encodeURIComponent(site)}&size=50` : '?size=50'
   const page = await getJson(`/api/v1/blog${query}`)

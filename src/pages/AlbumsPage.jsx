@@ -11,24 +11,42 @@ import React, { useEffect, useState } from 'react'
 import { FiArrowRight, FiMaximize2, FiPlus } from 'react-icons/fi'
 import AlbumBook from '../components/albums/AlbumBook'
 import AlbumsShell from '../components/albums/AlbumsShell'
+import EnquiryForm from '../components/albums/EnquiryForm'
 import LaySheet from '../components/albums/LaySheet'
 import Lightbox from '../components/albums/Lightbox'
 import OpenSheet from '../components/albums/OpenSheet'
 import { Magnetic, RevealText } from '../components/motion'
 import WhatsAppCta from '../components/albums/WhatsAppCta'
 import {
-  ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_MINIMUM, ALBUM_PRICES, ALBUM_REASONS,
-  ALBUM_SAMPLES, ALBUM_SIZES, ALBUM_STEPS, ALBUMS_FAQ, ALBUMS_PATH, toAlbum,
+  ALBUM_CATEGORIES, ALBUM_MINIMUM, ALBUM_PAGE_PICTURES, ALBUM_PRICES, ALBUM_REASONS,
+  ALBUM_SAMPLES, ALBUM_SIZES, ALBUM_STEPS, ALBUMS_FAQ, ALBUMS_PATH, toAlbum, toPagePictures,
 } from '../data/albums'
 import { seoFor } from '../seo/routes'
 import { useScrollToHash } from '../hooks/useScrollToHash'
 import { useSEO } from '../hooks/useSEO'
-import { fetchAlbumSamples } from '../utils/cmsApi'
+import { fetchAlbumPage, fetchAlbumSamples } from '../utils/cmsApi'
 import { setFavicon } from '../utils/setFavicon'
 
 const WRAP = 'album-wrap'
 const H2 = 'font-display text-[clamp(1.625rem,2.6vw,2.25rem)] leading-[1.2] text-balance'
 const SHEET = { width: 1800, height: 600, loading: 'lazy', decoding: 'async' }
+
+/**
+ * The admin's hero and "Why studios choose us" sheets, or null while we wait for them, so
+ * visitors don't see one hero swapped for another. After two seconds the built-in ones stay.
+ */
+function usePagePictures() {
+  const [pictures, setPictures] = useState(null)
+  useEffect(() => {
+    const settle = (next) => setPictures((current) => current ?? next)
+    const timer = setTimeout(() => settle(ALBUM_PAGE_PICTURES), 2000)
+    fetchAlbumPage().then(toPagePictures).then(settle, () => settle(ALBUM_PAGE_PICTURES))
+    return () => clearTimeout(timer)
+  }, [])
+  return pictures
+}
+
+const NO_SHEETS = []
 
 function Portfolio() {
   const [albums, setAlbums] = useState(ALBUM_SAMPLES)
@@ -163,7 +181,7 @@ function Pricing() {
 }
 
 /** Three reasons, each shown rather than told: the hours, one ceremony, the sizes. */
-function Reasons() {
+function Reasons({ sheets }) {
   const [fast, colour, print] = ALBUM_REASONS
   const title = 'text-lg font-semibold leading-snug'
   const text = 'mt-2 max-w-[52ch] leading-relaxed text-(--muted)'
@@ -188,7 +206,7 @@ function Reasons() {
               <h3 className={title}>{colour.title}</h3>
               <p className={text}>{colour.text}</p>
               <div aria-hidden="true" className="mt-7">
-                {ALBUM_CEREMONY.map((src, i) => (
+                {sheets.map((src, i) => (
                   <img key={src} {...SHEET} src={src} alt="" className="album-sheet relative h-auto w-[68%]" style={{ marginLeft: `${i * 16}%`, marginTop: i ? '-11%' : 0 }} />
                 ))}
               </div>
@@ -218,6 +236,7 @@ function Reasons() {
 function AlbumsPage() {
   useSEO(seoFor(ALBUMS_PATH))
   useScrollToHash()
+  const pictures = usePagePictures()
 
   useEffect(() => {
     setFavicon('/favicon-studios.png')
@@ -226,7 +245,7 @@ function AlbumsPage() {
   return (
     <AlbumsShell>
       <section>
-        <AlbumBook sheets={ALBUM_HERO_SHEETS}>
+        <AlbumBook sheets={pictures?.hero ?? NO_SHEETS}>
           <div className="w-full lg:mr-auto lg:w-auto">
             <h1 className="font-display text-[clamp(1.875rem,3.4vw,3rem)] leading-[1.12]">
               <RevealText as="span" text="You capture." className="inline-block" animateOnMount />{' '}
@@ -262,7 +281,18 @@ function AlbumsPage() {
         </div>
       </section>
 
-      <Reasons />
+      <section id="enquiry" className="album-dark scroll-mt-6 bg-(--band) py-16 sm:py-24">
+        <div className={`${WRAP} grid gap-9 lg:grid-cols-[4fr_7fr] lg:gap-14`}>
+          <div className="self-start lg:sticky lg:top-32">
+            <RevealText as="h2" text="Tell us about your album" className={H2} />
+            <p className="mt-3 max-w-[44ch] leading-relaxed text-(--muted)">Send the details you have now. We will confirm the price and the delivery date with you before we start.</p>
+            <p className="mt-6 max-w-[44ch] font-medium text-(--accent)">Your first album is 20% off.</p>
+          </div>
+          <EnquiryForm />
+        </div>
+      </section>
+
+      <Reasons sheets={(pictures ?? ALBUM_PAGE_PICTURES).reasons} />
 
       <section id="faq" className="scroll-mt-6 py-16 sm:py-24">
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[4fr_8fr]`}>

@@ -20,6 +20,9 @@ const CATEGORY_NAMES = {
   WEDDING: 'Wedding', RECEPTION: 'Reception', COUPLES: 'Couples', BIRTHDAY: 'Birthday', BABY_SHOWER: 'Baby shower', PRE_POST_WEDDING: 'Pre/Post wedding',
 }
 
+/* Files that ship with this site get a relative link, so they match the built-in lists and don't load twice. */
+const onThisSite = (url) => url.replace('https://mcreatik.com/', '/')
+
 /** One album from the admin, in the shape of ALBUM_SAMPLES. */
 export function toAlbum({ title, category, sheets }) {
   const name = CATEGORY_NAMES[category]
@@ -27,8 +30,7 @@ export function toAlbum({ title, category, sheets }) {
     title,
     category: name,
     sheets: sheets.map(({ url, altText }, i) => ({
-      // The first three albums live on this site: a relative link matches the built-in list, so they don't load twice.
-      src: url.replace('https://mcreatik.com/', '/'),
+      src: onThisSite(url),
       alt: altText || `${name} album sheet ${i + 1}: ${title}`,
     })),
   }
@@ -44,17 +46,32 @@ export const ALBUM_SAMPLES = [
   sheets: Array.from({ length: count }, (_, i) => ({ url: `/albums/${file}-${String(i + 1).padStart(2, '0')}.webp` })),
 }))
 
-/* The sheets that turn in the hero: complete 3:1 sheets, with a smaller
-   "-s.webp" twin for phones and a tiny blurred "-b.webp" one for the mirror. */
+/* The hero and the sheets in "Why studios choose us" come from the admin too (Albums page
+   pictures); these show if the server can't be reached. Each hero file has a smaller
+   "-s.webp" twin for phones and a tiny blurred "-b.webp" one for the mirror below it. */
 export const ALBUM_HERO_SHEETS = [
-  { src: '/albums/hero-1.webp', alt: 'Open wedding album: bride smiling at the groom, both in flower garlands' },
-  { src: '/albums/hero-2.webp', alt: 'Open wedding album: bride and groom on a balcony' },
-  { src: '/albums/hero-3.webp', alt: 'Open birthday album: a baby in a yellow dress among blue balloons' },
-  { src: '/albums/hero-4.webp', alt: 'Open wedding album: bridal portraits, one in black and white' },
-]
+  { file: 'hero-1', alt: 'Open wedding album: bride smiling at the groom, both in flower garlands' },
+  { file: 'hero-2', alt: 'Open wedding album: bride and groom on a balcony' },
+  { file: 'hero-3', alt: 'Open birthday album: a baby in a yellow dress among blue balloons' },
+  { file: 'hero-4', alt: 'Open wedding album: bridal portraits, one in black and white' },
+].map(({ file, alt }) => ({ src: `/albums/${file}.webp`, small: `/albums/${file}-s.webp`, mirror: `/albums/${file}-b.webp`, alt }))
 
 /* One ceremony, three sheets: the proof beside "consistent colour". */
 export const ALBUM_CEREMONY = ['/albums/ceremony-1.webp', '/albums/ceremony-2.webp', '/albums/wedding-6.webp']
+
+export const ALBUM_PAGE_PICTURES = { hero: ALBUM_HERO_SHEETS, reasons: ALBUM_CEREMONY }
+
+/** The admin's answer in the shape of ALBUM_PAGE_PICTURES. An uploaded sheet has one file for every use. */
+export function toPagePictures({ hero, reasons }) {
+  return {
+    hero: hero.map(({ url, altText }, i) => {
+      const src = onThisSite(url)
+      return ALBUM_HERO_SHEETS.find((sheet) => sheet.src === src)
+        ?? { src, small: src, mirror: src, alt: altText || `Open album designed by McreatiK, sheet ${i + 1}` }
+    }),
+    reasons: reasons.map(({ url }) => onThisSite(url)),
+  }
+}
 
 /* Sheet sizes in inches, drawn to scale beside "your lab's size". */
 export const ALBUM_SIZES = [[12, 36], [12, 30], [12, 24], [10, 30], [10, 24], [8, 24]]

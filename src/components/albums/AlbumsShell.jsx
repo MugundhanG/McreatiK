@@ -7,13 +7,13 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll } from 'framer-motion'
-import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
+import { FiAperture, FiChevronDown, FiMenu, FiX } from 'react-icons/fi'
 import NavDropdown from '../layout/NavDropdown'
 import WhatsAppCta from './WhatsAppCta'
 import { ALBUMS_PATH } from '../../data/albums'
 import { DEPARTMENTS } from '../../utils/departments'
 import { EMAIL, PHONE, PHONE_E164 } from '../../seo/routes'
-import logoLight from '../../assets/mcreatik-logo-light-bg-nav.webp'
+import mkMark from '../../assets/mcreatik-mk-mark.webp'
 import logoDark from '../../assets/mcreatik-logo-dark-bg.webp'
 
 const LINKS = [
@@ -32,9 +32,10 @@ const FAMILY = [
 
 const SERVICES = {
   label: 'Our other services',
-  items: DEPARTMENTS.map(({ fullName, path, icon }) => ({
-    label: fullName, href: path, icon, description: FAMILY.find((f) => f.href === path)?.text,
-  })),
+  items: [
+    ...DEPARTMENTS.map(({ fullName, path, icon }) => ({ label: fullName, href: path, icon })),
+    { label: 'Instant Memories', href: '/instant-memories', icon: FiAperture },
+  ].map((item) => ({ ...item, description: FAMILY.find((f) => f.href === item.href)?.text })),
 }
 
 /** The menu link of the section now crossing the middle of the screen. */
@@ -74,12 +75,15 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-(--ink)/15 bg-(--ground)/95 backdrop-blur-md">
-      <div className="album-wrap flex h-16 items-center justify-between gap-6 sm:h-20">
-        <div className="flex items-center gap-4">
-          <Link to="/" aria-label="McreatiK home"><img src={logoLight} alt="McreatiK" width="163" height="120" className="h-11 w-auto brightness-75 saturate-150 sm:h-12" /></Link>
-          <Link to={ALBUMS_PATH} className="flex min-h-11 items-center border-l border-(--accent)/60 pl-4 pr-2 font-['Pinyon_Script',cursive] text-[2.35rem] leading-none sm:text-[2.6rem]">Albums</Link>
+      <div className="album-wrap flex h-16 items-center justify-between gap-4 sm:h-20 xl:gap-6">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <Link to="/" aria-label="McreatiK home" className="flex min-h-11 items-center"><img src={mkMark} alt="" width="700" height="444" className="h-7 w-auto brightness-75 saturate-150 sm:h-8" /></Link>
+          <Link to={ALBUMS_PATH} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap px-1 sm:gap-2">
+            <span className="font-display text-lg font-semibold leading-none sm:text-xl">McreatiK</span>{' '}
+            <span className="font-['Pinyon_Script',cursive] text-[2.1rem] leading-none sm:text-[2.4rem]">Albums</span>
+          </Link>
         </div>
-        <nav aria-label="McreatiK Albums" className="hidden gap-5 text-[15px] lg:flex xl:gap-8">
+        <nav aria-label="McreatiK Albums" className="hidden gap-4 whitespace-nowrap text-[15px] lg:flex xl:gap-8">
           {LINKS.map(({ label, href }) => (
             <a
               key={href}
@@ -91,7 +95,7 @@ function Header() {
             </a>
           ))}
         </nav>
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex xl:gap-5">
           <NavDropdown
             variant="albums"
             group={SERVICES}
@@ -124,7 +128,7 @@ function Header() {
               {SERVICES.label}
               <FiChevronDown className="h-5 w-5 text-(--accent) transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <ul className="grid gap-2 pb-1 sm:grid-cols-3">
+            <ul className="grid gap-2 pb-1 sm:grid-cols-2">
               {SERVICES.items.map(({ label, href, icon: Icon }) => (
                 <li key={href}>
                   <Link to={href} className="flex min-h-12 items-center album-dark gap-3 rounded-md bg-(--band) px-4 font-medium">

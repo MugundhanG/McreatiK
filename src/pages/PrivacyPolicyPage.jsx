@@ -30,7 +30,7 @@ const SECTIONS = [
       'We collect only what a given form or feature needs to do its job:',
     ],
     list: [
-      'Contact forms (Home, Tech and Studios): your name, email, phone number, message, and how you heard about us. These are sent to us by email through EmailJS.',
+      'Contact forms (Home, Tech, Studios and Albums): your name, email, phone number, message, how you heard about us, and for albums your studio name, album details and the link to your photos. These are sent to us by email through EmailJS.',
       'Printables bought on Topmate or Etsy: you check out on their site, under their own privacy policy. They may share with us your name, email address and order details so we can deliver and support your order.',
       'Digital Store account (only for templates bought on mcreatik.com): name, email and a password, which is stored hashed — we never store or see your plain-text password.',
       'Template orders on mcreatik.com: the items you buy, the details you type into a document’s customization form, any images you upload into a document, and the order’s payment status.',

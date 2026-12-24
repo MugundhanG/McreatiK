@@ -57,6 +57,15 @@ export function validateField(name, value) {
       if (!trimmed) return 'Please select at least one service'
       return ''
 
+    // The album enquiry's own fields
+    case 'albumEvent':
+      if (!trimmed) return 'Please choose the event'
+      return ''
+
+    case 'sheetCount':
+      if (trimmed && !(Number.isInteger(Number(trimmed)) && Number(trimmed) >= 1 && Number(trimmed) <= 300)) return 'Enter a number from 1 to 300'
+      return ''
+
     case 'message':
       return ''
 

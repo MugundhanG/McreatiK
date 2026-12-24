@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent, within } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import AlbumsPage from './AlbumsPage'
 import StudiosPage from './StudiosPage'
 import { existsSync } from 'node:fs'
 import { ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_PRICES, ALBUM_SAMPLES } from '../data/albums'
+import emailjs from '@emailjs/browser'
 import { structuredDataFor } from '../seo/structuredData'
-import { fetchAlbumSamples } from '../utils/cmsApi'
+import { fetchAlbumPage, fetchAlbumSamples } from '../utils/cmsApi'
 
 const WHATSAPP = "https://wa.me/919952758545?text=Hi%2C%20I'd%20like%20to%20know%20about%20McreatiK%20Albums"
 
@@ -28,8 +29,13 @@ vi.mock('react-pageflip', async () => {
   }
 })
 
-vi.mock('../utils/cmsApi', async (original) => ({ ...(await original()), fetchAlbumSamples: vi.fn() }))
-beforeEach(() => { fetchAlbumSamples.mockRejectedValue(new Error('offline')) })
+vi.mock('../utils/cmsApi', async (original) => ({ ...(await original()), fetchAlbumPage: vi.fn(), fetchAlbumSamples: vi.fn() }))
+vi.mock('@emailjs/browser', () => ({ default: { send: vi.fn() } }))
+beforeEach(() => {
+  fetchAlbumSamples.mockRejectedValue(new Error('offline'))
+  fetchAlbumPage.mockRejectedValue(new Error('offline'))
+  emailjs.send.mockReset()
+})
 
 // jsdom has no modal dialogs
 beforeAll(() => {
@@ -100,9 +106,10 @@ describe('AlbumsPage', () => {
     expect(ALBUM_SAMPLES.every((s) => ALBUM_CATEGORIES.includes(s.category))).toBe(true)
   })
 
-  it('turns the hero album from the first to the last sheet, and stops at both ends', () => {
+  it('turns the hero album from the first to the last sheet, and stops at both ends', async () => {
     renderPage()
     const count = ALBUM_HERO_SHEETS.length
+    await screen.findByText(`Sheet 1 of ${count}`)
     const [previous, next] = ['Previous page', 'Next page'].map((name) => screen.getByRole('button', { name }))
     expect(screen.getByText(`Sheet 1 of ${count}`)).toBeInTheDocument()
     expect(previous).toBeDisabled()
@@ -113,6 +120,61 @@ describe('AlbumsPage', () => {
     expect(next).toBeDisabled()
     fireEvent.click(previous)
     expect(screen.getByText(`Sheet ${count - 1} of ${count}`)).toBeInTheDocument()
+  })
+
+  it('shows the hero and "why choose us" sheets chosen in the admin', async () => {
+    fetchAlbumPage.mockResolvedValue({
+      hero: [{ url: 'https://media.example/new.webp', altText: null }, { url: 'https://mcreatik.com/albums/hero-2.webp', altText: 'x' }],
+      reasons: [{ url: 'https://media.example/one.webp', altText: null }],
+    })
+    renderPage()
+    expect(screen.queryByText(/^Sheet 1 of/)).not.toBeInTheDocument() // waits rather than showing the old ones first
+    expect(await screen.findByText('Sheet 1 of 2')).toBeInTheDocument()
+    const srcs = () => [...document.querySelectorAll('img')].map((i) => i.getAttribute('src'))
+    expect(srcs()).toContain('https://media.example/one.webp')
+    ALBUM_CEREMONY.forEach((src) => expect(srcs()).not.toContain(src))
+  })
+
+  it('checks the enquiry, then emails every detail that was filled in', async () => {
+    emailjs.send.mockResolvedValue({ status: 200 })
+    renderPage()
+    const form = within(screen.getByRole('form', { name: 'Album enquiry' }))
+    const fill = (label, value) => fireEvent.change(form.getByLabelText(label), { target: { value } })
+    const submit = () => fireEvent.click(form.getByRole('button', { name: 'Send enquiry' }))
+    fill(/number of sheets/i, '0')
+    submit()
+    expect(form.getByText('Please choose the event')).toBeInTheDocument()
+    expect(form.getByText('Enter a number from 1 to 300')).toBeInTheDocument()
+    await waitFor(() => expect(form.getByLabelText('Your name')).toHaveFocus())
+    expect(emailjs.send).not.toHaveBeenCalled()
+
+    fill('Your name', 'Raj')
+    fill(/studio name/i, 'Raj Studio')
+    fill('WhatsApp number', '+91 90000 00000')
+    fill('Email', 'raj@example.test')
+    fill('Event', 'Reception')
+    fill(/album size/i, '12 × 36 inches')
+    fill(/number of sheets/i, '30')
+    fill(/needed by/i, '2030-01-15')
+    submit()
+    expect(await form.findByText(/enquiry sent/i)).toBeInTheDocument()
+    expect(emailjs.send.mock.calls[0][2]).toEqual({
+      from_name: 'Raj', from_email: 'raj@example.test', phone: '+91 90000 00000', service: 'Album design: Reception', department: 'McreatiK Albums',
+      message: 'Studio: Raj Studio\nEvent: Reception\nAlbum size: 12 × 36 inches\nNumber of sheets: 30\nNeeded by: 15-01-2030',
+    })
+    expect(form.getByLabelText('Your name')).toHaveValue('')
+  })
+
+  it('keeps the enquiry and offers WhatsApp when it cannot be sent', async () => {
+    emailjs.send.mockRejectedValue(new Error('offline'))
+    renderPage()
+    const form = within(screen.getByRole('form', { name: 'Album enquiry' }))
+    Object.entries({ 'Your name': 'Raj', 'WhatsApp number': '9000000000', Email: 'raj@example.test', Event: 'Wedding' })
+      .forEach(([label, value]) => fireEvent.change(form.getByLabelText(label), { target: { value } }))
+    fireEvent.click(form.getByRole('button', { name: 'Send enquiry' }))
+    expect(await form.findByText(/was not sent/i)).toBeInTheDocument()
+    expect(form.getByRole('link', { name: /chat on whatsapp/i })).toHaveAttribute('href', WHATSAPP)
+    expect(form.getByLabelText('Your name')).toHaveValue('Raj')
   })
 
   it('works out the album price, never below the minimum', () => {
@@ -132,13 +194,13 @@ describe('AlbumsPage', () => {
     expect(total()).toBe('₹2,000')
   })
 
-  it('keeps Tech, Studios and Store inside one "Our other services" menu', () => {
+  it('keeps the other McreatiK sites inside one "Our other services" menu', () => {
     renderPage()
     const header = within(screen.getByRole('banner'))
     const hrefs = () => header.getAllByRole('link').map((l) => l.getAttribute('href'))
     expect(hrefs()).not.toContain('/tech')
     fireEvent.click(header.getByRole('button', { name: 'Our other services' }))
-    expect(hrefs()).toEqual(expect.arrayContaining(['/tech', '/studios', '/store']))
+    expect(hrefs()).toEqual(expect.arrayContaining(['/tech', '/studios', '/store', '/instant-memories']))
   })
 
   it('links to the other McreatiK sites, and every sheet it shows exists', () => {
@@ -147,7 +209,7 @@ describe('AlbumsPage', () => {
     ;['/studios', '/tech', '/instant-memories', '/store'].forEach((href) => {
       expect(footer.getAllByRole('link').some((l) => l.getAttribute('href') === href)).toBe(true)
     })
-    const files = [...[...ALBUM_SAMPLES.flatMap((a) => a.sheets), ...ALBUM_HERO_SHEETS, ...ALBUM_PRICES].map((s) => s.src), ...ALBUM_CEREMONY, ...ALBUM_HERO_SHEETS.flatMap((s) => ['-s', '-b'].map((twin) => s.src.replace('.webp', `${twin}.webp`)))]
+    const files = [...[...ALBUM_SAMPLES.flatMap((a) => a.sheets), ...ALBUM_HERO_SHEETS, ...ALBUM_PRICES].map((s) => s.src), ...ALBUM_CEREMONY, ...ALBUM_HERO_SHEETS.flatMap((s) => [s.small, s.mirror])]
     files.forEach((src) => expect(existsSync(`public${src}`), src).toBe(true))
   })
 
