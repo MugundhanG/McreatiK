@@ -22,6 +22,11 @@ export async function fetchAlbums() {
   return page.content
 }
 
+/** Albums with their sheets for /albums. A plain list in display order, not a Page. */
+export function fetchAlbumSamples() {
+  return getJson('/api/v1/album-samples')
+}
+
 export async function fetchBlogPosts({ site } = {}) {
   const query = site ? `?site=${encodeURIComponent(site)}&size=50` : '?size=50'
   const page = await getJson(`/api/v1/blog${query}`)

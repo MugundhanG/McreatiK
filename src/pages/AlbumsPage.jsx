@@ -18,11 +18,12 @@ import { Magnetic, RevealText } from '../components/motion'
 import WhatsAppCta from '../components/albums/WhatsAppCta'
 import {
   ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_MINIMUM, ALBUM_PRICES, ALBUM_REASONS,
-  ALBUM_SIZES, ALBUM_SPREADS, ALBUM_STEPS, ALBUMS_FAQ, ALBUMS_PATH,
+  ALBUM_SAMPLES, ALBUM_SIZES, ALBUM_STEPS, ALBUMS_FAQ, ALBUMS_PATH, toAlbum,
 } from '../data/albums'
 import { seoFor } from '../seo/routes'
 import { useScrollToHash } from '../hooks/useScrollToHash'
 import { useSEO } from '../hooks/useSEO'
+import { fetchAlbumSamples } from '../utils/cmsApi'
 import { setFavicon } from '../utils/setFavicon'
 
 const WRAP = 'album-wrap'
@@ -30,9 +31,14 @@ const H2 = 'font-display text-[clamp(1.625rem,2.6vw,2.25rem)] leading-[1.2] text
 const SHEET = { width: 1800, height: 600, loading: 'lazy', decoding: 'async' }
 
 function Portfolio() {
+  const [albums, setAlbums] = useState(ALBUM_SAMPLES)
   const [category, setCategory] = useState('All')
-  const [openIndex, setOpenIndex] = useState(null)
-  const spreads = category === 'All' ? ALBUM_SPREADS : ALBUM_SPREADS.filter((s) => s.category === category)
+  const [opened, setOpened] = useState(null)
+  const shown = category === 'All' ? albums : albums.filter((a) => a.category === category)
+
+  useEffect(() => {
+    fetchAlbumSamples().then((samples) => setAlbums(samples.map(toAlbum))).catch(() => {}) // keep the built-in albums
+  }, [])
 
   return (
     <section id="work" className="scroll-mt-6 py-16 sm:py-24">
@@ -54,22 +60,21 @@ function Portfolio() {
           </div>
         </div>
         <ul className="mt-10 grid gap-x-8 gap-y-9 md:grid-cols-2 md:gap-y-12">
-          {spreads.map(({ src, alt, title, category: kind }, i) => (
-            <li key={`${category}${src}`} className={i % 3 === 0 ? 'md:col-span-2' : ''}>
+          {shown.map((album, i) => (
+            <li key={`${category}${album.title}${album.sheets[0].src}`} className={i % 3 === 0 || (i % 3 === 1 && i === shown.length - 1) ? 'md:col-span-2' : ''}>
               <div>
-                <button type="button" onClick={() => setOpenIndex(i)} aria-label={`View larger: ${alt}`} className="album-sheet group relative block w-full cursor-zoom-in">
-                  <OpenSheet src={src} delay={i % 3 === 2 ? 0.2 : 0} className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none" />
+                <button type="button" onClick={() => setOpened(album)} aria-label={`Open album: ${album.title}`} className="album-sheet group relative block w-full cursor-zoom-in">
+                  <OpenSheet src={album.sheets[0].src} delay={i % 3 === 2 ? 0.2 : 0} className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none" />
                   <span aria-hidden="true" className="album-gutter" />
                   <span aria-hidden="true" className="absolute bottom-3 right-3 hidden h-11 w-11 items-center justify-center rounded-full bg-(--button) text-(--on-button) opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex"><FiMaximize2 className="h-4 w-4" /></span>
                 </button>
-                <p className="mt-4 flex justify-between gap-4 text-[15px]">
-                  <span className="font-medium">{title}</span><span className="text-(--muted)">{kind}</span>
-                </p>
+                <h3 className="mt-4 text-lg font-semibold">{album.title}</h3>
+                <p className="mt-1 text-[15px] text-(--muted)">{album.category} album, {album.sheets.length} {album.sheets.length === 1 ? 'sheet' : 'sheets'}</p>
               </div>
             </li>
           ))}
         </ul>
-        {spreads.length === 0 && (
+        {shown.length === 0 && (
           <div className="flex flex-col items-start gap-6 bg-(--raised) p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
             <div>
               <h3 className="text-lg font-semibold">{category} album samples are coming soon</h3>
@@ -79,9 +84,7 @@ function Portfolio() {
           </div>
         )}
       </div>
-      {openIndex !== null && (
-        <Lightbox spreads={spreads} start={openIndex} onClose={() => setOpenIndex(null)} />
-      )}
+      {opened && <Lightbox album={opened} onClose={() => setOpened(null)} />}
     </section>
   )
 }

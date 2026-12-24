@@ -4,11 +4,11 @@
    data (src/seo/structuredData.js), so edit them
    here only.
 
-   Portfolio: real sheets from the published
-   albums. To add one, put a 3:1 WebP (1800×600,
-   under 250 KB) in public/albums/ and add a line
-   to ALBUM_SPREADS. Every category keeps its
-   filter; one without sheets yet says so.
+   Portfolio: the albums come from the admin
+   (Album samples). ALBUM_SAMPLES shows until they
+   arrive, and stays if the server can't be
+   reached. The admin's first three albums use the
+   same files, so keep them in public/albums/.
    ============================================ */
 
 export const ALBUMS_PATH = '/albums'
@@ -16,18 +16,33 @@ export const ALBUMS_WHATSAPP_MESSAGE = "Hi, I'd like to know about McreatiK Albu
 
 export const ALBUM_CATEGORIES = ['Wedding', 'Reception', 'Couples', 'Birthday', 'Baby shower', 'Pre/Post wedding']
 
-export const ALBUM_SPREADS = [
-  { src: '/albums/wedding-2.webp', category: 'Couples', title: 'Window light portraits', alt: 'Couple album sheet: couple portraits in window light, framed on a dark background' },
-  { src: '/albums/birthday-1.webp', category: 'Birthday', title: 'First birthday portraits', alt: 'Birthday album sheet: a baby in a yellow dress among blue balloons' },
-  { src: '/albums/wedding-3.webp', category: 'Couples', title: 'Rooftop portraits', alt: 'Couple album sheet: outdoor couple portraits in framed panels' },
-  { src: '/albums/wedding-4.webp', category: 'Couples', title: 'Balcony, across both pages', alt: 'Couple album sheet: bride and groom on a balcony, one scene across both pages' },
-  { src: '/albums/birthday-2.webp', category: 'Birthday', title: 'Father and daughter', alt: 'Birthday album sheet: a father lifting and kissing the baby' },
-  { src: '/albums/wedding-5.webp', category: 'Wedding', title: 'Garlands and family', alt: 'Wedding album sheet: bride with garlands, laughing with family' },
-  { src: '/albums/wedding-6.webp', category: 'Wedding', title: 'Muhurtham, with Tamil verse', alt: 'Wedding album sheet: the wedding ceremony with a Tamil verse between the photos' },
-  { src: '/albums/wedding-7.webp', category: 'Wedding', title: 'Bridal details', alt: 'Wedding album sheet: bridal portraits with jewellery and mehndi close-ups' },
-  { src: '/albums/birthday-3.webp', category: 'Birthday', title: 'Cake cutting', alt: 'Birthday album sheet: the family cutting the cake' },
-  { src: '/albums/outdoor-1.webp', category: 'Pre/Post wedding', title: 'Outdoor shoot', alt: 'Pre/Post wedding album sheet: a couple holding hands among greenery, in framed panels' },
-]
+const CATEGORY_NAMES = {
+  WEDDING: 'Wedding', RECEPTION: 'Reception', COUPLES: 'Couples', BIRTHDAY: 'Birthday', BABY_SHOWER: 'Baby shower', PRE_POST_WEDDING: 'Pre/Post wedding',
+}
+
+/** One album from the admin, in the shape of ALBUM_SAMPLES. */
+export function toAlbum({ title, category, sheets }) {
+  const name = CATEGORY_NAMES[category]
+  return {
+    title,
+    category: name,
+    sheets: sheets.map(({ url, altText }, i) => ({
+      // The first three albums live on this site: a relative link matches the built-in list, so they don't load twice.
+      src: url.replace('https://mcreatik.com/', '/'),
+      alt: altText || `${name} album sheet ${i + 1}: ${title}`,
+    })),
+  }
+}
+
+/* One album per event, the same as in the Studios albums. The first sheet is the cover. */
+export const ALBUM_SAMPLES = [
+  { title: 'MK Wedding', category: 'WEDDING', file: 'mk-wedding', count: 15 },
+  { title: 'Rajesh & Cithra Wedding', category: 'WEDDING', file: 'rajesh-cithra-wedding', count: 13 },
+  { title: "Krishi's 1st Birthday", category: 'BIRTHDAY', file: 'krishi-birthday', count: 13 },
+].map(({ file, count, ...album }) => toAlbum({
+  ...album,
+  sheets: Array.from({ length: count }, (_, i) => ({ url: `/albums/${file}-${String(i + 1).padStart(2, '0')}.webp` })),
+}))
 
 /* The sheets that turn in the hero: complete 3:1 sheets, with a smaller
    "-s.webp" twin for phones and a tiny blurred "-b.webp" one for the mirror. */

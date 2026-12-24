@@ -1,11 +1,12 @@
-import { describe, it, expect, beforeAll, vi } from 'vitest'
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import AlbumsPage from './AlbumsPage'
 import StudiosPage from './StudiosPage'
 import { existsSync } from 'node:fs'
-import { ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_PRICES, ALBUM_SPREADS } from '../data/albums'
+import { ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_PRICES, ALBUM_SAMPLES } from '../data/albums'
 import { structuredDataFor } from '../seo/structuredData'
+import { fetchAlbumSamples } from '../utils/cmsApi'
 
 const WHATSAPP = "https://wa.me/919952758545?text=Hi%2C%20I'd%20like%20to%20know%20about%20McreatiK%20Albums"
 
@@ -27,6 +28,9 @@ vi.mock('react-pageflip', async () => {
   }
 })
 
+vi.mock('../utils/cmsApi', async (original) => ({ ...(await original()), fetchAlbumSamples: vi.fn() }))
+beforeEach(() => { fetchAlbumSamples.mockRejectedValue(new Error('offline')) })
+
 // jsdom has no modal dialogs
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
@@ -43,27 +47,43 @@ describe('AlbumsPage', () => {
     links.forEach((l) => expect(l).toHaveAttribute('href', WHATSAPP))
   })
 
-  it('filters the portfolio, and the lightbox steps through the filtered spreads only', () => {
+  const openButtons = () => screen.queryAllByRole('button', { name: /^open album/i })
+
+  it('shows one card per event, and opening it steps through that album only', () => {
     renderPage()
-    expect(screen.getAllByRole('button', { name: /view larger/i })).toHaveLength(ALBUM_SPREADS.length)
+    expect(openButtons()).toHaveLength(ALBUM_SAMPLES.length)
 
     fireEvent.click(screen.getByRole('button', { name: 'Birthday' }))
-    const tiles = screen.getAllByRole('button', { name: /view larger/i })
-    const birthdays = ALBUM_SPREADS.filter((s) => s.category === 'Birthday')
-    expect(tiles).toHaveLength(birthdays.length)
+    expect(openButtons()).toHaveLength(1)
+    const birthday = ALBUM_SAMPLES.find((a) => a.category === 'Birthday')
+    expect(screen.getByText('Birthday album, 13 sheets')).toBeInTheDocument()
 
-    fireEvent.click(tiles[0])
-    const dialog = screen.getByRole('dialog')
-    const [previous, next] = ['Previous spread', 'Next spread'].map((name) => within(dialog).getByRole('button', { name }))
-    expect(within(dialog).getByText(birthdays[0].title)).toBeInTheDocument()
+    fireEvent.click(openButtons()[0])
+    const dialog = screen.getByRole('dialog', { name: birthday.title })
+    const [previous, next] = ['Previous sheet', 'Next sheet'].map((name) => within(dialog).getByRole('button', { name }))
+    expect(within(dialog).getByText('Sheet 1 of 13')).toBeInTheDocument()
     expect(previous).toBeDisabled()
-    birthdays.slice(1).forEach(({ title }) => {
-      fireEvent.click(next)
-      expect(within(dialog).getByText(title)).toBeInTheDocument()
-    })
+    for (let i = 1; i < 13; i++) fireEvent.click(next)
+    expect(within(dialog).getByText('Sheet 13 of 13')).toBeInTheDocument()
     expect(next).toBeDisabled()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('shows the albums from the admin, in their order, and only those', async () => {
+    fetchAlbumSamples.mockResolvedValue([
+      { title: 'Raj Reception', category: 'RECEPTION', sheets: [{ url: 'https://media.example/a.webp', altText: null }] },
+      { title: 'MK Reception', category: 'RECEPTION', sheets: [{ url: 'https://mcreatik.com/albums/wedding-2.webp', altText: 'Window light' }] },
+      { title: 'Asha', category: 'BABY_SHOWER', sheets: [{ url: 'https://media.example/b.webp', altText: null }] },
+    ])
+    renderPage()
+    await screen.findByText('Raj Reception')
+    expect(openButtons().map((b) => b.querySelector('img').getAttribute('src'))).toEqual(
+      ['https://media.example/a.webp', '/albums/wedding-2.webp', 'https://media.example/b.webp']
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Reception' }))
+    expect(openButtons().map((b) => b.getAttribute('aria-label'))).toEqual(['Open album: Raj Reception', 'Open album: MK Reception'])
+    expect(screen.getAllByText('Reception album, 1 sheet')).toHaveLength(2)
   })
 
   it('offers every category, and says so when one has no sheets yet', () => {
@@ -74,10 +94,10 @@ describe('AlbumsPage', () => {
     )
     filters.getAllByRole('button').forEach((button) => {
       fireEvent.click(button)
-      const sheets = screen.queryAllByRole('button', { name: /view larger/i }).length
-      expect(Boolean(screen.queryByText(/samples are coming soon/i))).toBe(sheets === 0)
+      const albums = openButtons().length
+      expect(Boolean(screen.queryByText(/samples are coming soon/i))).toBe(albums === 0)
     })
-    expect(ALBUM_SPREADS.every((s) => ALBUM_CATEGORIES.includes(s.category))).toBe(true)
+    expect(ALBUM_SAMPLES.every((s) => ALBUM_CATEGORIES.includes(s.category))).toBe(true)
   })
 
   it('turns the hero album from the first to the last sheet, and stops at both ends', () => {
@@ -127,7 +147,7 @@ describe('AlbumsPage', () => {
     ;['/studios', '/tech', '/instant-memories', '/store'].forEach((href) => {
       expect(footer.getAllByRole('link').some((l) => l.getAttribute('href') === href)).toBe(true)
     })
-    const files = [...[...ALBUM_SPREADS, ...ALBUM_HERO_SHEETS, ...ALBUM_PRICES].map((s) => s.src), ...ALBUM_CEREMONY, ...ALBUM_HERO_SHEETS.flatMap((s) => ['-s', '-b'].map((twin) => s.src.replace('.webp', `${twin}.webp`)))]
+    const files = [...[...ALBUM_SAMPLES.flatMap((a) => a.sheets), ...ALBUM_HERO_SHEETS, ...ALBUM_PRICES].map((s) => s.src), ...ALBUM_CEREMONY, ...ALBUM_HERO_SHEETS.flatMap((s) => ['-s', '-b'].map((twin) => s.src.replace('.webp', `${twin}.webp`)))]
     files.forEach((src) => expect(existsSync(`public${src}`), src).toBe(true))
   })
 
