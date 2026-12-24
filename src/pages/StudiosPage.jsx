@@ -8,6 +8,7 @@
    ============================================ */
 
 import React, { lazy, useEffect } from 'react'
+import { Navigate, useLocation } from 'react-router-dom'
 import StudiosHero from '../components/studios/Hero'
 import StudiosPageShell from '../components/layout/StudiosPageShell'
 import { setFavicon } from '../utils/setFavicon'
@@ -24,6 +25,7 @@ const StudiosFaq = lazy(() => import('../components/studios/Faq'))
 const StudiosContact = lazy(() => import('../components/studios/Contact'))
 
 function StudiosPage() {
+  const { hash } = useLocation()
   useSEO(seoFor('/studios'))
 
   useEffect(() => {
@@ -31,6 +33,10 @@ function StudiosPage() {
   }, [])
 
   useScrollToHash()
+
+  // Album design moved to its own page. A hash never reaches the server, so
+  // this can't be a vercel.json redirect.
+  if (hash === '#albums') return <Navigate to="/albums" replace />
 
   return (
     <StudiosPageShell>

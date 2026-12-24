@@ -81,11 +81,11 @@ function headTags(route, routePath, { SITE_URL, SITE_NAME, SHARE_IMAGES }, jsonL
 /* Sub-pages to link from a page's static HTML, so crawlers can discover
    every indexable page by following links (not only via the sitemap):
    a Tech page links to all Tech sub-pages, a Studios page to all Studios
-   sub-pages, and the homepage / legal pages to both sets. */
+   sub-pages, and every other page to all of them. */
 function sectionLinks(routes, route, currentPath) {
   const sections = ['tech', 'studios', 'memories'].includes(route.section)
     ? [route.section]
-    : ['tech', 'studios', 'memories']
+    : ['tech', 'studios', 'memories', 'albums']
   return Object.entries(routes)
     .filter(([href, r]) => href !== currentPath && sections.includes(r.section) && r.crumb && r.sitemap && !r.noindex)
     .map(([href, r]) => [href, r.section === 'studios' ? `Studios ${r.crumb}` : r.section === 'memories' && href !== '/instant-memories' ? `Instant Memories: ${r.crumb}` : r.crumb])

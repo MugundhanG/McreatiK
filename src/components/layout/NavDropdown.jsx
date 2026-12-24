@@ -1,5 +1,5 @@
 /* ============================================
-   NavDropdown — Tech / Studios navbar group menu
+   NavDropdown — Tech / Studios / Albums navbar group menu
    A top-level nav item that opens a rich panel
    (icon, name, one-line description per link).
    Opens on hover (with a short close delay so a
@@ -46,6 +46,20 @@ const VARIANTS = {
     tile: 'bg-[#C9971F]/10 text-[#C9971F] group-hover/item:bg-[#C9971F] group-focus-visible/item:bg-[#C9971F]',
     name: 'font-body text-[#1C1710] group-hover/item:text-[#C9971F]',
     desc: 'font-body text-[#6B6153]',
+  },
+  albums: {
+    trigger: () => ({
+      base: 'min-h-11 text-[15px]',
+      on: 'text-(--accent)',
+      off: 'hover:text-(--accent)',
+      line: 'bg-(--accent)',
+    }),
+    card: 'album-dark border-white/10 bg-(--band)',
+    nub: 'border-white/10 bg-(--band)',
+    row: 'hover:bg-(--ink)/10 focus-visible:bg-(--ink)/10',
+    tile: 'bg-(--ink)/10 text-(--accent) group-hover/item:bg-(--button) group-hover/item:text-(--on-button)! group-focus-visible/item:bg-(--button) group-focus-visible/item:text-(--on-button)!',
+    name: 'text-(--ink)',
+    desc: 'text-(--muted)',
   },
 }
 

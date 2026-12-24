@@ -25,6 +25,7 @@
     { "source": "/studios/instant-memories", "destination": "/studios/instant-memories/index.html" },
     { "source": "/instant-memories", "destination": "/instant-memories/index.html" },
     { "source": "/instant-memories/how-it-works", "destination": "/instant-memories/how-it-works/index.html" },
+    { "source": "/albums", "destination": "/albums/index.html" },
     { "source": "/studios/blog", "destination": "/studios/blog/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },

@@ -6,6 +6,7 @@
    ============================================ */
 
 import React, { memo, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiBook, FiAlertCircle } from 'react-icons/fi'
 import { fetchAlbums } from '../../utils/cmsApi'
@@ -47,6 +48,12 @@ const StudiosAlbums = memo(function StudiosAlbums() {
           <h1 className="font-display italic text-3xl sm:text-4xl lg:text-5xl text-[#1C1710]">Albums</h1>
           <p className="font-body mt-4 text-[#6B6153] max-w-lg">
             A look inside the albums we've designed for clients — click one to flip through it.
+          </p>
+          <p className="font-body mt-3 text-[#6B6153] max-w-lg">
+            Run a photography studio? We design albums for you too.{' '}
+            <Link to="/albums" className="font-semibold text-[#1C1710] underline decoration-[#C9971F] decoration-2 underline-offset-4">
+              See McreatiK Albums
+            </Link>
           </p>
         </motion.div>
 

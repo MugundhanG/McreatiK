@@ -1,0 +1,151 @@
+import { describe, it, expect, beforeAll, vi } from 'vitest'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import AlbumsPage from './AlbumsPage'
+import StudiosPage from './StudiosPage'
+import { existsSync } from 'node:fs'
+import { ALBUM_CATEGORIES, ALBUM_CEREMONY, ALBUM_HERO_SHEETS, ALBUM_PRICES, ALBUM_SPREADS } from '../data/albums'
+import { structuredDataFor } from '../seo/structuredData'
+
+const WHATSAPP = "https://wa.me/919952758545?text=Hi%2C%20I'd%20like%20to%20know%20about%20McreatiK%20Albums"
+
+// The flip library needs real layout; stand in for it as a two-page book.
+vi.mock('react-pageflip', async () => {
+  const { forwardRef, useImperativeHandle, useRef } = await import('react')
+  return {
+    default: forwardRef(function FlipBook({ onFlip, startPage = 0 }, ref) {
+      const atRef = useRef(startPage)
+      const turn = (page) => { atRef.current = page; onFlip({ data: page }) }
+      useImperativeHandle(ref, () => ({
+        pageFlip: () => ({
+          flipNext: () => turn(atRef.current + 2),
+          flipPrev: () => turn(Math.max(0, atRef.current - 2)),
+        }),
+      }))
+      return null
+    }),
+  }
+})
+
+// jsdom has no modal dialogs
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true }
+  HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new Event('close')) }
+})
+
+const renderPage = () => render(<MemoryRouter initialEntries={['/albums']}><AlbumsPage /></MemoryRouter>)
+
+describe('AlbumsPage', () => {
+  it('sends every call to action to the albums WhatsApp chat', () => {
+    renderPage()
+    const links = screen.getAllByRole('link', { name: /chat on whatsapp/i })
+    expect(links).toHaveLength(3)
+    links.forEach((l) => expect(l).toHaveAttribute('href', WHATSAPP))
+  })
+
+  it('filters the portfolio, and the lightbox steps through the filtered spreads only', () => {
+    renderPage()
+    expect(screen.getAllByRole('button', { name: /view larger/i })).toHaveLength(ALBUM_SPREADS.length)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Birthday' }))
+    const tiles = screen.getAllByRole('button', { name: /view larger/i })
+    const birthdays = ALBUM_SPREADS.filter((s) => s.category === 'Birthday')
+    expect(tiles).toHaveLength(birthdays.length)
+
+    fireEvent.click(tiles[0])
+    const dialog = screen.getByRole('dialog')
+    const [previous, next] = ['Previous spread', 'Next spread'].map((name) => within(dialog).getByRole('button', { name }))
+    expect(within(dialog).getByText(birthdays[0].title)).toBeInTheDocument()
+    expect(previous).toBeDisabled()
+    birthdays.slice(1).forEach(({ title }) => {
+      fireEvent.click(next)
+      expect(within(dialog).getByText(title)).toBeInTheDocument()
+    })
+    expect(next).toBeDisabled()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('offers every category, and says so when one has no sheets yet', () => {
+    renderPage()
+    const filters = within(screen.getByRole('group', { name: 'Filter by event' }))
+    expect(filters.getAllByRole('button').map((b) => b.textContent)).toEqual(
+      ['All', 'Wedding', 'Reception', 'Couples', 'Birthday', 'Baby shower', 'Pre/Post wedding']
+    )
+    filters.getAllByRole('button').forEach((button) => {
+      fireEvent.click(button)
+      const sheets = screen.queryAllByRole('button', { name: /view larger/i }).length
+      expect(Boolean(screen.queryByText(/samples are coming soon/i))).toBe(sheets === 0)
+    })
+    expect(ALBUM_SPREADS.every((s) => ALBUM_CATEGORIES.includes(s.category))).toBe(true)
+  })
+
+  it('turns the hero album from the first to the last sheet, and stops at both ends', () => {
+    renderPage()
+    const count = ALBUM_HERO_SHEETS.length
+    const [previous, next] = ['Previous page', 'Next page'].map((name) => screen.getByRole('button', { name }))
+    expect(screen.getByText(`Sheet 1 of ${count}`)).toBeInTheDocument()
+    expect(previous).toBeDisabled()
+    for (let sheet = 2; sheet <= count; sheet++) {
+      fireEvent.click(next)
+      expect(screen.getByText(`Sheet ${sheet} of ${count}`)).toBeInTheDocument()
+    }
+    expect(next).toBeDisabled()
+    fireEvent.click(previous)
+    expect(screen.getByText(`Sheet ${count - 1} of ${count}`)).toBeInTheDocument()
+  })
+
+  it('works out the album price, never below the minimum', () => {
+    renderPage()
+    const slip = within(document.querySelector('.album-slip'))
+    const total = () => slip.getByText('Album design').nextSibling.textContent
+    const set = (label, value) => fireEvent.change(slip.getByRole('slider', { name: label }), { target: { value } })
+    set(/creative/i, '0')
+    expect(total()).toBe('₹1,800')
+    set(/creative/i, '10') // 30 × 60 + 10 × 40
+    expect(total()).toBe('₹2,200')
+    set(/total sheets/i, '10') // never more creative sheets than sheets
+    expect(total()).toBe('₹1,500')
+    expect(slip.getByText('Minimum album price')).toBeInTheDocument()
+    set(/total sheets/i, '20')
+    set(/creative/i, '20')
+    expect(total()).toBe('₹2,000')
+  })
+
+  it('keeps Tech, Studios and Store inside one "Our other services" menu', () => {
+    renderPage()
+    const header = within(screen.getByRole('banner'))
+    const hrefs = () => header.getAllByRole('link').map((l) => l.getAttribute('href'))
+    expect(hrefs()).not.toContain('/tech')
+    fireEvent.click(header.getByRole('button', { name: 'Our other services' }))
+    expect(hrefs()).toEqual(expect.arrayContaining(['/tech', '/studios', '/store']))
+  })
+
+  it('links to the other McreatiK sites, and every sheet it shows exists', () => {
+    renderPage()
+    const footer = within(screen.getByRole('contentinfo'))
+    ;['/studios', '/tech', '/instant-memories', '/store'].forEach((href) => {
+      expect(footer.getAllByRole('link').some((l) => l.getAttribute('href') === href)).toBe(true)
+    })
+    const files = [...[...ALBUM_SPREADS, ...ALBUM_HERO_SHEETS, ...ALBUM_PRICES].map((s) => s.src), ...ALBUM_CEREMONY, ...ALBUM_HERO_SHEETS.flatMap((s) => ['-s', '-b'].map((twin) => s.src.replace('.webp', `${twin}.webp`)))]
+    files.forEach((src) => expect(existsSync(`public${src}`), src).toBe(true))
+  })
+
+  it('is where /studios#albums now leads', async () => {
+    render(
+      <MemoryRouter initialEntries={['/studios#albums']}>
+        <Routes>
+          <Route path="/studios" element={<StudiosPage />} />
+          <Route path="/albums" element={<p>albums page</p>} />
+        </Routes>
+      </MemoryRouter>
+    )
+    expect(await screen.findByText('albums page')).toBeInTheDocument()
+  })
+
+  it('publishes its own LocalBusiness and FAQ markup', () => {
+    const graph = structuredDataFor('/albums')['@graph']
+    expect(graph.find((n) => n['@type'] === 'LocalBusiness').name).toBe('McreatiK Albums')
+    expect(graph.find((n) => n['@type'] === 'FAQPage').mainEntity[0].name).toMatch(/album sizes/i)
+  })
+})

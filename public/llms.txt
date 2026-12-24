@@ -1,6 +1,6 @@
 # McreatiK
 
-> McreatiK is a Chennai, India company with four parts: McreatiK Studios (tech-led wedding and event photography), McreatiK Tech (websites for businesses worldwide), Instant Memories (live QR photo galleries for photography studios) and the McreatiK Digital Store (printables and templates to download).
+> McreatiK is a Chennai, India company with five parts: McreatiK Studios (tech-led wedding and event photography), McreatiK Tech (websites for businesses worldwide), Instant Memories (live QR photo galleries for photography studios), McreatiK Albums (album design for photography studios) and the McreatiK Digital Store (printables and templates to download).
 
 ## McreatiK Studios
 
@@ -20,6 +20,12 @@ Live QR photo galleries for photographers and studios: photos appear on guests' 
 
 - [Instant Memories](https://mcreatik.com/instant-memories): features and plans
 - [How it works](https://mcreatik.com/instant-memories/how-it-works): from setup to album selection
+
+## McreatiK Albums
+
+Album design for photography studios in Chennai and across India: weddings, birthdays, baby showers and all events. Standard sheets cost ₹60 and Creative sheets ₹100, with a minimum of ₹1,500 per album. Rush delivery within 48 hours costs 25% extra. The first album is 20% off. Studios receive print-ready, high-resolution JPGs in 12x36, 12x30, 12x24, 10x30, 10x24, 8x24 or custom sizes.
+
+- [McreatiK Albums](https://mcreatik.com/albums): sample spreads, pricing and FAQ
 
 ## McreatiK Tech
 

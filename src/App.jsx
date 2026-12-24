@@ -4,6 +4,7 @@
      /         Landing — pick a department
      /tech     McreatiK Tech & Creative Solutions
      /studios  McreatiK Studios (photography)
+     /albums   McreatiK Albums — album design for photography studios
      /store    McreatiK Digital Store — category picker + product grid
                (Task 12). /store/products/:productId — conditional product
                page (customization form + preview, or straight to
@@ -43,6 +44,7 @@ const StudiosExperiencePage = lazy(() => import('./pages/StudiosExperiencePage')
 const StudiosInstantMemoriesPage = lazy(() => import('./pages/StudiosInstantMemoriesPage'))
 const InstantMemoriesPage = lazy(() => import('./pages/InstantMemoriesPage'))
 const InstantMemoriesHowItWorksPage = lazy(() => import('./pages/InstantMemoriesHowItWorksPage'))
+const AlbumsPage = lazy(() => import('./pages/AlbumsPage'))
 const StudiosBlogPage = lazy(() => import('./pages/StudiosBlogPage'))
 const StudiosBlogPostPage = lazy(() => import('./pages/StudiosBlogPostPage'))
 const StoreCatalogPage = lazy(() => import('./pages/StoreCatalogPage'))
@@ -60,9 +62,11 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 /* Full-screen loading placeholder shown while a page chunk loads */
 function PageLoader() {
+  /* /albums has its own ground, so a near-black loader would flash before it */
+  const onAlbums = useLocation().pathname === '/albums'
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[#0a0b10]">
-      <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+    <div className={`fixed inset-0 flex items-center justify-center ${onAlbums ? 'bg-(--album-ground) text-[#B08948]' : 'bg-[#0a0b10] text-indigo-500'}`}>
+      <div className="w-8 h-8 border-2 border-current border-t-transparent rounded-full animate-spin" />
     </div>
   )
 }
@@ -107,6 +111,7 @@ function App() {
           <Route path="/studios/instant-memories/how-it-works" element={<Navigate to="/instant-memories/how-it-works" replace />} />
           <Route path="/instant-memories" element={<InstantMemoriesPage />} />
           <Route path="/instant-memories/how-it-works" element={<InstantMemoriesHowItWorksPage />} />
+          <Route path="/albums" element={<AlbumsPage />} />
           <Route path="/studios/blog" element={<StudiosBlogPage />} />
           <Route path="/studios/blog/:slug" element={<StudiosBlogPostPage />} />
           <Route path="/store" element={<StoreCatalogPage />} />

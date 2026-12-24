@@ -100,6 +100,40 @@
     --font-body: 'Work Sans', sans-serif;
     --font-mono: 'Space Mono', monospace;
   }
+  /* Albums — album design for photography studios: cream paper,
+     deep magenta ink, warm gold. The page uses only these tokens;
+     .album-dark flips them for the magenta bands and the footer. */
+  :root {
+    --album-ground: #FBF5EA; /* also the loader and the body behind the page */
+  }
+  .theme-albums {
+    --ground: var(--album-ground);
+    --raised: #F1E4CF;
+    --deep: #2E041E;
+    --band: #4A0831;
+    --ink: #560C3A;
+    --muted: #74405E;
+    --accent: #7F5C22;
+    --button: #560C3A;
+    --button-hover: #74174F;
+    --on-button: #FFFFFF;
+    --card: #FBF5EA;
+    --card-ink: #560C3A;
+    --card-muted: #74405E;
+    background: var(--ground);
+    color: var(--ink);
+    --font-display: 'Mona Sans', sans-serif;
+    --font-body: 'Mona Sans', sans-serif;
+  }
+  .theme-albums .album-dark {
+    --ink: #FBF5EA;
+    --muted: #E9D3DF;
+    --accent: #D8AE55;
+    --button: #D8AE55;
+    --button-hover: #E6C47A;
+    --on-button: #2E041E;
+    color: var(--ink);
+  }
   /* Store — light, product-forward identity: cool
      lavender-tinted paper ground, near-black ink,
      periwinkle accent (#8B7FE8, reserved on the home
@@ -424,6 +458,112 @@
 }
 
 @layer utilities {
+  /* McreatiK Albums: a printed sheet lying on the page, its centre
+     gutter, and the hero album. */
+  .album-sheet {
+    box-shadow: 0 1px 2px rgba(46, 4, 30, 0.18), 0 22px 40px -22px rgba(46, 4, 30, 0.5);
+  }
+  /* Headings are the body font set wide, so the page loads one family. */
+  .theme-albums .font-display {
+    font-stretch: 110%;
+    font-weight: 560;
+    letter-spacing: -0.025em;
+  }
+  .album-gutter {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 46%, rgba(30, 2, 18, 0.06) 48.5%, rgba(30, 2, 18, 0.3) 50%, rgba(255, 255, 255, 0.22) 50.15%, transparent 53%);
+  }
+  .album-turn {
+    display: flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 9999px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .album-turn:disabled {
+    cursor: default;
+    opacity: 0.35;
+  }
+  .album-turn:enabled:hover {
+    background: var(--button);
+    color: var(--on-button);
+  }
+  /* The hero album fills the first screen under the menu. On phones both
+     pages are stacked, so keep room for the text below them. */
+  .album-hero {
+    height: calc(100svh - 4rem - 1px);
+    min-height: calc(133.4vw + 15rem);
+  }
+  @media (min-width: 640px) {
+    .album-hero {
+      height: calc(100svh - 5rem - 1px);
+      min-height: 26rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .album-hero { min-height: calc(133.4vw + 20rem); }
+  }
+  /* Starts on the last tenth of the design, so it melts into its mirror. */
+  .album-page-fade {
+    background: linear-gradient(to bottom, transparent, rgba(46, 4, 30, 0.5) 16%, rgba(46, 4, 30, 0.72) 45%, rgba(30, 2, 18, 0.95));
+  }
+  .album-hero-text {
+    background: linear-gradient(to top, rgba(30, 2, 18, 0.9), rgba(30, 2, 18, 0.7) 60%, transparent);
+  }
+  /* The price slip: a torn paper edge along the bottom. */
+  .album-slip {
+    padding-bottom: 2.25rem;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 8px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat;
+  }
+  /* Soft shade where each page dips into the spine. */
+  .album-page-left { background: linear-gradient(to left, rgba(30, 2, 18, 0.62), rgba(30, 2, 18, 0.22) 1.5%, rgba(30, 2, 18, 0.1) 6%, transparent 14%); }
+  .album-page-right { background: linear-gradient(to right, rgba(30, 2, 18, 0.62), rgba(255, 255, 255, 0.3) 0.6%, rgba(255, 255, 255, 0.12) 4%, transparent 12%); }
+  /* One content width for every section; it grows on large monitors. */
+  .album-wrap {
+    margin-inline: auto;
+    max-width: var(--wrap);
+    padding-inline: var(--gutter);
+  }
+  .theme-albums {
+    --wrap: 80rem;
+    --gutter: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .theme-albums { --gutter: 2rem; }
+  }
+  @media (min-width: 1536px) {
+    .theme-albums { --wrap: 92rem; }
+  }
+  /* The page fades in over the body, so the body must match. */
+  body:has(.theme-albums) {
+    background-color: var(--album-ground);
+  }
+  .theme-albums :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* FAQ answers slide open where the browser supports it. */
+  .album-faq {
+    interpolate-size: allow-keywords;
+  }
+  .album-faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+  .album-faq[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .album-faq::details-content { transition: none; }
+  }
+
   /* Display / body / mono resolve per active .theme-* wrapper */
   .font-display {
     font-family: var(--font-display);

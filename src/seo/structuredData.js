@@ -9,7 +9,10 @@
    - McreatiK Studios: a tech-led Chennai
      photographer serving Tamil Nadu and nearby
      states, with live galleries and AI photo
-     sharing (Instant Memories).
+     sharing (Instant Memories);
+   - McreatiK Albums: album design for
+     photography studios across India, on its
+     own page only.
    Only facts that are true and shown on the
    site — no ratings, reviews or street address.
    ============================================ */
@@ -18,6 +21,7 @@ import { TECH_FAQ, TECH_PACKAGES, SOCIAL_LINKS, STUDIOS_INSTAGRAM_URL } from '..
 import { ROUTES, SITE_URL, SITE_NAME, PHONE_E164, EMAIL, SHARE_IMAGES } from './routes'
 import { blogPostSeo, blogPostingSchema } from './blog'
 import { STUDIOS_FAQ } from '../data/studiosFaq'
+import { ALBUM_PRICES, ALBUMS_FAQ } from '../data/albums'
 
 const ORG_ID = `${SITE_URL}/#organization`
 const TECH_ID = `${SITE_URL}/tech#business`
@@ -110,6 +114,41 @@ function studiosBusiness() {
   }
 }
 
+function albumsBusiness() {
+  return {
+    '@type': 'LocalBusiness',
+    '@id': `${SITE_URL}/albums#business`,
+    name: 'McreatiK Albums',
+    url: `${SITE_URL}/albums`,
+    image: SHARE_IMAGES.albums,
+    description: ROUTES['/albums'].description,
+    email: EMAIL,
+    telephone: PHONE_E164,
+    parentOrganization: { '@id': ORG_ID },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    areaServed: { '@type': 'Country', name: 'India' },
+    priceRange: ALBUM_PRICES.map((p) => `₹${p.price}`).join('–') + ' per sheet',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Album design',
+      itemListElement: ALBUM_PRICES.map(({ name, price, detail }) => ({
+        '@type': 'Offer',
+        name,
+        description: detail,
+        priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'sheet' },
+        itemOffered: { '@type': 'Service', name: `${name} album design` },
+      })),
+    },
+  }
+}
+
+const FAQ_BY_SECTION = { studios: STUDIOS_FAQ, tech: TECH_FAQ, albums: ALBUMS_FAQ }
+
 function breadcrumbs(path) {
   const route = ROUTES[path]
   if (!route.crumb) return null
@@ -117,6 +156,8 @@ function breadcrumbs(path) {
     ? { name: 'McreatiK Tech', url: `${SITE_URL}/tech` }
     : route.section === 'memories'
       ? { name: 'Instant Memories', url: `${SITE_URL}/instant-memories` }
+      : route.section === 'albums'
+        ? { name: 'McreatiK Albums', url: `${SITE_URL}/albums` }
       : { name: 'McreatiK Studios', url: `${SITE_URL}/studios` }
   if (`${SITE_URL}${path}` === root.url) {
     return {
@@ -141,7 +182,7 @@ function faqPage(path) {
   return {
     '@type': 'FAQPage',
     '@id': `${SITE_URL}${path}#faq`,
-    mainEntity: (ROUTES[path].section === 'studios' ? STUDIOS_FAQ : TECH_FAQ).map(({ question, answer }) => ({
+    mainEntity: FAQ_BY_SECTION[ROUTES[path].section].map(({ question, answer }) => ({
       '@type': 'Question',
       name: question,
       acceptedAnswer: { '@type': 'Answer', text: answer },
@@ -155,6 +196,7 @@ export function structuredDataFor(path) {
   const graph = [organization(), website()]
   if (route.section === 'home' || route.section === 'tech') graph.push(techBusiness())
   if (route.section === 'home' || route.section === 'studios') graph.push(studiosBusiness())
+  if (route.section === 'albums') graph.push(albumsBusiness())
   const crumbs = breadcrumbs(path)
   if (crumbs) graph.push(crumbs)
   if (route.faq) graph.push(faqPage(path))

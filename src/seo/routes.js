@@ -20,7 +20,7 @@
    - h1 / intro: the page's real heading and a
      short summary, rendered as static content
    - section: 'home' | 'tech' | 'studios' |
-     'memories' | 'legal' | 'store' — picks share image,
+     'memories' | 'albums' | 'legal' | 'store' — picks share image,
      structured data and breadcrumb root
    - noindex: keep out of search results
    - sitemap: include in sitemap.xml
@@ -37,6 +37,7 @@ export const SHARE_IMAGES = {
   tech: `${SITE_URL}/share-tech.jpg`,
   studios: `${SITE_URL}/share-studios.jpg`,
   memories: `${SITE_URL}/share-instant-memories.jpg`,
+  albums: `${SITE_URL}/share-albums.jpg`,
   legal: `${SITE_URL}/share-image.png`,
   store: `${SITE_URL}/share-image.png`,
 }
@@ -218,6 +219,20 @@ export const ROUTES = {
     intro: 'Photography tips, behind-the-scenes stories and real wedding features.',
     sitemap: true,
     priority: 0.5,
+  },
+
+  /* ---------- Albums (album design for photography studios) ---------- */
+  '/albums': {
+    section: 'albums',
+    crumb: 'McreatiK Albums',
+    title: 'McreatiK Albums - Album Design for Photography Studios in Chennai',
+    description:
+      'Outsource album design for weddings, birthdays and baby showers. From ₹60 per sheet, print-ready at your lab’s size, 48-hour rush. 20% off your first album.',
+    h1: 'You capture. We design.',
+    intro: 'McreatiK Albums is an album design service for photography studios in Chennai and across India. Weddings, birthdays, baby showers and all events, from ₹60 per sheet.',
+    sitemap: true,
+    priority: 0.8,
+    faq: true,
   },
 
   /* ---------- Legal ---------- */
