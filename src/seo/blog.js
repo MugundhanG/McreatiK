@@ -55,7 +55,7 @@ export function blogPostingSchema(post, orgId) {
     headline: clip(post.title, 110),
     description: seo.description,
     ...(seo.image ? { image: seo.image } : {}),
-    datePublished: post.createdAt,
+    datePublished: post.publishedAt || post.createdAt,
     dateModified: post.updatedAt || post.createdAt,
     author: post.authorName ? { '@type': 'Person', name: post.authorName.replace(/_/g, ' ') } : { '@id': orgId },
     publisher: { '@id': orgId },

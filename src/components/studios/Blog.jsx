@@ -107,7 +107,7 @@ const StudiosBlog = memo(function StudiosBlog() {
                     </div>
                   )}
                   <div>
-                    <p className="font-mono-label text-[10px] uppercase text-[#6B6153]">{formatDate(post.createdAt)}</p>
+                    <p className="font-mono-label text-[10px] uppercase text-[#6B6153]">{formatDate(post.publishedAt || post.createdAt)}</p>
                     <h3 className="font-display text-xl text-[#1C1710] mt-1 group-hover:text-[#C9971F] transition-colors">
                       {post.title}
                     </h3>

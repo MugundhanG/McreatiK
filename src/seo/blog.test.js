@@ -14,6 +14,7 @@ const post = {
   tags: ['SEO', 'Small Business Tips'],
   authorName: 'Mugundhan_G',
   createdAt: '2026-09-16T19:05:40Z',
+  publishedAt: '2026-09-18T10:00:00Z',
   updatedAt: '2026-09-19T15:16:29Z',
 }
 
@@ -52,7 +53,7 @@ describe('blog post structured data', () => {
     const graph = blogPostStructuredData(post)['@graph']
     const article = graph.find((n) => n['@type'] === 'BlogPosting')
     expect(article.author).toEqual({ '@type': 'Person', name: 'Mugundhan G' })
-    expect(article.datePublished).toBe(post.createdAt)
+    expect(article.datePublished).toBe(post.publishedAt)
     expect(article.dateModified).toBe(post.updatedAt)
     expect(graph.find((n) => n['@type'] === 'BreadcrumbList').itemListElement).toHaveLength(4)
   })

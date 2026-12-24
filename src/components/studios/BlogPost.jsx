@@ -80,7 +80,7 @@ export default function BlogPost() {
         <FiArrowLeft className="w-3.5 h-3.5" /> Back to Blog
       </Link>
 
-      <p className="font-mono-label text-[11px] uppercase text-[#6B6153]">{formatDate(post.createdAt)}</p>
+      <p className="font-mono-label text-[11px] uppercase text-[#6B6153]">{formatDate(post.publishedAt || post.createdAt)}</p>
       <h1 className="font-display italic text-3xl sm:text-4xl text-[#1C1710] mt-2 mb-6">{post.title}</h1>
 
       {post.cover && (

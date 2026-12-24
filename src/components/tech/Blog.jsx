@@ -101,7 +101,7 @@ const TechBlog = memo(function TechBlog() {
                     </div>
                   )}
                   <div>
-                    <p className="font-mono-label text-[10px] uppercase text-stone-400">{formatDate(post.createdAt)}</p>
+                    <p className="font-mono-label text-[10px] uppercase text-stone-400">{formatDate(post.publishedAt || post.createdAt)}</p>
                     <h3 className="font-display font-bold text-xl text-stone-900 mt-1 group-hover:text-[#1E4FD9] transition-colors">
                       {post.title}
                     </h3>
